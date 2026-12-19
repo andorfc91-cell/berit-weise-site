@@ -29,24 +29,24 @@
     --ink-soft:#6E6258;
     --gold:#C7973F;
     --gold-soft:#EFDFC0;
-    --maroon:#7A2E27;
-    --maroon-soft:#F3E2DF;
-    --green:#5C7A5E;
-    --green-soft:#E3ECE2;
-    --line:#E8DFCF;
-    --radius:18px;
+    --maroon:#b7352f;
+    --maroon-soft:#f3e0de;
+    --green:#536342;
+    --green-soft:#e4e8df;
+    --line:#ead8bf;
+    --radius:22px;
   }
 
   *{box-sizing:border-box;}
 
   body{
     margin:0;
-    font-family:'Iowan Old Style','Georgia',serif;
+    font-family:'Weise Serif',Georgia,serif;
     background:var(--cream);
     color:var(--ink);
     -webkit-font-smoothing:antialiased;
   }
-  .sans{ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .sans{ font-family:'Weise Sans',Arial,sans-serif; }
 
   .wrap{
     max-width:600px;
@@ -375,23 +375,59 @@
   }
   .restart button:hover{ color:var(--gold); }
 </style>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-<nav style="background:rgba(255,253,248,.95);backdrop-filter:blur(16px);border-bottom:1px solid #e5dbca;position:sticky;top:0;z-index:100;height:64px;display:flex;align-items:center;padding:0 clamp(16px,4vw,48px);gap:1.5rem">
-  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0">
-    <img src="symbol-gold.png" style="width:32px;height:32px;object-fit:contain" alt="">
-    <img src="logo-beritweise.png" style="height:26px;width:auto" alt="Berit Weise">
-  </a>
-  <span style="flex:1"></span>
-  <a href="index.html#tools" class="quiz-nav-back" style="font:600 .88rem/1 Inter,sans-serif;color:#4f5f3f;text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid #d0c8b8;background:#fff;white-space:nowrap">← Alle Selbsttests</a>
-  <a href="kontakt.html" class="quiz-nav-cta" style="font:700 .88rem/1 Inter,sans-serif;color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;background:#a93b35;white-space:nowrap">Termin vereinbaren</a>
-</nav>
-<style>
-@media (max-width:480px){
-  .quiz-nav-back{display:none}
-  .quiz-nav-cta{padding:8px 12px !important;font-size:.8rem !important}
-}
-</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-leaf" viewBox="0 0 24 24"><g class="bw-ico"><path d="M5 19c7-1 12-6 13.5-13.5C11 6.5 5.5 11 5 19Z"/><path d="M6 18c3-4 6-7 11-10.5"/></g></symbol>
+  <symbol id="ico-heart" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 20.2S3.8 15 3.8 9.1C3.8 6 6.2 4 8.8 4c1.6 0 3 .8 3.2 2.2C12.2 4.8 13.6 4 15.2 4c2.6 0 5 2 5 5.1 0 5.9-8.2 11.1-8.2 11.1Z"/></g></symbol>
+  <symbol id="ico-feet" viewBox="0 0 24 24"><g class="bw-ico"><path d="M9 4.5c1.6 0 2.4 1.4 2.4 3.3 0 1.6-1 2.2-1 3.7 0 1.2.7 2 .7 3.2a2 2 0 1 1-4 0c0-1.6 1-2.3 1-4 0-1.4-1-1.9-1-3.5 0-1.5.7-2.7 1.9-2.7Z"/><path d="M16.3 9.5c1.4 0 2.1 1.2 2.1 2.9 0 1.4-.9 1.9-.9 3.2 0 1.1.6 1.8.6 2.8a1.8 1.8 0 1 1-3.6 0c0-1.4.9-2 .9-3.5 0-1.2-.9-1.7-.9-3 0-1.3.6-2.4 1.8-2.4Z"/></g></symbol>
+  <symbol id="ico-walk" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="13.2" cy="4.3" r="1.5"/><path d="M9.4 8 7 12l2 1.1 1.7-2.7v3.7L7.9 18l1.9 1.2 2.4-3.5 2.4 3.5L16.5 18l-2.8-4V9.9l1.7 2.7 2-1.1-2.4-4.3-2.7.1-2.9.7Z"/></g></symbol>
+  <symbol id="ico-apple" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12.3 7c.2-1.5 1.3-2.7 3-2.9 0 1.6-1.2 3-3 2.9Z"/><path d="M12.5 7.6c3.2-.4 5.8 1.9 6.2 5.1.5 3.6-1.7 7.3-4.4 8-1 .3-1.5-.4-2.3-.4s-1.4.7-2.4.4C6.8 19.9 4.6 16 5.1 12.5c.4-3 2.8-5.3 5.9-5.1.6 0 1 .2 1.5.2Z"/></g></symbol>
+  <symbol id="ico-person" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="12" cy="7.3" r="3.4"/><path d="M4.8 19.8c.6-4 3.5-6.6 7.2-6.6s6.6 2.6 7.2 6.6"/></g></symbol>
+  <symbol id="ico-shield" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 3.2 18.8 6v5.3c0 4.5-3 7.9-6.8 9.5-3.8-1.6-6.8-5-6.8-9.5V6Z"/><path d="m9.3 12 1.9 2 3.4-4"/></g></symbol>
+  <symbol id="ico-phone" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6.4 4.4h2.9c.3 1.2.5 2.3.9 3.4.1.4 0 .8-.3 1.1l-1.5 1.5a13 13 0 0 0 5.6 5.6l1.5-1.5c.3-.3.7-.4 1.1-.3 1.1.4 2.2.6 3.4.9v2.9c0 .8-.6 1.4-1.4 1.3C11.3 18.9 5.1 12.7 4.4 5.1c-.1-.8.5-1.4 1.3-1.4Z"/></g></symbol>
+  <symbol id="ico-pin" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 21.3S5.7 14 5.7 9.4a6.3 6.3 0 1 1 12.6 0c0 4.6-6.3 11.9-6.3 11.9Z"/><circle cx="12" cy="9.3" r="2.5"/></g></symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6v4.6l3.2 2"/></g></symbol>
+  <symbol id="ico-caret" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6 9.5 12 15l6-5.5"/></g></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+</svg>
+
+<header class="bw-header">
+  <div class="bw-wrap bw-nav">
+    <a class="bw-logo" href="index.html" aria-label="Startseite">
+      <img class="bw-mark" src="symbol-gold.png" alt="">
+      <img class="bw-wordmark" src="logo-beritweise.png" alt="Berit Weise – Praxis ganzheitliche Weise">
+    </a>
+    <nav class="bw-menu" aria-label="Hauptnavigation">
+      <div class="bw-drop">
+        <button type="button">Leistungen <svg class="bw-caret"><use href="#ico-caret"/></svg></button>
+        <div class="bw-drop-panel">
+          <a href="psychotherapie.html"><svg><use href="#ico-heart"/></svg> Psychotherapie Erwachsene</a>
+          <a href="kinder-jugendliche.html"><svg><use href="#ico-feet"/></svg> Kinder &amp; Jugendliche</a>
+          <a href="walk-talk.html"><svg><use href="#ico-walk"/></svg> Walk &amp; Talk</a>
+          <a href="gesundheit.html"><svg><use href="#ico-apple"/></svg> Ganzheitliche Gesundheit</a>
+        </div>
+      </div>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="index.html#tools">Selbsttests</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <a class="bw-btn bw-btn-solid" href="kontakt.html">Termin vereinbaren</a>
+    <button class="bw-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="bw-mobile-nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="bw-mobile-nav" id="bw-mobile-nav">
+  <a href="index.html">Startseite</a>
+  <a href="psychotherapie.html">Psychotherapie Erwachsene</a>
+  <a href="kinder-jugendliche.html">Kinder &amp; Jugendliche</a>
+  <a href="walk-talk.html">Walk &amp; Talk</a>
+  <a href="gesundheit.html">Ganzheitliche Gesundheit</a>
+  <a href="ueber-mich.html">Über mich</a>
+  <a href="index.html#tools">Selbsttests</a>
+  <a href="kontakt.html">Kontakt</a>
+  <a class="bw-btn bw-btn-solid" href="kontakt.html">Termin vereinbaren</a>
+</div>
 
 <div class="wrap">
   <div class="breath" aria-hidden="true"></div>
@@ -800,6 +836,27 @@
 })();
 </script>
 
+<script>
+(function(){
+  var btn = document.querySelector('.bw-burger');
+  var menu = document.getElementById('bw-mobile-nav');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    var open = menu.classList.toggle('bw-nav-open');
+    btn.classList.toggle('bw-burger-active', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('bw-scroll-lock', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('bw-nav-open');
+      btn.classList.remove('bw-burger-active');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('bw-scroll-lock');
+    });
+  });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e5427e247d64a1f91dc8dea2139e946"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
