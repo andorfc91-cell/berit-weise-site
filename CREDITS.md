@@ -26,9 +26,9 @@ verwendet.
 - `berit-portrait.jpg`, `berit-portrait-sessel.jpg`, `berit-sitzung-steffi.jpg`,
   `sitzecke-pflanze.jpg`, `systembrett.jpg`, `walk-talk-spaziergang.jpg` – Fotos
   der Praxis und von Berit Weise
-- `logo-beritweise.png`, `symbol-gold.png` – eigenes Praxis-Logo
-- `aquarell-wash.jpg` (Hintergrund-Wash) und `aquarell-rahmen.png`
-  (transparenter Rahmen-Overlay für Fotos) – eigens für dieses Projekt
+- `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
+- `aquarell-wash.jpg` (Hintergrund-Wash) und `aquarell-rahmen.webp`
+  (transparenter Rahmen für die Porträts) – eigens für dieses Projekt
   erzeugte botanische Aquarell-Grafiken (V3.1-Gestaltungsentwurf), keine
   Stockgrafik
 
@@ -44,7 +44,7 @@ Alle Inhalte (Leistungsbeschreibungen, Über-mich-Text, Kontaktangaben,
 Impressum, Datenschutzerklärung) stammen von Berit Weise bzw. wurden mit ihr
 abgestimmt und unverändert aus der bestehenden Website übernommen. Die beiden
 Zitate im Abschnitt "Stimmen" auf der Startseite sind ausdrücklich als
-**Platzhalter** gekennzeichnet und müssen vor dem Livegang durch echte,
+**Platzhalter** gekennzeichnet, derzeit ausgeblendet und müssen vor dem Livegang durch echte,
 freigegebene Rückmeldungen ersetzt werden.
 
 ## Code
