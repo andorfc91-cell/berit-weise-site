@@ -488,16 +488,18 @@ h2 + .bw-prose{ margin-top: 1rem }
 .bw-flow > section::before{
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: -70px; width: min(34vw, 560px); aspect-ratio: 790 / 694;
-  background: center/100% 100% no-repeat; opacity: .8;
+  background: center/100% 100% no-repeat; opacity: .6;
 }
 .bw-flow .bw-pains::before, .bw-flow .bw-process::before{
-  left: 0; background-image: url("aquarell-zweig-links.webp");
+  left: -4px; background-image: url("aquarell-zweig-links.webp");
 }
 .bw-flow .bw-pains::before{ top: -150px; width: min(25vw, 420px) } /* endet über dem Text */
 .bw-flow .bw-services::before, .bw-flow .bw-tests::before, .bw-flow .bw-trust::before{
-  right: 0; aspect-ratio: 886 / 580; background-image: url("aquarell-zweig-rechts.webp");
+  right: -4px; aspect-ratio: 886 / 580; background-image: url("aquarell-zweig-rechts.webp");
 }
+.bw-flow .bw-trust::before{ top: -125px }
 .bw-flow .bw-about::before, .bw-flow .bw-cta-wrap::before{ content: none }
+.bw-flow .bw-btn-outline{ background: rgba(255,253,249,.94) }
 /* Einstieg: Bild wie bisher, unten weich ins Papier auslaufend */
 .bw-flow > .bw-hero{ overflow: visible }
 .bw-flow > .bw-hero::before{
@@ -570,8 +572,10 @@ h2 + .bw-prose{ margin-top: 1rem }
   .bw-hero-copy p{ font-size: 1.03rem; margin: .8rem 0 1.1rem }
   .bw-subhero{ padding: 44px 0 52px }
   .bw-foot-grid{ grid-template-columns: 1fr }
-  .bw-flow > section::before{ width: 62vw; top: -90px; opacity: .42 }
-  .bw-flow .bw-pains::before{ width: 62vw; top: -110px }
+  .bw-flow > section::before{ width: 50vw; top: -52px; opacity: .42 }
+  .bw-flow .bw-trust::before{ top: -80px }
+  .bw-flow .bw-process::before{ width: 40vw; top: -92px }
+  .bw-flow .bw-pains::before{ width: 56vw; top: -110px }
   .bw-flow > .bw-hero::before{ width: auto; top: 0; bottom: -90px; opacity: 1 }
   .bw-flow .bw-about{ padding: 20px 0 }
   .bw-flow .bw-about-grid{ padding: 44px 24px; border-radius: var(--bw-radius-m) }
