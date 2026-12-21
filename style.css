@@ -376,9 +376,10 @@ template + .bw-cta-wrap{ padding-top: 0 } /* solange „Stimmen“ ausgeblendet 
   background: linear-gradient(125deg, rgba(104,38,57,.93), rgba(132,43,64,.88)), var(--bw-wash) center/cover no-repeat;
   box-shadow: var(--bw-shadow-soft); padding: 68px 60px;
 }
-.bw-cta::after{
-  content: ""; position: absolute; right: -30px; bottom: -40px; width: 220px; height: 220px;
-  border-radius: 50%; background: #f1db89; opacity: .18;
+.bw-cta::after{ /* Praxis-Logo als Aquarell, schmückend */
+  content: ""; position: absolute; right: 56px; bottom: 48px; width: min(270px, 24vw); aspect-ratio: 1;
+  max-height: calc(100% - 96px); /* flachere Blöcke der Unterseiten */
+  background: url("logo-aquarell.webp") right/contain no-repeat; pointer-events: none;
 }
 .bw-cta-copy{ max-width: 520px; position: relative; color: #fff }
 .bw-cta-copy h2{ color: #fff; text-align: left; font-size: clamp(1.6rem, 2.4vw, 2.3rem) }
@@ -546,6 +547,7 @@ h2 + .bw-prose{ margin-top: 1rem }
   .bw-voices-grid{ grid-template-columns: 1fr }
   .bw-contact-grid{ grid-template-columns: 1fr }
   .bw-cta{ padding: 48px 32px }
+  .bw-cta::after{ width: 150px; right: 28px; bottom: 32px; max-height: calc(100% - 64px) }
 
   header .bw-menu{ display: none }
   header .bw-nav > a.bw-btn{ display: none }
@@ -555,6 +557,11 @@ h2 + .bw-prose{ margin-top: 1rem }
   /* Tablet: Porträts im Hochformat, damit der Kopf nicht angeschnitten wird */
   .bw-hero-media, .bw-about-media{ width: 330px; margin-left: auto; margin-right: auto }
   .bw-hero-portrait img, .bw-about-media img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
+}
+@media (max-width: 760px){
+  /* Handy und kleine Tablets: Logo unter der Unterschrift, damit Text und Knöpfe frei bleiben */
+  .bw-cta{ padding-bottom: 172px }
+  .bw-cta::after{ width: 128px; right: 26px; bottom: 28px }
 }
 @media (max-width: 600px){
   .bw-services-grid, .bw-tests-grid, .bw-pain-grid, .bw-method-grid{ grid-template-columns: 1fr }
