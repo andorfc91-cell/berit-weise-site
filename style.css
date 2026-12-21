@@ -492,6 +492,7 @@ footer{ background: #ece3d3; border-top: 1px solid var(--bw-line); padding: 56px
   .bw-hero-grid, .bw-subhero-grid, .bw-split{ grid-template-columns: 1fr }
   .bw-split.bw-split-flip > :first-child, .bw-split.bw-split-flip > :last-child{ order: 0 }
   .bw-hero-media{ order: -1; margin-bottom: 1.6rem }
+  .bw-hero{ padding: 88px 0 }
   .bw-hero-portrait img{ max-height: 360px }
   .bw-subhero-media{ order: -1; margin-bottom: 1.6rem }
   .bw-subhero-media img{ max-height: 320px }
@@ -516,12 +517,7 @@ footer{ background: #ece3d3; border-top: 1px solid var(--bw-line); padding: 56px
   h1{ font-size: 2.1rem }
   section{ padding: 60px 0 }
   .bw-btn{ white-space: normal; text-align: center; line-height: 1.2 }
-  .bw-hero-grid{ padding: 20px 0 52px; gap: 1.1rem }
-  .bw-hero-media{ margin-bottom: 0 }
-  .bw-hero-portrait img{ max-height: 230px; object-position: center 12% }
-  .bw-hero h1{ font-size: 1.8rem }
-  .bw-hero .bw-tag-label{ margin-bottom: .6rem; font-size: .75rem; letter-spacing: .06em }
-  .bw-hero-copy p{ font-size: 1.03rem; margin: .9rem 0 1.2rem }
+  .bw-hero{ padding: 60px 0 }
   .bw-subhero{ padding: 44px 0 52px }
   .bw-foot-grid{ grid-template-columns: 1fr }
 }
