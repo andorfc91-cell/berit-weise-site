@@ -275,10 +275,6 @@ section{ padding: 88px 0 }
 
 a.bw-more{ min-height: 44px; margin-top: .6rem }
 
-.bw-services{
-  background: linear-gradient(180deg, var(--bw-paper) 26%, rgba(251,246,238,.3) 42%, rgba(251,246,238,.3) 80%, var(--bw-paper)),
-    var(--bw-wash) center/cover no-repeat, var(--bw-paper);
-}
 .bw-services-grid{ display: grid; grid-template-columns: repeat(4,1fr); gap: 26px; margin-top: 48px }
 .bw-services-grid .bw-card{
   background: #fff; border: 1px solid var(--bw-line); border-radius: var(--bw-radius-m);
@@ -482,6 +478,47 @@ h2 + .bw-prose{ margin-top: 1rem }
 }
 .bw-map svg{ width: 34px; height: 34px; color: var(--bw-sage) }
 
+/* ---- Startseite: Aquarell läuft als ein Papier durch die ganze Seite,
+   die Themenfenster liegen als klar umrissene Flächen darauf ---- */
+.bw-flow{
+  position: relative; isolation: isolate; overflow: clip;
+  background: #faf2e9 url("aquarell-papier.webp") 0 0/480px;
+}
+.bw-flow > section{ position: relative; background: none }
+.bw-flow > section::before{
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -70px; width: min(34vw, 560px); aspect-ratio: 790 / 694;
+  background: center/100% 100% no-repeat; opacity: .8;
+}
+.bw-flow .bw-pains::before, .bw-flow .bw-process::before{
+  left: 0; background-image: url("aquarell-zweig-links.webp");
+}
+.bw-flow .bw-pains::before{ top: -150px; width: min(25vw, 420px) } /* endet über dem Text */
+.bw-flow .bw-services::before, .bw-flow .bw-tests::before, .bw-flow .bw-trust::before{
+  right: 0; aspect-ratio: 886 / 580; background-image: url("aquarell-zweig-rechts.webp");
+}
+.bw-flow .bw-about::before, .bw-flow .bw-cta-wrap::before{ content: none }
+/* Einstieg: Bild wie bisher, unten weich ins Papier auslaufend */
+.bw-flow > .bw-hero{ overflow: visible }
+.bw-flow > .bw-hero::before{
+  inset: 0 0 -110px; width: auto; aspect-ratio: auto; opacity: 1;
+  background: linear-gradient(90deg, rgba(251,246,238,.55), rgba(251,246,238,.2)), var(--bw-wash) center/cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
+}
+/* Fenster: deckend, feste Kante, knapper Schatten */
+.bw-flow .bw-services-grid .bw-card, .bw-flow .bw-testcard, .bw-flow .bw-step, .bw-flow .bw-trust-tile{
+  background: #fff; border-color: #cdb09c;
+  box-shadow: 0 1px 2px rgba(104,38,57,.10), 0 16px 32px -18px rgba(104,38,57,.34);
+}
+.bw-flow .bw-testcard:hover{ border-color: var(--bw-gold); box-shadow: var(--bw-shadow-soft) }
+.bw-flow .bw-about{ padding: 40px 0 }
+.bw-flow .bw-about-grid{
+  padding: 72px 60px; border-radius: var(--bw-radius-l);
+  background: linear-gradient(90deg, rgba(104,38,57,.82), rgba(104,38,57,.9)), var(--bw-wash) center/cover no-repeat;
+  box-shadow: var(--bw-shadow-soft);
+}
+
 /* ---- Responsive ---- */
 @media (min-width: 961px){
   /* gleiche Zeilenhöhe, damit Listen in allen vier Karten auf einer Linie beginnen */
@@ -512,13 +549,17 @@ h2 + .bw-prose{ margin-top: 1rem }
   header .bw-nav > a.bw-btn{ display: none }
   .bw-burger{ display: flex }
 }
+@media (min-width: 601px) and (max-width: 960px){
+  /* Tablet: Porträts im Hochformat, damit der Kopf nicht angeschnitten wird */
+  .bw-hero-media, .bw-about-media{ width: 330px; margin-left: auto; margin-right: auto }
+  .bw-hero-portrait img, .bw-about-media img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
+}
 @media (max-width: 600px){
   .bw-services-grid, .bw-tests-grid, .bw-pain-grid, .bw-method-grid{ grid-template-columns: 1fr }
   h1{ font-size: 2.1rem }
   section{ padding: 60px 0 }
   .bw-btn{ white-space: normal; text-align: center; line-height: 1.2 }
   .bw-hero{ padding: 0 }
-  .bw-services{ background-size: auto, 1000px auto, auto; background-repeat: repeat, repeat-y, repeat }
   .bw-hero-grid{ padding: 26px 0 52px; gap: .9rem }
   /* Hochformat wie der Rahmen selbst (4:5), damit der Kopf Luft hat */
   .bw-hero-media{ width: 226px; margin: 0 auto }
@@ -529,4 +570,9 @@ h2 + .bw-prose{ margin-top: 1rem }
   .bw-hero-copy p{ font-size: 1.03rem; margin: .8rem 0 1.1rem }
   .bw-subhero{ padding: 44px 0 52px }
   .bw-foot-grid{ grid-template-columns: 1fr }
+  .bw-flow > section::before{ width: 62vw; top: -90px; opacity: .42 }
+  .bw-flow .bw-pains::before{ width: 62vw; top: -110px }
+  .bw-flow > .bw-hero::before{ width: auto; top: 0; bottom: -90px; opacity: 1 }
+  .bw-flow .bw-about{ padding: 20px 0 }
+  .bw-flow .bw-about-grid{ padding: 44px 24px; border-radius: var(--bw-radius-m) }
 }
