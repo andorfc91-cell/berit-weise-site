@@ -1,0 +1,5 @@
+# Dateien, die nicht mit der Website ausgeliefert werden
+.git
+.assetsignore
+.wrangler
+wrangler.jsonc
