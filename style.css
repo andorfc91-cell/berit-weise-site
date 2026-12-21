@@ -35,7 +35,7 @@
   --bw-ink-soft: #6d5655;
   --bw-gold: #a17b49;
   --bw-wash: url("aquarell-wash.jpg");
-  --bw-frame: url("aquarell-rahmen.png");
+  --bw-frame: url("aquarell-rahmen.webp");
 
   --bw-radius-l: 40px;   /* große Flächen */
   --bw-radius-m: 28px;   /* Karten */
@@ -76,7 +76,8 @@ ul{ margin: 0; padding: 0 }
 
 .bw-wrap{ width: min(1180px, 92%); margin: 0 auto }
 .bw-center{ text-align: center }
-.bw-center .bw-subhead{ margin-left: auto; margin-right: auto }
+.bw-subhead.bw-center{ margin-left: auto; margin-right: auto }
+.bw-tag-label.bw-center{ display: flex; justify-content: center }
 
 .bw-tag-label{
   display: inline-flex; align-items: center; gap: .5rem;
@@ -89,6 +90,10 @@ ul{ margin: 0; padding: 0 }
 .bw-subhead{
   max-width: 620px; margin-top: 1rem; color: var(--bw-ink-soft); font-size: 1.05rem; line-height: 1.7;
 }
+
+/* ---- Sichtbarer Tastaturfokus ---- */
+a:focus-visible, button:focus-visible, .bw-drop > button:focus-visible{ outline: 3px solid var(--bw-red); outline-offset: 3px }
+.bw-about a:focus-visible, .bw-cta a:focus-visible{ outline-color: #f1db89 }
 
 /* ---- Pill buttons ---- */
 .bw-btn{
@@ -189,7 +194,7 @@ ul{ margin: 0; padding: 0 }
   padding: 16px 6px; border-bottom: 1px solid var(--bw-line); font-weight: 650; font-size: 1.06rem;
   color: var(--bw-ink); min-height: 44px; display: flex; align-items: center;
 }
-.bw-mobile-nav a.bw-btn{ border: none; justify-content: center; margin-top: 22px }
+.bw-mobile-nav a.bw-btn{ border: none; color: #fff; justify-content: center; margin-top: 22px }
 body.bw-scroll-lock{ overflow: hidden }
 
 /* ---- Sections ---- */
@@ -208,13 +213,17 @@ section{ padding: 88px 0 }
 .bw-trust-grid .bw-reveal:nth-child(4) { transition-delay: .24s }
 .bw-trust-grid .bw-reveal:nth-child(5){ transition-delay: .32s }
 .bw-trust-grid .bw-reveal:nth-child(6){ transition-delay: .4s }
+@media (scripting: none){
+  .bw-reveal{ opacity: 1; transform: none }
+}
 @media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto }
   .bw-reveal{ opacity: 1; transform: none; transition: none }
 }
 
 /* ---- Hero ---- */
 .bw-hero{
-  position: relative; overflow: hidden;
+  padding: 0; position: relative; overflow: hidden;
   background: linear-gradient(90deg, rgba(251,246,238,.55), rgba(251,246,238,.2)), var(--bw-wash) center/cover no-repeat, var(--bw-bg);
 }
 .bw-hero-grid{
@@ -278,6 +287,8 @@ section{ padding: 88px 0 }
 .bw-card-body .bw-list{ flex: 1 }
 .bw-more{ color: var(--bw-red); font-weight: 800; font-size: .9rem; margin-top: 1.2rem; display: inline-flex; align-items: center; gap: .3rem }
 
+a.bw-more{ min-height: 44px; margin-top: .6rem }
+
 .bw-services{ background: var(--bw-paper) }
 .bw-services-grid{ display: grid; grid-template-columns: repeat(4,1fr); gap: 26px; margin-top: 48px }
 .bw-services-grid .bw-card{
@@ -306,6 +317,7 @@ section{ padding: 88px 0 }
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .bw-testcard:hover{ transform: translateY(-5px); box-shadow: var(--bw-shadow-soft); border-color: var(--bw-gold) }
+.bw-testcard .bw-badge{ margin-bottom: 16px }
 .bw-testcard h3{ font-size: 1.1rem; margin-bottom: 14px }
 .bw-testcard .bw-list{ flex: 1; margin: 0 0 16px }
 .bw-testcard .bw-more{ margin-top: auto }
@@ -373,6 +385,7 @@ section{ padding: 88px 0 }
 
 /* ---- CTA banner ---- */
 .bw-cta-wrap{ background: var(--bw-paper) }
+template + .bw-cta-wrap{ padding-top: 0 } /* solange „Stimmen“ ausgeblendet ist */
 .bw-cta{
   position: relative; overflow: hidden; border-radius: var(--bw-radius-l);
   background: linear-gradient(125deg, rgba(104,38,57,.93), rgba(132,43,64,.88)), var(--bw-wash) center/cover no-repeat;
@@ -398,14 +411,15 @@ footer{ background: #ece3d3; border-top: 1px solid var(--bw-line); padding: 56px
 .bw-foot-grid{ display: grid; grid-template-columns: 1.4fr repeat(3,1fr); gap: 30px }
 .bw-foot-grid img{ width: 138px; margin-bottom: 12px }
 .bw-foot-grid p{ font-size: .92rem; margin-top: .5rem }
-.bw-foot-grid h4{ font: 800 .83rem/1 "Weise Sans"; text-transform: uppercase; letter-spacing: .1em; color: #8d8273; margin: 0 0 .9rem }
-.bw-foot-grid a{ color: inherit; display: block; margin-top: .4rem; font-size: .92rem; min-height: 24px }
+.bw-foot-grid h4 + p{ margin-top: .7rem }
+.bw-foot-grid h4{ font: 800 .83rem/1 "Weise Sans"; text-transform: uppercase; letter-spacing: .1em; color: var(--bw-ink-soft); margin: 0 0 .5rem }
+.bw-foot-grid a{ color: inherit; display: flex; align-items: center; font-size: .92rem; min-height: 44px }
 .bw-foot-grid a:hover{ color: var(--bw-red) }
 .bw-legal{
   border-top: 1px solid #ddcda9; margin-top: 34px; padding-top: 20px; display: flex;
-  justify-content: space-between; color: #776d5c; font-size: .85rem; flex-wrap: wrap; gap: .6rem;
+  justify-content: space-between; color: #5f5547; font-size: .85rem; flex-wrap: wrap; align-items: center; gap: .6rem;
 }
-.bw-legal a{ color: inherit }
+.bw-legal a{ color: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .35rem }
 .bw-legal a:hover{ color: var(--bw-red) }
 
 /* ---- Sub-page hero (inner pages) ---- */
@@ -501,6 +515,13 @@ footer{ background: #ece3d3; border-top: 1px solid var(--bw-line); padding: 56px
   .bw-services-grid, .bw-tests-grid, .bw-pain-grid, .bw-method-grid{ grid-template-columns: 1fr }
   h1{ font-size: 2.1rem }
   section{ padding: 60px 0 }
+  .bw-btn{ white-space: normal; text-align: center; line-height: 1.2 }
+  .bw-hero-grid{ padding: 20px 0 52px; gap: 1.1rem }
+  .bw-hero-media{ margin-bottom: 0 }
+  .bw-hero-portrait img{ max-height: 230px; object-position: center 12% }
+  .bw-hero h1{ font-size: 1.8rem }
+  .bw-hero .bw-tag-label{ margin-bottom: .6rem; font-size: .75rem; letter-spacing: .06em }
+  .bw-hero-copy p{ font-size: 1.03rem; margin: .9rem 0 1.2rem }
   .bw-subhero{ padding: 44px 0 52px }
   .bw-foot-grid{ grid-template-columns: 1fr }
 }
