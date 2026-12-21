@@ -27,6 +27,8 @@ verwendet.
   `sitzecke-pflanze.jpg`, `systembrett.jpg`, `walk-talk-spaziergang.jpg` – Fotos
   der Praxis und von Berit Weise
 - `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
+- `logo-aquarell.webp` – Praxis-Logo als Aquarell-Fassung, von der Praxis
+  bereitgestellt
 - `aquarell-wash.jpg` (Hintergrund), `aquarell-papier.webp`,
   `aquarell-zweig-links.webp`, `aquarell-zweig-rechts.webp` und
   `aquarell-rahmen.webp` (transparenter Rahmen für die Porträts) – eigens
