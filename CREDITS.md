@@ -28,7 +28,7 @@ verwendet.
   der Praxis und von Berit Weise
 - `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
 - `aquarell-wash.jpg` (Hintergrund-Wash) und `aquarell-rahmen.webp`
-  (transparenter Rahmen-Overlay für Fotos) – eigens für dieses Projekt
+  (transparenter Rahmen für die Porträts) – eigens für dieses Projekt
   erzeugte botanische Aquarell-Grafiken (V3.1-Gestaltungsentwurf), keine
   Stockgrafik
 

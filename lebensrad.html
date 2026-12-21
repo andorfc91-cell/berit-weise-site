@@ -23,17 +23,16 @@
 <meta name="twitter:image" content="https://berit-weise.de/berit-portrait.jpg"/>
 <style>
   :root{
-    --cream:#FBF6EE;
-    --paper:#FFFFFF;
-    --ink:#3A332B;
-    --ink-soft:#6E6258;
-    --gold:#C7973F;
-    --gold-soft:#EFDFC0;
-    --maroon:#b7352f;
-    --maroon-soft:#f3e0de;
-    --green:#536342;
-    --green-soft:#e4e8df;
-    --line:#ead8bf;
+    --cream:#fbf6ee;
+    --paper:#fff;
+    --ink:#403039;
+    --ink-soft:#6d5655;
+    --gold:#a17b49;
+    --gold-soft:#f3e5d7;
+    --wine:#842b40;
+    --wine-soft:#f7e9e6;
+    --rose:#c98a94;
+    --line:#ddc8b7;
     --radius:22px;
   }
 
@@ -53,7 +52,6 @@
     margin:0 auto;
     padding:32px 20px 48px;
     position:relative;
-    min-height:100vh;
   }
 
   .breath{
@@ -76,17 +74,18 @@
     .breath{ animation:none; }
   }
 
-  header{
+  .wrap header{
     position:relative;
     z-index:1;
     padding-bottom:8px;
   }
 
   .eyebrow{
+    padding-right:64px;
     font-size:13px;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color:var(--gold);
+    color:var(--wine);
     margin:0 0 10px;
     font-weight:600;
   }
@@ -137,7 +136,7 @@
   .area-value{
     font-size:15px;
     font-weight:700;
-    color:var(--gold);
+    color:var(--wine);
     font-family:inherit;
     min-width:32px;
     text-align:right;
@@ -153,10 +152,9 @@
     width:100%;
     -webkit-appearance:none;
     appearance:none;
-    height:6px;
+    height:28px;
     border-radius:99px;
-    background:var(--line);
-    outline:none;
+    background:linear-gradient(var(--line),var(--line)) center/100% 6px no-repeat;
     margin:0;
   }
   input[type="range"]::-webkit-slider-thumb{
@@ -169,7 +167,6 @@
     border:3px solid #fff;
     box-shadow:0 1px 3px rgba(58,51,43,0.25);
     cursor:pointer;
-    margin-top:-9px;
   }
   input[type="range"]::-moz-range-thumb{
     width:24px;
@@ -190,6 +187,7 @@
   }
 
   .btn{
+    min-height:44px;
     font-size:15px;
     font-weight:600;
     padding:13px 26px;
@@ -200,7 +198,7 @@
     transition:opacity .15s ease, transform .1s ease;
   }
   .btn:active{ transform:scale(.99); }
-  .btn-primary{ background:var(--gold); color:#fff; margin-top:8px; }
+  .btn-primary{ background:var(--wine); color:#fff; margin-top:8px; }
   .btn-primary:hover{ opacity:.9; }
 
   /* ---------- RESULT VIEW ---------- */
@@ -208,7 +206,7 @@
     font-size:13px;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color:var(--gold);
+    color:var(--wine);
     font-weight:600;
     margin:0 0 8px;
   }
@@ -275,7 +273,7 @@
     border-top-color:var(--gold);
   }
   .chart-legend-swatch.reference{
-    border-top-color:var(--green);
+    border-top-color:var(--wine);
     border-top-style:dashed;
   }
 
@@ -299,8 +297,8 @@
     background:var(--cream);
   }
   .rec-card.primary{
-    background:var(--green-soft);
-    border-color:#cfe0cd;
+    background:var(--wine-soft);
+    border-color:#e3c9c6;
   }
   .rec-rank{
     display:inline-block;
@@ -311,11 +309,11 @@
     padding:3px 10px;
     border-radius:99px;
     margin-bottom:10px;
-    background:var(--maroon-soft);
-    color:var(--maroon);
+    background:var(--wine-soft);
+    color:var(--wine);
   }
   .rec-card.primary .rec-rank{
-    background:var(--green);
+    background:var(--wine);
     color:#fff;
   }
   .rec-title{
@@ -343,11 +341,11 @@
     font-size:14px;
     padding:9px 18px;
     border-radius:99px;
-    background:var(--maroon);
+    background:var(--wine);
     color:#fff;
   }
   .rec-card.primary .rec-link{
-    background:var(--green);
+    background:var(--wine);
   }
   .rec-link:hover{ opacity:.9; }
 
@@ -373,7 +371,10 @@
     cursor:pointer;
     font-family:inherit;
   }
-  .restart button:hover{ color:var(--gold); }
+  .restart button:hover{ color:var(--wine); }
+  input[type="range"]:focus-visible{ outline:3px solid var(--wine); outline-offset:3px; }
+  #result-view{ scroll-margin-top:110px; }
+  #result-title:focus{ outline:none; }
 </style>
 <link rel="stylesheet" href="style.css"/>
 </head>
@@ -396,7 +397,7 @@
 <header class="bw-header">
   <div class="bw-wrap bw-nav">
     <a class="bw-logo" href="index.html" aria-label="Startseite">
-      <img class="bw-mark" src="symbol-gold.png" alt="">
+      <img class="bw-mark" src="symbol-gold-klein.png" alt="">
       <img class="bw-wordmark" src="logo-beritweise.png" alt="Berit Weise – Praxis ganzheitliche Weise">
     </a>
     <nav class="bw-menu" aria-label="Hauptnavigation">
@@ -434,7 +435,7 @@
 
   <header>
     <p class="eyebrow sans">Ganzheitlicher Gesundheits-Check</p>
-    <h1 class="sans">Dein Lebensrad</h1>
+    <h1>Dein Lebensrad</h1>
     <p class="lede sans">Bewerte sechs Lebensbereiche von 1 (sehr unzufrieden) bis 10 (sehr zufrieden) &mdash; am Ende siehst du dein persönliches Lebensrad und einen kurzen Impuls dazu.</p>
   </header>
 
@@ -450,7 +451,7 @@
     <!-- RESULT -->
     <div id="result-view" class="hidden">
       <p class="result-eyebrow sans">Dein Ergebnis</p>
-      <h2 class="result-title sans" id="result-title">Dein Lebensrad</h2>
+      <h2 class="result-title" id="result-title" tabindex="-1">Dein Lebensrad</h2>
 
       <div class="chart-wrap">
         <svg id="radar-chart" width="320" height="320" viewBox="0 0 320 320"></svg>
@@ -594,7 +595,7 @@
           <span class="area-value sans" id="value-${area.id}">${values[area.id]}</span>
         </div>
         <p class="area-desc sans">${area.desc}</p>
-        <input type="range" min="1" max="10" step="1" value="${values[area.id]}" id="slider-${area.id}">
+        <input type="range" min="1" max="10" step="1" value="${values[area.id]}" id="slider-${area.id}" aria-label="${area.name}">
         <div class="scale-labels sans">
           <span>1 &mdash; unzufrieden</span>
           <span>10 &mdash; sehr zufrieden</span>
@@ -646,7 +647,7 @@
       const poly = document.createElementNS(ns, 'polygon');
       poly.setAttribute('points', points.join(' '));
       poly.setAttribute('fill', 'none');
-      poly.setAttribute('stroke', '#E8DFCF');
+      poly.setAttribute('stroke', '#ddc8b7');
       poly.setAttribute('stroke-width', '1');
       svg.appendChild(poly);
     }
@@ -659,7 +660,7 @@
       line.setAttribute('y1', center);
       line.setAttribute('x2', outer.x);
       line.setAttribute('y2', outer.y);
-      line.setAttribute('stroke', '#E8DFCF');
+      line.setAttribute('stroke', '#ddc8b7');
       line.setAttribute('stroke-width', '1');
       svg.appendChild(line);
 
@@ -676,7 +677,7 @@
       text.setAttribute('dominant-baseline', 'middle');
       text.setAttribute('font-size', '11');
       text.setAttribute('font-family', "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif");
-      text.setAttribute('fill', '#6E6258');
+      text.setAttribute('fill', '#6d5655');
       text.setAttribute('font-weight', '600');
 
       // wrap long labels into two lines
@@ -714,7 +715,7 @@
     const refPoly = document.createElementNS(ns, 'polygon');
     refPoly.setAttribute('points', refPoints.map(p => p.x + ',' + p.y).join(' '));
     refPoly.setAttribute('fill', 'none');
-    refPoly.setAttribute('stroke', '#5C7A5E');
+    refPoly.setAttribute('stroke', '#842b40');
     refPoly.setAttribute('stroke-width', '2');
     refPoly.setAttribute('stroke-dasharray', '6 5');
     refPoly.setAttribute('stroke-linejoin', 'round');
@@ -730,8 +731,8 @@
 
     const dataPoly = document.createElementNS(ns, 'polygon');
     dataPoly.setAttribute('points', dataPoints.map(p => p.x + ',' + p.y).join(' '));
-    dataPoly.setAttribute('fill', 'rgba(199,151,63,0.25)');
-    dataPoly.setAttribute('stroke', '#C7973F');
+    dataPoly.setAttribute('fill', 'rgba(161,123,73,0.25)');
+    dataPoly.setAttribute('stroke', '#a17b49');
     dataPoly.setAttribute('stroke-width', '2.5');
     dataPoly.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(dataPoly);
@@ -742,7 +743,7 @@
       circle.setAttribute('cx', p.x);
       circle.setAttribute('cy', p.y);
       circle.setAttribute('r', '4');
-      circle.setAttribute('fill', '#C7973F');
+      circle.setAttribute('fill', '#a17b49');
       circle.setAttribute('stroke', '#fff');
       circle.setAttribute('stroke-width', '1.5');
       svg.appendChild(circle);
@@ -778,7 +779,8 @@
       lines.push('Dein Lebensrad zeigt, dass aktuell mehrere Bereiche wenig Energie geben. Das ist ein deutliches Signal, dir bewusst Unterstützung und Raum für Veränderung zu gönnen.');
     }
 
-    lines.push('Am stärksten bewertet hast du gerade <strong>' + areas.find(a=>a.id===top.id).name + '</strong> (' + top.value + '/10), am wenigsten <strong>' + areas.find(a=>a.id===low.id).name + '</strong> (' + low.value + '/10).');
+    if(top.value !== low.value)
+      lines.push('Am stärksten bewertet hast du gerade <strong>' + areas.find(a=>a.id===top.id).name + '</strong> (' + top.value + '/10), am wenigsten <strong>' + areas.find(a=>a.id===low.id).name + '</strong> (' + low.value + '/10).');
 
     return lines.join(' ');
   }
@@ -824,6 +826,8 @@
 
     assessmentView.classList.add('hidden');
     resultView.classList.remove('hidden');
+    resultView.scrollIntoView({ block: 'start' });
+    document.getElementById('result-title').focus({ preventScroll: true });
   });
 
   restartBtn.addEventListener('click', () => {
@@ -836,6 +840,85 @@
 })();
 </script>
 
+<footer id="kontakt-footer">
+  <div class="bw-wrap">
+    <div class="bw-foot-grid">
+      <div>
+        <img loading="lazy" src="logo-beritweise.png" alt="Berit Weise Logo">
+        <p>Psychotherapeutische Begleitung mit Herz, Verstand und einem ganzheitlichen Blick.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <a href="tel:+4982349984587">08234 – 99 84 58 7</a>
+        <a href="#" class="bw-email" aria-label="E-Mail an Berit Weise senden"></a>
+      </div>
+      <div>
+        <h4>Praxis</h4>
+        <p>Hochstraße 15<br>86399 Bobingen</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="index.html">Startseite</a>
+        <a href="psychotherapie.html">Psychotherapie</a>
+        <a href="kinder-jugendliche.html">Kinder &amp; Jugendliche</a>
+        <a href="walk-talk.html">Walk &amp; Talk</a>
+        <a href="gesundheit.html">Gesundheit &amp; Ernährung</a>
+        <a href="ueber-mich.html">Über mich</a>
+        <a href="kontakt.html">Kontakt</a>
+      </div>
+    </div>
+    <div class="bw-legal">
+      <span>© Berit Weise – Praxis ganzheitliche Weise</span>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var sections=[
+    {sel:'header',label:'① Navigation'},
+    {sel:'.bw-hero, .bw-subhero',label:'② Hero'},
+    {sel:'#leistungen',label:'③ Leistungen'},
+    {sel:'.bw-pains',label:'④ Symptome'},
+    {sel:'#tools',label:'⑤ Selbsttests'},
+    {sel:'#ueber',label:'⑥ Über mich'},
+    {sel:'#ablauf',label:'⑦ Ablauf'},
+    {sel:'.bw-trust',label:'⑧ Vertrauen'},
+    {sel:'.bw-cta-wrap',label:'⑨ CTA'},
+    {sel:'.wrap .eyebrow',label:'② Einstieg'},
+    {sel:'.card',label:'③ Test'},
+    {sel:'footer',label:'⑩ Footer'},
+    {sel:'.bw-mark-intro',label:'② Intro'},
+    {sel:'.bw-mark-topics',label:'③ Themen'},
+    {sel:'.bw-mark-methods',label:'④ Methoden'},
+    {sel:'.bw-mark-process',label:'⑤ Ablauf'},
+  ];
+  var active=false,overlays=[];
+  function show(){
+    sections.forEach(function(s){
+      var el=document.querySelector(s.sel);
+      if(!el)return;
+      var r=el.getBoundingClientRect();
+      var d=document.createElement('div');
+      d.textContent=s.label;
+      d.style.cssText='position:fixed;background:rgba(169,59,53,.88);color:#fff;font:700 12px/1 Inter,sans-serif;padding:5px 10px;border-radius:0 0 8px 0;z-index:99999;pointer-events:none;top:'+(r.top)+'px;left:'+(r.left)+'px';
+      el.style.outline='2px dashed rgba(169,59,53,.45)';
+      el.style.outlineOffset='-2px';
+      document.body.appendChild(d);
+      overlays.push({div:d,el:el});
+    });
+    var leg=document.createElement('div');
+    leg.innerHTML='<b style="display:block;margin-bottom:5px">Shift+D ausblenden</b>Bereiche sind nummeriert.<br>Sage z.B. "③ Karte 2 – Text ändern"';
+    leg.style.cssText='position:fixed;bottom:20px;right:20px;background:rgba(20,16,10,.88);color:#fff;font:13px/1.7 Inter,sans-serif;padding:14px 18px;border-radius:12px;z-index:99999;pointer-events:none;max-width:240px';
+    document.body.appendChild(leg);
+    overlays.push({div:leg,el:null});
+  }
+  function hide(){overlays.forEach(function(o){o.div.remove();if(o.el){o.el.style.outline='';o.el.style.outlineOffset=''}});overlays=[]}
+  document.addEventListener('keydown',function(e){if(e.shiftKey&&e.key==='D'){active=!active;active?show():hide()}});
+})();
+</script>
+<script>(function(){var u='hallo',d='berit-weise.de',e=u+'@'+d;document.querySelectorAll('.bw-email').forEach(function(a){a.href='mailto:'+e;a.textContent=e;});document.querySelectorAll('.bw-email-text').forEach(function(s){s.textContent=e;});})();</script>
 <script>
 (function(){
   var btn = document.querySelector('.bw-burger');
