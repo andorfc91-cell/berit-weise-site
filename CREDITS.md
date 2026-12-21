@@ -27,12 +27,11 @@ verwendet.
   `sitzecke-pflanze.jpg`, `systembrett.jpg`, `walk-talk-spaziergang.jpg` – Fotos
   der Praxis und von Berit Weise
 - `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
-- `aquarell-wash.jpg` (Hintergrund-Wash), daraus abgeleitet
-  `aquarell-papier.webp`, `aquarell-zweig-links.webp` und
-  `aquarell-zweig-rechts.webp`, sowie `aquarell-rahmen.webp`
-  (transparenter Rahmen für die Porträts) – eigens für dieses Projekt
-  erzeugte botanische Aquarell-Grafiken (V3.1-Gestaltungsentwurf), keine
-  Stockgrafik
+- `aquarell-wash.jpg` (Hintergrund), `aquarell-papier.webp`,
+  `aquarell-zweig-links.webp`, `aquarell-zweig-rechts.webp` und
+  `aquarell-rahmen.webp` (transparenter Rahmen für die Porträts) – eigens
+  für dieses Projekt erzeugte botanische Aquarell-Grafiken, KI-gestützt
+  überarbeitet (Bildsatz vom 21.12.2026), keine Stockgrafik
 
 ## Icons
 
