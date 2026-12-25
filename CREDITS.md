@@ -33,8 +33,8 @@ verwendet.
   Ton im Schlussblock) – für dieses Projekt erzeugt, KI-gestützt überarbeitet,
   keine Stockgrafik
 - `aquarell-rahmen-*.webp` (abstraktes Aquarell hinter den Porträts) und
-  `farbflaeche-*.webp` (Pinselflächen der vier Themenkarten) – für dieses
-  Projekt per eigenem Skript erzeugt, keine Stockgrafik
+  `karte-*.webp` (Grund der vier Themenkarten), dazu `foto-maske-*.webp`
+  (weiche Fotokanten) – für dieses Projekt per eigenem Skript erzeugt, keine Stockgrafik
 
 ## Icons
 
