@@ -29,11 +29,8 @@ verwendet.
 - `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
 - `logo-aquarell.webp` – Praxis-Logo als Aquarell-Fassung, von der Praxis
   bereitgestellt
-- `aquarell-wash.jpg` (Hintergrund), `aquarell-papier.webp`,
-  `aquarell-zweig-links.webp`, `aquarell-zweig-rechts.webp` und
-  `aquarell-rahmen.webp` (transparenter Rahmen für die Porträts) – eigens
-  für dieses Projekt erzeugte botanische Aquarell-Grafiken, KI-gestützt
-  überarbeitet (Bildsatz vom 21.12.2026), keine Stockgrafik
+- `aquarell-papier.webp` – für dieses Projekt erzeugte, KI-gestützt überarbeitete
+  Papierstruktur, keine Stockgrafik
 
 ## Icons
 
