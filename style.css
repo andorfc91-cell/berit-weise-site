@@ -461,6 +461,26 @@ h2 + .bw-prose{ margin-top: 1rem }
   box-shadow: 0 1px 2px rgba(104,38,57,.10), 0 16px 32px -18px rgba(104,38,57,.34);
 }
 .bw-flow .bw-testcard:hover{ border-color: var(--bw-gold); box-shadow: var(--bw-shadow-soft) }
+/* Abstraktes Aquarell hinter Berits großen Porträts: Foto und Farbe sind getrennte Ebenen */
+.bw-hero-portrait, .bw-about-media{ position: relative; isolation: isolate }
+.bw-hero-portrait::before, .bw-about-media::before{
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -16.3% -18.3%; background: url("aquarell-rahmen-berit.webp") center/100% 100% no-repeat;
+}
+.bw-about-media::before{ inset: -13.5% -18.2%; background-image: url("aquarell-rahmen-ueber.webp") }
+.bw-hero-portrait img, .bw-about-media img{ display: block; border-radius: 6px }
+.bw-hero-portrait img{ max-height: 500px }
+.bw-hero-portrait{ margin: 44px 56px 0 }
+.bw-hero-caption{ margin: 78px 0 0; text-align: center }
+.bw-flow .bw-about-media{ margin: 26px 44px 26px 26px }
+/* Themenkarten: gleiche Pinselform, nur die Farbe wechselt */
+.bw-flow .bw-card-media{ padding: 26px 26px 24px; background: center/calc(100% - 8px) calc(100% - 4px) no-repeat; overflow: visible }
+.bw-flow .bw-card-media img{ display: block; height: 190px; border-radius: 6px }
+.bw-flow .bw-card:hover .bw-card-media img{ transform: none }
+.bw-flow .bw-farbe-erwachsene{ background-image: url("farbflaeche-erwachsene.webp") }
+.bw-flow .bw-farbe-kinder{ background-image: url("farbflaeche-kinder.webp") }
+.bw-flow .bw-farbe-walk{ background-image: url("farbflaeche-walk.webp") }
+.bw-flow .bw-farbe-gesundheit{ background-image: url("farbflaeche-gesundheit.webp") }
 .bw-flow .bw-about{ padding: 40px 0 }
 .bw-flow .bw-about-grid{
   padding: 72px 60px; border-radius: var(--bw-radius-l);
@@ -503,6 +523,9 @@ h2 + .bw-prose{ margin-top: 1rem }
   /* Tablet: Porträts im Hochformat, damit der Kopf nicht angeschnitten wird */
   .bw-hero-media, .bw-about-media{ width: 330px; margin-left: auto; margin-right: auto }
   .bw-hero-portrait img, .bw-about-media img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
+  .bw-hero-portrait{ margin: 0 }
+  .bw-hero-caption{ margin-top: 62px }
+  .bw-flow .bw-about-media{ margin: 10px auto 40px }
 }
 @media (max-width: 760px){
   /* Handy und kleine Tablets: Logo unter der Unterschrift, damit Text und Knöpfe frei bleiben */
@@ -515,16 +538,19 @@ h2 + .bw-prose{ margin-top: 1rem }
   section{ padding: 60px 0 }
   .bw-btn{ white-space: normal; text-align: center; line-height: 1.2 }
   .bw-hero{ padding: 0 }
-  .bw-hero-grid{ padding: 26px 0 52px; gap: .9rem }
+  .bw-hero-grid{ padding: 48px 0 52px; gap: .9rem }
   /* Hochformat 4:5, damit der Kopf Luft hat */
   .bw-hero-media{ width: 226px; margin: 0 auto }
   .bw-hero-portrait img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
-  .bw-hero-caption{ margin: 10px -40px 0; text-align: center }
+  .bw-hero-portrait{ margin: 0 }
+  .bw-hero-caption{ margin: 42px -40px 0 }
   .bw-hero h1{ font-size: 1.8rem }
   .bw-hero .bw-tag-label{ margin-bottom: .6rem; font-size: .75rem; letter-spacing: .06em }
   .bw-hero-copy p{ font-size: 1.03rem; margin: .8rem 0 1.1rem }
   .bw-subhero{ padding: 44px 0 52px }
   .bw-foot-grid{ grid-template-columns: 1fr }
   .bw-flow .bw-about{ padding: 20px 0 }
-  .bw-flow .bw-about-grid{ padding: 44px 24px; border-radius: var(--bw-radius-m) }
+  .bw-flow .bw-about-grid{ padding: 44px 24px; border-radius: var(--bw-radius-m); gap: 34px }
+  .bw-flow .bw-about-media{ width: 226px; margin: 12px auto 20px }
+  .bw-about-media img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
 }
