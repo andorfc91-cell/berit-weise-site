@@ -38,7 +38,10 @@ verwendet.
 
 ## Icons
 
-Alle Icons (Leistungen, Navigation, Kontakt, Checklisten-Marker usw.) wurden
+Die Aquarell-Icons der Startseite (`icon-*.webp`) wurden von der Praxis
+bereitgestellt (Iconset vom 25.12.2026) und für die Website freigestellt.
+
+Alle übrigen Icons (Unterseiten, Navigation, Kontakt, Checklisten-Marker usw.) wurden
 selbst als einfache Linien-Grafiken (SVG) gezeichnet, eigens für dieses
 Projekt. Es wurden keine Icon-Bibliotheken oder fremden Icon-Sets eingebunden.
 
