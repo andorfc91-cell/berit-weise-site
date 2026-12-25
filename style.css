@@ -473,14 +473,24 @@ h2 + .bw-prose{ margin-top: 1rem }
 .bw-hero-portrait{ margin: 44px 56px 0 }
 .bw-hero-caption{ margin: 78px 0 0; text-align: center }
 .bw-flow .bw-about-media{ margin: 26px 44px 26px 26px }
-/* Themenkarten: gleiche Pinselform, nur die Farbe wechselt */
-.bw-flow .bw-card-media{ padding: 26px 26px 24px; background: center/calc(100% - 8px) calc(100% - 4px) no-repeat; overflow: visible }
-.bw-flow .bw-card-media img{ display: block; height: 190px; border-radius: 6px }
+/* Weiche Fotokanten: das Bild läuft ins Aquarell aus */
+.bw-hero-portrait img, .bw-about-media img, .bw-flow .bw-card-media img{
+  -webkit-mask: url("foto-maske-portrait.webp") center/100% 100% no-repeat; mask: url("foto-maske-portrait.webp") center/100% 100% no-repeat;
+}
+/* Themenkarten: die Karte selbst ist die gemalte Fläche, gleiche Form in vier Farben */
+.bw-flow .bw-services-grid{ gap: 34px 30px }
+.bw-flow .bw-services-grid .bw-card{ position: relative; isolation: isolate; background: none; border: 0; box-shadow: none; overflow: visible }
+.bw-flow .bw-services-grid .bw-card::before{
+  content: ""; position: absolute; z-index: -1; inset: -13px; pointer-events: none;
+  border: 52px solid transparent; border-image: var(--karte) 130 fill / 52px stretch;
+}
+.bw-karte-erwachsene{ --karte: url("karte-erwachsene.webp") }
+.bw-karte-kinder{ --karte: url("karte-kinder.webp") }
+.bw-karte-walk{ --karte: url("karte-walk.webp") }
+.bw-karte-gesundheit{ --karte: url("karte-gesundheit.webp") }
+.bw-flow .bw-card-media{ overflow: visible; padding: 1px 1px 0 }
+.bw-flow .bw-card-media img{ display: block; height: 246px; -webkit-mask-image: url("foto-maske-karte.webp"); mask-image: url("foto-maske-karte.webp") }
 .bw-flow .bw-card:hover .bw-card-media img{ transform: none }
-.bw-flow .bw-farbe-erwachsene{ background-image: url("farbflaeche-erwachsene.webp") }
-.bw-flow .bw-farbe-kinder{ background-image: url("farbflaeche-kinder.webp") }
-.bw-flow .bw-farbe-walk{ background-image: url("farbflaeche-walk.webp") }
-.bw-flow .bw-farbe-gesundheit{ background-image: url("farbflaeche-gesundheit.webp") }
 .bw-flow .bw-about{ padding: 40px 0 }
 .bw-flow .bw-about-grid{
   padding: 72px 60px; border-radius: var(--bw-radius-l);
