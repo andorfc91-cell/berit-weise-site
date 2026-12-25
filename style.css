@@ -262,6 +262,17 @@ a.bw-more{ min-height: 44px; margin-top: .6rem }
   box-shadow: var(--bw-shadow-card); overflow: hidden;
 }
 
+/* ---- Aquarell-Icons (freigestellt, je Gruppe gleich große Leinwand) ---- */
+.bw-aquarell-icon{ flex-shrink: 0 }
+.bw-aquarell-icon img{ display: block; height: auto }
+.bw-badge img{ width: 44px; height: 44px }
+.bw-pain .bw-aquarell-icon img{ margin: 0 auto 10px }
+.bw-testcard .bw-aquarell-icon{ margin: -8px 0 12px -14px }
+.bw-step .bw-aquarell-icon{ margin: -8px 0 14px -20px }
+.bw-flow .bw-trust-tile{ align-items: center; padding: 20px 22px 20px 14px; gap: 12px }
+/* Schrittzahl steht im Bild, bleibt für Vorleseprogramme im Text */
+.bw-nur-vorlesen{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
 /* ---- Pain points / symptoms ---- */
 .bw-pains{ background: linear-gradient(180deg, var(--bw-paper), var(--bw-bg)) }
 .bw-pain-grid{ display: grid; grid-template-columns: repeat(6,1fr); gap: 30px; margin: 44px 0 40px }
