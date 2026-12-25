@@ -29,8 +29,9 @@ verwendet.
 - `logo-beritweise.png`, `symbol-gold.png`, `symbol-gold-klein.png` – eigenes Praxis-Logo
 - `logo-aquarell.webp` – Praxis-Logo als Aquarell-Fassung, von der Praxis
   bereitgestellt
-- `aquarell-papier.webp` – für dieses Projekt erzeugte, KI-gestützt überarbeitete
-  Papierstruktur, keine Stockgrafik
+- `aquarell-papier.webp` (Papierstruktur) und `aquarell-wash.jpg` (Zweige Ton in
+  Ton im Schlussblock) – für dieses Projekt erzeugt, KI-gestützt überarbeitet,
+  keine Stockgrafik
 
 ## Icons
 

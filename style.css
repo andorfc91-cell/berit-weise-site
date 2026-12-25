@@ -344,7 +344,7 @@ a.bw-more{ min-height: 44px; margin-top: .6rem }
 template + .bw-cta-wrap{ padding-top: 0 } /* solange „Stimmen“ ausgeblendet ist */
 .bw-cta{
   position: relative; overflow: hidden; border-radius: var(--bw-radius-l);
-  background: linear-gradient(125deg, var(--bw-sage-deep), var(--bw-sage));
+  background: linear-gradient(125deg, rgba(104,38,57,.93), rgba(132,43,64,.88)), url("aquarell-wash.jpg") center/cover no-repeat;
   box-shadow: var(--bw-shadow-soft); padding: 68px 60px;
 }
 .bw-cta::after{ /* Praxis-Logo, schmückend */
