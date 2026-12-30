@@ -2,3 +2,12 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Nur die Testadresse bleibt aus den Suchmaschinen heraus.
+# ACHTUNG: berit-weise.de darf hier NIE noindex bekommen, sonst verschwindet die Praxis aus Google.
+# bivyhike.de nicht in robots.txt sperren, sonst sehen Suchmaschinen diesen Header nicht.
+# Nach dem Umzug (301 von bivyhike.de auf berit-weise.de) beide Regeln entfernen.
+https://bivyhike.de/*
+  X-Robots-Tag: noindex
+https://www.bivyhike.de/*
+  X-Robots-Tag: noindex

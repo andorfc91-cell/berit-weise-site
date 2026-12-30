@@ -35,6 +35,8 @@ verwendet.
 - `aquarell-rahmen-*.webp` (abstraktes Aquarell hinter den Porträts) und
   `karte-*.webp` (Grund der vier Themenkarten), dazu `foto-maske-*.webp`
   (weiche Fotokanten) – für dieses Projekt per eigenem Skript erzeugt, keine Stockgrafik
+- `nachweis-*.webp` (Über mich) – neutrale Platzhalter, für dieses Projekt erzeugt;
+  werden durch Scans der Nachweise ersetzt
 
 ## Icons
 
