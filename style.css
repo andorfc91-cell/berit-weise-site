@@ -578,12 +578,41 @@ ol.bw-feature-list{ list-style: none; padding: 0 }
 }
 .bw-nachweis-gross button svg{ width: 20px; height: 20px }
 
+/* ---- Unterseiten in der Farbe ihres Themas (gleiche Farben wie die Themenkarten) ---- */
+.bw-thema-erwachsene{ --ton: 174,127,120; --karte: url("karte-breit-erwachsene.webp"); --rahmen: url("rahmen-erwachsene.webp") }
+.bw-thema-kinder{ --ton: 196,154,108; --karte: url("karte-breit-kinder.webp"); --rahmen: url("rahmen-kinder.webp") }
+.bw-thema-walk{ --ton: 143,156,132; --karte: url("karte-breit-walk.webp"); --rahmen: url("rahmen-walk.webp") }
+.bw-thema-gesundheit{ --ton: 173,146,124; --karte: url("karte-breit-gesundheit.webp"); --rahmen: url("rahmen-gesundheit.webp") }
+.bw-thema-berit{ --ton: 205,174,140; --karte: url("karte-breit-kinder.webp"); --rahmen: url("aquarell-rahmen-berit.webp") }
+.bw-thema{ background: #faf2e9 url("aquarell-papier.webp") 0 0/480px }
+.bw-thema > section{ background: none }
+.bw-thema > .bw-subhero{ background: linear-gradient(180deg, rgba(var(--ton),.28), rgba(var(--ton),.17) 55%, rgba(var(--ton),0)); padding-bottom: 88px }
+.bw-thema .bw-subhero-media, .bw-foto-aquarell{ position: relative; isolation: isolate; margin: 34px 34px 40px }
+.bw-thema .bw-subhero-media::before, .bw-foto-aquarell::before{
+  content: ""; position: absolute; z-index: -1; inset: -17.6% -16.7%; border-radius: 0; pointer-events: none;
+  background: var(--rahmen) center/100% 100% no-repeat;
+}
+.bw-thema .bw-subhero-media img, .bw-foto-aquarell img{
+  display: block; width: 100%; aspect-ratio: 84 / 74; max-height: none; object-fit: cover; object-position: 50% 15%; border-radius: 6px; box-shadow: none;
+  -webkit-mask: url("foto-maske-karte.webp") center/100% 100% no-repeat; mask: url("foto-maske-karte.webp") center/100% 100% no-repeat;
+}
+.bw-thema .bw-kasten, .bw-thema .bw-method, .bw-thema .bw-contact-card{ position: relative; isolation: isolate; background: none; border: 0; box-shadow: none }
+.bw-thema .bw-kasten::before, .bw-thema .bw-method::before, .bw-thema .bw-contact-card::before{
+  content: ""; position: absolute; z-index: -1; inset: -9px; pointer-events: none;
+  border: 44px solid transparent; border-image: var(--karte) 130 fill / 44px stretch;
+}
+.bw-thema .bw-method-grid{ gap: 34px }
+.bw-thema .bw-chip{ background: rgba(var(--ton),.26); border-color: rgba(var(--ton),.55) }
+.bw-thema .bw-paket:not(.bw-paket-mitte){ border-color: rgba(var(--ton),.7) }
+.bw-thema .bw-feature .bw-aquarell-icon{ margin: -4px -6px 0 -14px }
+
 /* ---- Responsive ---- */
 @media (min-width: 961px){
   /* gleiche Zeilenhöhe, damit Listen in allen vier Karten auf einer Linie beginnen */
   .bw-services-grid h3{ min-height: 3.42em; display: flex; align-items: flex-end }
   .bw-services-grid .bw-muted{ min-height: 3.3em }
 }
+@media (min-width: 961px){ .bw-foto-aquarell{ margin-left: 62px } }
 @media (max-width: 960px){
   .bw-hero-grid, .bw-subhero-grid, .bw-split{ grid-template-columns: 1fr }
   .bw-split.bw-split-flip > :first-child, .bw-split.bw-split-flip > :last-child{ order: 0 }
@@ -592,6 +621,7 @@ ol.bw-feature-list{ list-style: none; padding: 0 }
   .bw-hero-portrait img{ max-height: 360px }
   .bw-subhero-media{ order: -1; margin-bottom: 1.6rem }
   .bw-subhero-media img{ max-height: 320px }
+  .bw-thema .bw-subhero-media, .bw-foto-aquarell{ width: min(400px, 74%); margin: 34px auto 58px }
   .bw-services-grid, .bw-tests-grid{ grid-template-columns: repeat(2,1fr) }
   .bw-pain-grid{ grid-template-columns: repeat(3,1fr) }
   .bw-method-grid{ grid-template-columns: repeat(2,1fr) }
