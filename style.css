@@ -605,6 +605,16 @@ ol.bw-feature-list{ list-style: none; padding: 0 }
 .bw-thema .bw-chip{ background: rgba(var(--ton),.26); border-color: rgba(var(--ton),.55) }
 .bw-thema .bw-paket:not(.bw-paket-mitte){ border-color: rgba(var(--ton),.7) }
 .bw-thema .bw-feature .bw-aquarell-icon{ margin: -4px -6px 0 -14px }
+.bw-thema .bw-aquarell-icon img{ object-fit: contain }
+.bw-thema .bw-method .bw-aquarell-icon{ margin: -10px 0 -6px -18px }
+.bw-thema .bw-contact-row{ gap: 12px }
+.bw-thema .bw-contact-row .bw-aquarell-icon{ margin: -14px 0 0 -14px }
+.bw-emdr-band .bw-aquarell-icon{ margin: -18px -14px -18px -18px }
+@media (max-width: 600px){
+  .bw-thema .bw-contact-row{ gap: 6px }
+  .bw-thema .bw-contact-row .bw-aquarell-icon{ width: 74px; margin: -10px 0 0 -26px }
+  .bw-thema .bw-contact-row .bw-aquarell-icon img{ width: 74px }
+}
 
 /* ---- Responsive ---- */
 @media (min-width: 961px){
