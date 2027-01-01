@@ -35,9 +35,9 @@
   --bw-ink-soft: #6d5655;
   --bw-gold: #a17b49;
 
-  --bw-radius-l: 40px;   /* große Flächen */
-  --bw-radius-m: 28px;   /* Karten */
-  --bw-radius-s: 18px;   /* kleine Elemente */
+  --bw-radius-l: 10px;   /* große Flächen */
+  --bw-radius-m: 8px;    /* Karten */
+  --bw-radius-s: 6px;    /* kleine Elemente */
   --bw-radius-pill: 999px;
 
   --bw-shadow-soft: 0 24px 60px -22px rgba(104,38,57,.28);
@@ -199,25 +199,7 @@ body.bw-scroll-lock{ overflow: hidden }
 section{ padding: 88px 0 }
 .bw-hero-top{ padding-top: 56px }
 
-/* ---- Scroll reveal ---- */
-.bw-reveal{ opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease }
-.bw-reveal.bw-visible{ opacity: 1; transform: none }
-.bw-services-grid .bw-reveal:nth-child(2), .bw-tests-grid .bw-reveal:nth-child(2),
-.bw-trust-grid .bw-reveal:nth-child(2), .bw-steps .bw-reveal:nth-child(2),
-.bw-voices-grid .bw-reveal:nth-child(2) { transition-delay: .08s }
-.bw-services-grid .bw-reveal:nth-child(3), .bw-tests-grid .bw-reveal:nth-child(3),
-.bw-trust-grid .bw-reveal:nth-child(3), .bw-steps .bw-reveal:nth-child(3) { transition-delay: .16s }
-.bw-services-grid .bw-reveal:nth-child(4), .bw-tests-grid .bw-reveal:nth-child(4),
-.bw-trust-grid .bw-reveal:nth-child(4) { transition-delay: .24s }
-.bw-trust-grid .bw-reveal:nth-child(5){ transition-delay: .32s }
-.bw-trust-grid .bw-reveal:nth-child(6){ transition-delay: .4s }
-@media (scripting: none){
-  .bw-reveal{ opacity: 1; transform: none }
-}
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior: auto }
-  .bw-reveal{ opacity: 1; transform: none; transition: none }
-}
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto } }
 
 /* ---- Hero ---- */
 .bw-hero{
@@ -696,3 +678,336 @@ ol.bw-feature-list{ list-style: none; padding: 0 }
   .bw-flow .bw-about-media{ width: 226px; margin: 12px auto 20px }
   .bw-about-media img{ aspect-ratio: 4 / 5; max-height: none; object-position: center 0 }
 }
+
+/* ================================================================
+   Stil Januar 2027: Aquarell nur an wenigen Stellen, sonst Schrift,
+   feine Linien und Raum. Regeln: DESIGN-Praxis.md
+   ================================================================ */
+.bw-btn{ border-radius: 6px; box-shadow: none !important; font-weight: 650 }
+.bw-stil h2{ font-size: 2.75rem; line-height: 1.15; max-width: 17em; text-wrap: balance }
+.bw-stil .bw-subhead{ margin: 1rem 0 0 }
+.bw-stil .bw-textlink, .bw-stil .bw-more{ color: var(--bw-red); font-weight: 650; font-size: 1rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: rgba(132,43,64,.45) }
+.bw-stil > section{ padding: 104px 0 }
+.bw-zeichnung{ flex-shrink: 0 }
+.bw-stil .bw-zeichnung img{ display: block; width: auto; height: auto }
+
+/* Einstieg: großes Aquarell, das rechts aus dem Bild läuft */
+.bw-stil > .bw-hero{ padding: 0; overflow: hidden }
+.bw-stil .bw-hero-grid{ grid-template-columns: 1fr 470px; gap: 90px; padding: 84px 0 110px }
+.bw-stil .bw-hero h1{ font-size: 4.3rem; line-height: 1.08 }
+.bw-stil .bw-hero h1 span{ font-style: normal; color: var(--bw-red); margin-top: .18em; font-size: .66em; line-height: 1.18 }
+.bw-stil .bw-hero-copy p{ font-size: 1.15rem; line-height: 1.7; margin: 1.9rem 0 2.3rem; max-width: 540px }
+.bw-stil .bw-hero-actions{ align-items: center; gap: 2rem }
+.bw-stil .bw-hero-portrait::before{ inset: -20% -46% -19% -27% }
+.bw-stil .bw-hero-caption{ position: relative; margin-top: 34px }
+
+/* Themen: zwei mal zwei, Foto links, gemalte Fläche */
+.bw-stil .bw-services-grid{ grid-template-columns: 1fr 1fr; gap: 40px 44px; margin-top: 60px }
+.bw-stil .bw-services-grid .bw-card{ display: grid; grid-template-columns: 218px 1fr; align-items: stretch; min-height: 330px }
+.bw-stil .bw-card-media{ padding: 6px 0 6px 6px }
+.bw-stil .bw-card-media img{ height: 100%; width: 100% }
+.bw-stil .bw-card-body{ padding: 30px 26px 24px 20px }
+.bw-stil .bw-services-grid h3{ min-height: 0; display: block; font-size: 1.5rem; line-height: 1.2 }
+.bw-stil .bw-services-grid .bw-muted{ min-height: 0; font-size: 1rem; margin: .3rem 0 .4rem }
+.bw-stil .bw-card-body .bw-list{ margin-top: .6rem; gap: 7px }
+.bw-stil .bw-card-body .bw-list li, .bw-stil .bw-testcard .bw-list li{ padding-left: 16px; font-size: .95rem }
+.bw-stil .bw-card-body .bw-list li::before, .bw-stil .bw-testcard .bw-list li::before{ -webkit-mask: none; mask: none; width: 7px; height: 1px; top: .78em; background: var(--bw-gold) }
+.bw-stil .bw-emdr-band{ background: none; border: 0; border-top: 1px solid #cdb09c; border-bottom: 1px solid #cdb09c; border-radius: 0; padding: 34px 0; margin-top: 64px; gap: 36px }
+.bw-stil .bw-emdr-band .bw-zeichnung img{ max-height: 74px }
+.bw-stil .bw-emdr-band h3{ font-size: 1.5rem }
+
+/* Belastungen: Sätze als Text, feine Linien */
+.bw-stil > .bw-pains{ padding-top: 0 }
+.bw-stil .bw-pain-grid{ grid-template-columns: 1fr 1fr; gap: 0 64px; margin: 0 0 44px }
+.bw-stil .bw-pain{ display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 22px; text-align: left; padding: 20px 0; border-bottom: 1px solid var(--bw-line) }
+.bw-stil .bw-pain .bw-zeichnung img{ max-width: 62px; max-height: 50px; margin: 0 auto }
+.bw-stil .bw-pain p{ font: 500 1.4rem/1.3 "Weise Serif", Georgia, serif; color: var(--bw-sage-deep) }
+.bw-stil .bw-script-line{ text-align: left; font-size: 2.2rem; font-weight: 600 }
+
+/* Selbsttests: eine ruhige Fläche mit vier Feldern */
+.bw-stil > .bw-tests{ background: #fffdf9; border-top: 1px solid var(--bw-line); border-bottom: 1px solid var(--bw-line) }
+.bw-stil .bw-tests-grid{ gap: 0; margin-top: 56px }
+.bw-flow.bw-stil .bw-testcard{ background: none; border: 0; border-left: 1px solid var(--bw-line); border-radius: 0; box-shadow: none; padding: 4px 28px 4px; min-height: 0 }
+.bw-flow.bw-stil .bw-testcard:first-child{ border-left: 0; padding-left: 0 }
+.bw-stil .bw-testcard .bw-zeichnung{ height: 70px; margin-bottom: 20px; display: flex; align-items: center }
+.bw-stil .bw-testcard .bw-zeichnung img{ max-width: 84px; max-height: 66px }
+.bw-stil .bw-testcard h3{ font-size: 1.35rem; line-height: 1.22; min-height: 2.44em }
+.bw-stil .bw-testcard .bw-list{ gap: 9px; margin-bottom: 22px }
+.bw-stil .bw-tests-note{ text-align: left; font-size: .95rem; margin-top: 40px }
+
+/* Ablauf: Überschrift links, Schritte rechts */
+.bw-stil .bw-zwei{ display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; align-items: start }
+.bw-stil .bw-steps{ display: block; margin: 0 }
+.bw-stil.bw-stil .bw-step{ background: none; border: 0; border-radius: 0; box-shadow: none; display: grid; grid-template-columns: 140px 1fr; column-gap: 34px; padding: 30px 0; border-top: 1px solid var(--bw-line); align-items: start }
+.bw-stil.bw-stil .bw-step:last-child{ border-bottom: 1px solid var(--bw-line) }
+.bw-stil .bw-step .bw-zeichnung{ grid-row: 1 / 3; align-self: center }
+.bw-stil .bw-step .bw-zeichnung img{ max-width: 126px; max-height: 76px }
+.bw-stil .bw-step strong{ font-size: 1.45rem; margin: 0 0 .35rem }
+.bw-stil .bw-step p{ font-size: 1.02rem }
+
+/* Vorteile: offene Liste ohne Kästen */
+.bw-stil > .bw-trust{ padding-top: 0 }
+.bw-stil .bw-trust-grid{ gap: 0 54px; margin-top: 48px }
+.bw-flow.bw-stil .bw-trust-tile{ background: none; border: 0; border-top: 1px solid var(--bw-line); border-radius: 0; box-shadow: none; padding: 26px 0; gap: 20px; align-items: center }
+.bw-stil .bw-trust-tile .bw-zeichnung{ width: 58px; flex-shrink: 0 }
+.bw-stil .bw-trust-tile .bw-zeichnung img{ max-width: 52px; max-height: 50px }
+.bw-stil .bw-trust-tile b{ font-size: 1.08rem }
+.bw-stil .bw-trust-tile p{ font-size: .98rem }
+.bw-stil .bw-bewertungen{ text-align: left; margin-top: 26px; font-size: 1rem }
+.bw-stil .bw-beruf{ font-size: 1.05rem; font-weight: 600; color: var(--bw-ink-soft); margin-bottom: 1.3rem }
+.bw-stil .bw-hero-grid{ grid-template-columns: 1fr 440px; gap: 130px; padding: 70px 0 64px }
+.bw-stil .bw-hero-portrait{ margin: 62px -30px 0 30px }
+.bw-stil .bw-hero-portrait img{ width: 100%; height: 540px; max-height: none }
+.bw-stil .bw-hero-portrait::before{ inset: -17.2% -20.5% -17% -20.5% }
+.bw-stil .bw-hero-caption{ margin: 104px -30px 0 30px; text-align: center }
+.bw-stil .bw-hero-caption .bw-signature{ font-size: 1.55rem }
+.bw-stil .bw-hero-caption span + span{ font-size: .875rem }
+.bw-stil .bw-subhead{ max-width: 680px; text-wrap: balance }
+.bw-stil > .bw-about{ background: var(--bw-sage-deep); padding: 84px 0 }
+.bw-flow.bw-stil .bw-about-grid{ background: none; box-shadow: none; border-radius: 0; padding: 0; grid-template-columns: 400px 1fr; gap: 90px }
+.bw-flow.bw-stil .bw-about-media{ margin: 46px 20px 46px 54px }
+.bw-stil .bw-about-copy .bw-list li{ padding-left: 24px; font-size: 1rem }
+.bw-stil .bw-about-copy .bw-list li::before{ -webkit-mask: none; mask: none; width: 12px; height: 1px; top: .82em; background: #f1db89 }
+.bw-stil > .bw-trust{ padding-bottom: 84px }
+.bw-stil .bw-cta{ border-radius: 10px; box-shadow: none }
+
+/* ---- Themenseite ---- */
+.bw-stil .bw-subhero-grid{ grid-template-columns: 1fr 500px; gap: 90px }
+.bw-stil > .bw-subhero{ padding: 76px 0 84px }
+.bw-stil .bw-subhero h1{ font-size: 4.1rem; line-height: 1.08 }
+.bw-stil .bw-subhero h1 span{ font-size: .72em; margin-top: .18em; line-height: 1.15 }
+.bw-stil .bw-subhero p{ font-size: 1.13rem; line-height: 1.7; margin-top: 1.7rem }
+.bw-stil .bw-subhero-actions{ align-items: center; gap: 2rem; margin-top: 2.1rem }
+.bw-stil .bw-subhero-media{ margin: 70px 4px 70px 34px }
+.bw-stil .bw-split{ grid-template-columns: 1.35fr 1fr; gap: 90px; align-items: start }
+.bw-stil .bw-foto img{ width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 6px }
+.bw-themenliste{ list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 2rem }
+.bw-themenliste li{ padding: 13px 0; border-bottom: 1px solid rgba(var(--ton),.6); color: var(--bw-sage-deep); font-weight: 550 }
+.bw-stil > .bw-mark-methods{ padding-top: 10px }
+.bw-stil .bw-method-grid{ gap: 0 54px; margin-top: 52px }
+.bw-thema.bw-stil .bw-method{ border-top: 1px solid rgba(var(--ton),.8); border-radius: 0; padding: 30px 0 0 }
+.bw-thema.bw-stil .bw-method::before{ display: none }
+.bw-stil .bw-method .bw-zeichnung{ height: 76px; display: flex; align-items: center }
+.bw-stil .bw-method .bw-zeichnung img{ max-width: 88px; max-height: 72px }
+.bw-stil .bw-method h3{ font-size: 1.4rem; margin: 18px 0 10px }
+.bw-stil .bw-method p{ font-size: 1rem }
+.bw-stil > .bw-mark-process{ padding-top: 20px }
+.bw-stil .bw-kosten-zeile{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 80px; align-items: center; margin-top: 96px }
+.bw-stil .bw-kasten h3, .bw-stil .bw-hinweis h3{ font-size: 1.6rem }
+.bw-thema.bw-stil .bw-kasten{ padding: 46px 48px }
+.bw-stil .bw-hinweis p{ margin-top: .9rem; font-size: 1rem; line-height: 1.75 }
+
+/* ---- Handy ---- */
+@media (max-width: 960px){
+  .bw-stil h2{ font-size: 1.95rem }
+  .bw-stil > section{ padding: 64px 0 }
+  .bw-stil .bw-beruf{ font-size: .95rem; margin-bottom: .7rem }
+  .bw-stil .bw-hero-grid, .bw-stil .bw-subhero-grid, .bw-stil .bw-zwei, .bw-stil .bw-kosten-zeile, .bw-stil .bw-split, .bw-stil .bw-services-grid, .bw-stil .bw-tests-grid, .bw-stil .bw-pain-grid, .bw-stil .bw-trust-grid, .bw-stil .bw-method-grid, .bw-flow.bw-stil .bw-about-grid{ grid-template-columns: minmax(0,1fr) }
+  .bw-stil .bw-hero-grid{ gap: 0; padding: 50px 0 20px }
+  .bw-stil .bw-hero-media{ width: 214px; margin: 0 auto 34px }
+  .bw-stil .bw-hero-portrait{ margin: 0 }
+  .bw-stil .bw-hero-portrait img{ height: auto; aspect-ratio: 4 / 5; object-position: center 0 }
+  .bw-stil .bw-hero-portrait::before{ inset: -16.3% -22% }
+  .bw-stil .bw-hero-caption{ margin: 46px -50px 0 }
+  .bw-stil .bw-hero-caption .bw-signature{ font-size: 1.35rem }
+  .bw-stil .bw-hero h1, .bw-stil .bw-subhero h1{ font-size: 2.45rem }
+  .bw-stil .bw-hero h1 span, .bw-stil .bw-subhero h1 span{ font-size: .7em }
+  .bw-stil .bw-hero-copy p, .bw-stil .bw-subhero p{ font-size: 1.05rem; line-height: 1.65; margin: 1.1rem 0 1.5rem }
+  .bw-stil .bw-hero-actions, .bw-stil .bw-subhero-actions{ gap: 1.1rem 1.6rem; margin-top: 0 }
+  .bw-stil .bw-hero-actions .bw-btn, .bw-stil .bw-subhero-actions .bw-btn{ width: 100% }
+  .bw-stil .bw-hero-actions .bw-textlink, .bw-stil .bw-subhero-actions .bw-textlink{ padding: 9px 0 }
+  .bw-stil .bw-services-grid{ gap: 34px; margin-top: 36px }
+  .bw-stil .bw-services-grid .bw-card{ grid-template-columns: minmax(0,1fr); min-height: 0 }
+  .bw-stil .bw-card-media{ padding: 4px 4px 0 }
+  .bw-stil .bw-card-media img{ height: 220px }
+  .bw-stil .bw-card-body{ padding: 14px 24px 18px }
+  .bw-stil .bw-emdr-band{ grid-template-columns: 1fr; gap: 16px; margin-top: 48px; padding: 30px 0 }
+  .bw-stil .bw-emdr-band .bw-zeichnung img{ max-height: 62px }
+  .bw-stil .bw-pain{ grid-template-columns: 54px 1fr; gap: 18px; padding: 15px 0 }
+  .bw-stil .bw-pain .bw-zeichnung img{ max-width: 50px; max-height: 42px }
+  .bw-stil .bw-pain p{ font-size: 1.2rem }
+  .bw-stil .bw-pain-grid{ margin-bottom: 30px }
+  .bw-stil .bw-script-line{ font-size: 1.75rem }
+  .bw-stil .bw-tests-grid{ margin-top: 34px }
+  .bw-flow.bw-stil .bw-testcard, .bw-flow.bw-stil .bw-testcard:first-child{ display: grid; grid-template-columns: 62px 1fr; column-gap: 20px; border: 0; border-top: 1px solid var(--bw-line); padding: 26px 0 18px }
+  .bw-stil .bw-testcard .bw-zeichnung{ grid-row: 1 / 4; height: auto; align-items: flex-start; margin: 2px 0 0 }
+  .bw-stil .bw-testcard .bw-zeichnung img{ max-width: 60px; max-height: 52px }
+  .bw-stil .bw-testcard h3{ min-height: 0; margin-bottom: 10px }
+  .bw-stil .bw-testcard .bw-list{ margin-bottom: 8px }
+  .bw-stil .bw-testcard .bw-more{ min-height: 44px; align-items: center; margin: 0 }
+  .bw-stil .bw-tests-note{ margin-top: 20px }
+  .bw-stil > .bw-about{ padding: 56px 0 }
+  .bw-flow.bw-stil .bw-about-grid{ gap: 58px }
+  .bw-flow.bw-stil .bw-about-media{ width: 214px; margin: 34px auto 0 }
+  .bw-stil .bw-about-actions .bw-btn{ width: 100% }
+  .bw-stil .bw-zwei{ gap: 30px }
+  .bw-stil.bw-stil .bw-step, .bw-stil .bw-step{ grid-template-columns: 84px 1fr; column-gap: 20px; padding: 24px 0 }
+  .bw-stil .bw-step .bw-zeichnung{ align-self: start; margin-top: 2px }
+  .bw-stil .bw-step .bw-zeichnung img{ max-width: 84px; max-height: 56px }
+  .bw-stil .bw-step strong{ font-size: 1.25rem }
+  .bw-stil .bw-trust-grid{ margin-top: 32px }
+  .bw-flow.bw-stil .bw-trust-tile{ padding: 17px 0 }
+  .bw-stil .bw-trust-tile .bw-zeichnung{ width: 50px }
+  .bw-stil .bw-trust-tile .bw-zeichnung img{ max-width: 44px; max-height: 42px }
+  .bw-stil > .bw-trust{ padding-top: 0 }
+  .bw-stil .bw-cta{ padding: 44px 26px 168px }
+  /* Themenseite */
+  .bw-stil > .bw-subhero{ padding: 44px 0 30px }
+  .bw-stil .bw-subhero-grid{ gap: 0 }
+  .bw-stil .bw-subhero-media{ width: 264px; margin: 30px auto 74px }
+  .bw-stil .bw-split{ gap: 40px }
+  .bw-themenliste{ grid-template-columns: 1fr; margin-top: 1.4rem }
+  .bw-themenliste li{ padding: 11px 0 }
+  .bw-stil .bw-method-grid{ gap: 34px; margin-top: 34px }
+  .bw-thema.bw-stil .bw-method{ padding-top: 22px }
+  .bw-stil .bw-kosten-zeile{ gap: 44px; margin-top: 56px }
+  .bw-thema.bw-stil .bw-kasten{ padding: 34px 28px }
+}
+@media (max-width: 960px){
+  /* Einstieg: Knopf vor dem Absatz, damit er früh sichtbar ist */
+  .bw-stil .bw-hero-copy{ display: flex; flex-direction: column }
+  .bw-stil .bw-hero-copy p{ order: 3; margin: 1.5rem 0 0 }
+  .bw-stil .bw-hero-actions{ order: 2; margin-top: 1.3rem; gap: .4rem }
+  .bw-stil .bw-hero-grid{ padding-top: 42px }
+  .bw-stil .bw-hero-media{ width: 184px; margin-bottom: 24px }
+  .bw-stil .bw-hero-caption{ margin: 38px -80px 0 }
+  .bw-stil .bw-hero-caption .bw-signature{ font-size: 1.25rem; line-height: 1.3 }
+  .bw-stil .bw-hero-caption span + span{ font-size: .8rem }
+  .bw-stil .bw-hero h1{ font-size: 2.3rem }
+  .bw-stil .bw-beruf{ margin-bottom: .5rem }
+  .bw-stil .bw-karte-gesundheit .bw-card-media img{ object-position: 50% 74% !important }
+  .bw-themenliste li{ padding: 9px 0 }
+}
+.bw-stil h1{ text-wrap: balance }
+@media (max-width: 960px){
+  .bw-stil .bw-subhero-grid > div:first-child{ display: flex; flex-direction: column }
+  .bw-stil .bw-subhero .bw-subhero-actions{ order: 1; margin-top: 1.3rem; gap: .4rem }
+  .bw-stil .bw-subhero .bw-preiszeile{ order: 2; margin: .5rem 0 0 }
+  .bw-stil .bw-subhero p:not(.bw-preiszeile){ order: 3; margin: 1.2rem 0 0 }
+  .bw-stil .bw-subhero-media{ width: 240px; margin: 20px auto 62px }
+}
+
+/* ---- Weitere Unterseiten ---- */
+.bw-recht{ background: #faf2e9 url("aquarell-papier.webp") 0 0/480px }
+.bw-recht > section{ background: none }
+.bw-stil.bw-recht > .bw-subhero{ background: none; padding: 76px 0 0 }
+.bw-recht.bw-stil .bw-subhero h1{ font-size: 3.1rem; max-width: none }
+.bw-recht .bw-wrap.bw-prose{ max-width: none }
+.bw-recht .bw-prose > *{ max-width: 760px; overflow-wrap: anywhere }
+.bw-recht .bw-prose h2{ hyphens: auto }
+.bw-recht.bw-stil > section + section{ padding-top: 48px }
+.bw-recht.bw-stil .bw-prose h2{ font-size: 1.55rem }
+.bw-stil .bw-prose p{ line-height: 1.75 }
+
+.bw-stil .bw-kasten h2{ font-size: 1.8rem }
+.bw-stil .bw-split > .bw-kasten{ margin-top: 10px }
+.bw-stil .bw-kasten .bw-list li, .bw-stil .bw-split .bw-list li, .bw-werte .bw-list li{ padding-left: 24px; font-size: 1rem }
+.bw-stil .bw-list li::before{ -webkit-mask: none; mask: none; width: 12px; height: 1px; top: .82em; background: var(--bw-gold) }
+.bw-stil .bw-feature-list{ gap: 0; margin-top: 2rem }
+.bw-stil .bw-feature{ gap: 26px; align-items: center; padding: 22px 0; border-top: 1px solid rgba(var(--ton),.8) }
+.bw-stil .bw-feature:last-child{ border-bottom: 1px solid rgba(var(--ton),.8) }
+.bw-stil .bw-feature .bw-zeichnung{ width: 72px }
+.bw-stil .bw-feature .bw-zeichnung img{ max-width: 66px; max-height: 58px; margin: 0 auto }
+.bw-stil .bw-feature b{ font: 600 1.25rem/1.3 "Weise Serif", Georgia, serif }
+.bw-stil .bw-feature p{ font-size: 1rem }
+.bw-stil .bw-ziffer{ width: 44px; flex-shrink: 0; font-size: 2.3rem; color: var(--bw-red) }
+.bw-stil .bw-fragen{ gap: 0 64px; margin-top: 44px }
+.bw-stil .bw-fragen > div{ border-top: 1px solid rgba(var(--ton),.8); padding: 24px 0 30px }
+.bw-stil .bw-fragen h3{ font-size: 1.3rem }
+.bw-stil .bw-fragen ~ div{ margin-top: 26px !important }
+.bw-hinweis h3{ font-size: 1.45rem }
+.bw-hinweis p{ margin-top: .8rem; max-width: 780px }
+.bw-stil .bw-mark-faq .bw-hinweis{ border-left: 2px solid var(--bw-red); padding: 4px 0 4px 26px }
+
+/* Pakete: drei Spalten mit feinen Linien statt Kästen */
+.bw-stil .bw-pakete{ gap: 0 54px; margin-top: 30px }
+.bw-stil .bw-paket{ background: none; border: 0; border-top: 1px solid rgba(var(--ton),.8); border-radius: 0; padding: 26px 0 10px }
+.bw-stil .bw-paket-mitte{ border-top: 3px solid var(--bw-gold); padding-top: 24px }
+
+/* Über mich */
+.bw-stil .bw-erlaubnis{ background: none; border: 0; border-left: 2px solid var(--bw-gold); border-radius: 0; padding: 4px 0 4px 26px }
+.bw-werte{ background: var(--bw-sage-deep); border-radius: var(--bw-radius-m); padding: 52px 50px; color: #fff }
+.bw-werte h2{ color: #fff; font-size: 2.1rem }
+.bw-stil .bw-werte .bw-list{ gap: 16px; margin-top: 1.8rem }
+.bw-stil .bw-werte .bw-list li{ color: rgba(255,255,255,.92) }
+.bw-stil .bw-werte .bw-list li::before{ background: #f1db89 }
+.bw-adresse{ margin-top: 26px }
+.bw-thema-berit.bw-stil .bw-split{ gap: 80px }
+
+/* Kontakt */
+.bw-stil .bw-contact-card h2{ font-size: 2.1rem }
+.bw-stil .bw-contact-row, .bw-thema.bw-stil .bw-contact-row{ gap: 26px; margin-bottom: 30px }
+.bw-stil .bw-contact-row .bw-zeichnung{ width: 58px; padding-top: 2px }
+.bw-stil .bw-contact-row .bw-zeichnung img{ max-width: 52px; max-height: 50px; margin: 0 auto }
+.bw-stil .bw-contact-row b{ font-size: 1.08rem }
+.bw-kontakt-seite{ display: flex; flex-direction: column; gap: 34px }
+.bw-stil .bw-contact-grid{ gap: 74px }
+.bw-stil .bw-kontakt-seite .bw-hinweis{ border-top: 1px solid rgba(var(--ton),.9); padding-top: 26px }
+
+/* ---- Kleinere Laptops ---- */
+@media (min-width: 961px) and (max-width: 1240px){
+  .bw-stil .bw-hero-grid{ grid-template-columns: 1fr 340px; gap: 90px }
+  .bw-stil .bw-hero-portrait{ margin: 50px 20px 0 -20px }
+  .bw-stil .bw-hero-portrait img{ height: 420px }
+  .bw-stil .bw-hero-caption{ margin: 84px 0 0 -40px }
+  .bw-stil .bw-hero h1, .bw-stil .bw-subhero h1{ font-size: 3.3rem }
+  .bw-stil .bw-subhero-grid{ grid-template-columns: 1fr 410px; gap: 70px }
+  .bw-stil .bw-split, .bw-stil .bw-contact-grid, .bw-thema-berit.bw-stil .bw-split{ gap: 54px }
+  .bw-stil .bw-services-grid{ gap: 34px 30px }
+  .bw-stil .bw-services-grid .bw-card{ grid-template-columns: 168px 1fr }
+  .bw-stil .bw-services-grid h3{ font-size: 1.35rem }
+  .bw-stil .bw-trust-grid, .bw-stil .bw-pakete, .bw-stil .bw-method-grid{ column-gap: 34px }
+  .bw-flow.bw-stil .bw-testcard{ padding-left: 20px; padding-right: 18px }
+  .bw-flow.bw-stil .bw-about-grid{ grid-template-columns: 340px 1fr; gap: 60px }
+}
+
+/* ---- Tablet: eine Spalte, aber breitere Karten und mehrspaltige Listen ---- */
+@media (min-width: 601px) and (max-width: 960px){
+  .bw-stil .bw-hero-grid{ padding-top: 70px }
+  .bw-stil .bw-hero-media{ width: 270px }
+  .bw-stil .bw-hero-caption{ margin-top: 66px }
+  .bw-stil .bw-subhero-media{ width: 380px; margin: 34px auto 84px }
+  .bw-flow.bw-stil .bw-about-media{ width: 270px }
+  .bw-stil .bw-hero-actions .bw-btn, .bw-stil .bw-subhero-actions .bw-btn, .bw-stil .bw-about-actions .bw-btn{ width: auto }
+  .bw-stil .bw-hero-actions, .bw-stil .bw-subhero .bw-subhero-actions{ gap: 1.8rem }
+  .bw-stil .bw-hero h1, .bw-stil .bw-subhero h1{ font-size: 3rem }
+  .bw-stil .bw-services-grid .bw-card{ grid-template-columns: 240px 1fr; min-height: 300px }
+  .bw-stil .bw-card-media{ padding: 6px 0 6px 6px }
+  .bw-stil .bw-card-media img{ height: 100% }
+  .bw-stil .bw-card-body{ padding: 28px 28px 22px 22px }
+  .bw-stil .bw-pain-grid, .bw-stil .bw-trust-grid{ grid-template-columns: 1fr 1fr; column-gap: 40px }
+  .bw-themenliste{ grid-template-columns: 1fr 1fr }
+  .bw-stil .bw-foto img{ aspect-ratio: 3 / 2; object-position: 50% 30% }
+  .bw-stil .bw-emdr-band{ grid-template-columns: 90px 1fr }
+}
+
+/* ---- Handy, übrige Unterseiten ---- */
+@media (max-width: 960px){
+  .bw-recht.bw-stil > .bw-subhero{ padding: 44px 0 0 }
+  .bw-stil .bw-pakete{ grid-template-columns: 1fr; gap: 22px }
+  .bw-stil .bw-contact-grid{ gap: 46px }
+  .bw-thema-berit.bw-stil .bw-split{ gap: 44px }
+  .bw-recht.bw-stil .bw-subhero-grid > div:first-child{ display: block }
+}
+@media (max-width: 600px){
+  .bw-recht.bw-stil .bw-subhero h1{ font-size: 2.1rem; overflow-wrap: anywhere; hyphens: auto }
+  .bw-stil .bw-feature{ gap: 16px; align-items: flex-start; padding: 20px 0 }
+  .bw-stil .bw-feature .bw-zeichnung{ width: 54px; padding-top: 2px }
+  .bw-stil .bw-feature .bw-zeichnung img{ max-width: 54px; max-height: 48px }
+  .bw-stil .bw-feature b{ font-size: 1.18rem }
+  .bw-stil .bw-ziffer{ width: 34px; font-size: 2rem }
+  .bw-stil .bw-fragen > div{ padding: 20px 0 22px }
+  .bw-werte{ padding: 36px 26px }
+  .bw-thema.bw-stil .bw-contact-card{ padding: 34px 24px }
+  .bw-thema.bw-stil .bw-contact-row{ gap: 16px }
+  .bw-stil .bw-contact-row .bw-zeichnung{ width: 42px }
+  .bw-stil .bw-contact-row .bw-zeichnung img{ max-width: 42px; max-height: 40px }
+}
+
+/* ---- Selbsttests: gleiche Formen, Funktionen unverändert ---- */
+.wrap .breath{ display: none }
+.wrap .eyebrow{ letter-spacing: 0; text-transform: none; font-size: 1rem; color: var(--bw-ink-soft); padding-right: 0 }
+.wrap h1{ font-size: 2.3rem; line-height: 1.15; max-width: none; text-wrap: balance }
+.wrap .card{ border-radius: 10px; box-shadow: none; background: #fffdf9 }
+.wrap .btn, .wrap .option, .wrap .recommend, .wrap .recommend a, .wrap .rec-card, .wrap .rec-link, .wrap .choice, .wrap .tech-card, .wrap .impulse{ border-radius: 6px }
+.wrap .section-label, .wrap .done-eyebrow, .wrap .result-eyebrow, .wrap .rec-rank, .wrap .recommend-label{ letter-spacing: 0; text-transform: none; font-size: .95rem }

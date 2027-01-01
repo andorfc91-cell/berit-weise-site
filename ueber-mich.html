@@ -79,12 +79,12 @@
   <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
 </div>
 
-<main class="bw-thema bw-thema-berit">
+<main class="bw-thema bw-thema-berit bw-stil">
 
   <section class="bw-subhero bw-mark-intro">
     <div class="bw-wrap bw-subhero-grid">
       <div>
-        <div class="bw-tag-label">Über mich</div>
+        <div class="bw-beruf">Über mich</div>
         <h1>Ich bin Berit –<span>und ich bin gern hier für dich.</span></h1>
         <p>Ich glaube daran, dass jeder Mensch die Fähigkeit zur Veränderung bereits in sich trägt. Meine Aufgabe ist es, diesen Weg gemeinsam mit dir zu finden – mit Geduld, Neugier und einem echten Interesse an dir als Person.</p>
         <div class="bw-subhero-actions">
@@ -99,9 +99,8 @@
 
   <section>
     <div class="bw-wrap">
-      <div class="bw-split bw-reveal" style="gap:60px">
+      <div class="bw-split">
         <div>
-          <div class="bw-tag-label">Mein Weg</div>
           <h2>Es geht vorüber. Und es geht weiter.</h2>
           <div class="bw-prose">
             <p>Ich bin Berit Weise, 1980 in Dresden geboren, verheiratet und Mutter von zwei Kindern.</p>
@@ -111,7 +110,7 @@
           </div>
           <p class="bw-vertraulich"><strong>Vertraulich.</strong> Was du mir erzählst, bleibt bei mir. Dazu verpflichte ich mich.</p>
         </div>
-        <div class="bw-foto-aquarell">
+        <div class="bw-foto">
           <img loading="lazy" src="berit-portrait-sessel.jpg" alt="Berit Weise im roten Sessel">
         </div>
       </div>
@@ -120,9 +119,8 @@
 
   <section class="bw-mark-methods">
     <div class="bw-wrap">
-      <div class="bw-tag-label">Ausbildung &amp; Fortbildungen</div>
       <h2>Was ich mitbringe</h2>
-      <div class="bw-erlaubnis bw-reveal">
+      <div class="bw-erlaubnis">
         <h3>Heilpraktikerin für Psychotherapie</h3>
         <p>Erlaubnis zur Ausübung der Heilkunde, beschränkt auf das Gebiet der Psychotherapie, erteilt 2019 vom Landratsamt Augsburg</p>
       </div>
@@ -151,29 +149,28 @@
       </div>
       <dialog class="bw-nachweis-gross" aria-label="Nachweis vergrößert">
         <button type="button" aria-label="Schließen"><svg viewBox="0 0 24 24"><use href="#ico-close"/></svg></button>
-        <img alt="">
+        <img loading="lazy" alt="">
       </dialog>
     </div>
   </section>
 
   <section>
     <div class="bw-wrap">
-      <div class="bw-split bw-reveal">
-        <div style="background:var(--bw-sage);border-radius:var(--bw-radius-m);padding:44px;color:#fff">
-          <div class="bw-tag-label" style="color:#f1db89">Meine Werte</div>
-          <h2 style="color:#fff;text-align:left;margin-bottom:1rem">Was mich antreibt</h2>
+      <div class="bw-split">
+        <div class="bw-werte">
+          <h2>Was mich antreibt</h2>
           <ul class="bw-list">
-            <li style="color:rgba(255,255,255,.9)">Jeder Mensch hat seine eigene Geschichte – und verdient einen eigenen Weg</li>
-            <li style="color:rgba(255,255,255,.9)">Veränderung braucht Zeit, keine Schnellösungen</li>
-            <li style="color:rgba(255,255,255,.9)">Körper und Seele sind kein Gegensatz, sondern ein Team</li>
-            <li style="color:rgba(255,255,255,.9)">Echtes Zuhören ist die wirksamste Intervention</li>
-            <li style="color:rgba(255,255,255,.9)">Stärken stärken ist wirksamer als Schwächen bekämpfen</li>
+            <li>Jeder Mensch hat seine eigene Geschichte – und verdient einen eigenen Weg</li>
+            <li>Veränderung braucht Zeit, keine Schnellösungen</li>
+            <li>Körper und Seele sind kein Gegensatz, sondern ein Team</li>
+            <li>Echtes Zuhören ist die wirksamste Intervention</li>
+            <li>Stärken stärken ist wirksamer als Schwächen bekämpfen</li>
           </ul>
         </div>
         <div>
           <img loading="lazy" src="sitzecke-pflanze.jpg" alt="Die Praxis von Berit Weise" style="border-radius:var(--bw-radius-m);width:100%;object-fit:cover;height:340px;object-position:50% 20%">
-          <div class="bw-kasten" style="margin-top:34px">
-            <b style="font-family:Georgia,serif;font-size:1.1rem">Praxis ganzheitliche Weise</b>
+          <div class="bw-hinweis bw-adresse">
+            <h3>Praxis ganzheitliche Weise</h3>
             <p style="margin-top:.5rem;font-size:.93rem">Hochstraße 15 · 86399 Bobingen<br>Tel. 08234 – 99 84 58 7 · <span class="bw-email-text"></span></p>
           </div>
         </div>
@@ -183,7 +180,7 @@
 
   <section>
     <div class="bw-wrap">
-      <div class="bw-cta bw-reveal">
+      <div class="bw-cta">
         <div class="bw-cta-copy">
           <h2>Schön, dass du mehr über mich wissen wolltest.</h2>
           <p>Jetzt würde ich gerne mehr über dich erfahren.</p>
@@ -285,17 +282,6 @@
 })();
 </script>
 <script>(function(){var u='hallo',d='berit-weise.de',e=u+'@'+d;document.querySelectorAll('.bw-email').forEach(function(a){a.href='mailto:'+e;a.textContent=e;});document.querySelectorAll('.bw-email-text').forEach(function(s){s.textContent=e;});})();</script>
-<script>
-(function(){
-  if(!('IntersectionObserver' in window)){document.querySelectorAll('.bw-reveal').forEach(function(el){el.classList.add('bw-visible')});return}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){entry.target.classList.add('bw-visible');io.unobserve(entry.target)}
-    });
-  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.bw-reveal').forEach(function(el){io.observe(el)});
-})();
-</script>
 <script>
 (function(){
   var btn = document.querySelector('.bw-burger');
