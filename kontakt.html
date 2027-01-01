@@ -79,12 +79,12 @@
   <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
 </div>
 
-<main class="bw-thema bw-thema-berit">
+<main class="bw-thema bw-thema-berit bw-stil">
 
   
   <section class="bw-subhero bw-mark-intro" style="padding-bottom:60px">
     <div class="bw-wrap">
-      <div class="bw-tag-label">Kontakt</div>
+      <div class="bw-beruf">Kontakt</div>
       <h1 style="max-width:700px">Lass uns miteinander reden.</h1>
       <p style="margin-top:1rem;font-size:1.1rem;max-width:600px">Der erste Schritt ist oft der schwerste. Ruf einfach an oder schreib mir eine E-Mail – ich melde mich zeitnah bei dir.</p>
     </div>
@@ -93,26 +93,26 @@
   <section style="padding-top:0">
     <div class="bw-wrap bw-contact-grid">
 
-      <div class="bw-contact-card bw-reveal">
+      <div class="bw-contact-card">
         <h2 style="text-align:left;margin-bottom:2rem">So erreichst du mich</h2>
 
         <div class="bw-contact-row">
-          <div class="bw-aquarell-icon"><img loading="lazy" src="icon-kontakt-telefon.webp" width="88" height="80" alt=""></div>
+          <div class="bw-zeichnung"><img loading="lazy" src="linie-kontakt-telefon.webp" width="170" height="176" alt=""></div>
           <div><b>Telefon</b><a href="tel:+4982349984587">08234 – 99 84 58 7</a></div>
         </div>
 
         <div class="bw-contact-row">
-          <div class="bw-aquarell-icon"><img loading="lazy" src="icon-kontakt-email.webp" width="88" height="80" alt=""></div>
+          <div class="bw-zeichnung"><img loading="lazy" src="linie-kontakt-email.webp" width="172" height="122" alt=""></div>
           <div><b>E-Mail</b><a href="#" class="bw-email" aria-label="E-Mail an Berit Weise senden"></a><p>Ich antworte in der Regel innerhalb von 1–2 Werktagen.</p></div>
         </div>
 
         <div class="bw-contact-row">
-          <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-praxis-bobingen.webp" width="88" height="80" alt=""></div>
+          <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-praxis-bobingen.webp" width="180" height="173" alt=""></div>
           <div><b>Praxis</b><p>Hochstraße 15<br>86399 Bobingen</p><p style="margin-top:.5rem">Bobingen liegt südlich von Augsburg, in der Nähe von Königsbrunn und Schwabmünchen.</p></div>
         </div>
 
         <div class="bw-contact-row">
-          <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-flexible-termine.webp" width="88" height="80" alt=""></div>
+          <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-flexible-termine.webp" width="184" height="169" alt=""></div>
           <div><b>Termine</b>
             <p>Montag bis Freitag: 8:30 – 20:00 Uhr<br>Samstag: 9:00 – 14:00 Uhr<br>Andere Zeiten auf Anfrage</p>
             <p style="margin-top:.8rem"><strong>Termine nur nach vorheriger telefonischer Vereinbarung.</strong> Bitte ruf vorher kurz an, damit ich mir Zeit für dich nehmen kann. Eine offene Sprechstunde mit Wartezeit gibt es nicht.</p></div>
@@ -120,21 +120,19 @@
 
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:20px" class="bw-reveal">
+      <div class="bw-kontakt-seite">
         <div class="bw-map">
           <svg viewBox="0 0 24 24"><use href="#ico-pin"/></svg>
           <span>Hochstraße 15, 86399 Bobingen</span>
-          <a href="https://maps.google.com/?q=Hochstra%C3%9Fe+15,+86399+Bobingen" target="_blank" rel="noopener" class="bw-btn bw-btn-outline" style="font-size:.88rem;margin-top:4px">In Google Maps öffnen →</a>
+          <a href="https://maps.google.com/?q=Hochstra%C3%9Fe+15,+86399+Bobingen" target="_blank" rel="noopener" class="bw-btn bw-btn-outline" style="font-size:.88rem;margin-top:4px">In Google Maps öffnen</a>
         </div>
 
-        <div class="bw-kasten">
-          <div class="bw-tag-label">Wichtig zu wissen</div>
+        <div class="bw-hinweis">
           <h3 style="margin-bottom:.8rem">Kein Notfallservice</h3>
           <p style="font-size:.93rem;line-height:1.7">Bei akuten psychischen Krisen wende dich bitte an den ärztlichen Bereitschaftsdienst (116 117), die Telefonseelsorge (0800 111 0 111, kostenlos) oder den Notruf 112.</p>
         </div>
 
-        <div class="bw-kasten">
-          <div class="bw-tag-label">Erster Schritt</div>
+        <div class="bw-hinweis">
           <h3 style="margin-bottom:.8rem">Kostenloses Erstgespräch (ca. 20 Min., telefonisch oder in der Praxis)</h3>
           <p style="font-size:.93rem;line-height:1.7">Wir klären dein Anliegen und schauen, ob es für uns beide passt. Danach ist jeder Termin kostenpflichtig. Ruf einfach an oder schreib mir – ich melde mich.</p>
           <a href="tel:+4982349984587" class="bw-btn bw-btn-solid" style="margin-top:1.2rem">Jetzt anrufen</a>
@@ -264,17 +262,6 @@
 })();
 </script>
 <script>(function(){var u='hallo',d='berit-weise.de',e=u+'@'+d;document.querySelectorAll('.bw-email').forEach(function(a){a.href='mailto:'+e;a.textContent=e;});document.querySelectorAll('.bw-email-text').forEach(function(s){s.textContent=e;});})();</script>
-<script>
-(function(){
-  if(!('IntersectionObserver' in window)){document.querySelectorAll('.bw-reveal').forEach(function(el){el.classList.add('bw-visible')});return}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){entry.target.classList.add('bw-visible');io.unobserve(entry.target)}
-    });
-  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.bw-reveal').forEach(function(el){io.observe(el)});
-})();
-</script>
 <script>
 (function(){
   var btn = document.querySelector('.bw-burger');

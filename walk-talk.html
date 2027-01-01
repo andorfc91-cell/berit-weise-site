@@ -79,17 +79,17 @@
   <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
 </div>
 
-<main class="bw-thema bw-thema-walk">
+<main class="bw-thema bw-thema-walk bw-stil">
 
   <section class="bw-subhero bw-mark-intro">
     <div class="bw-wrap bw-subhero-grid">
       <div>
-        <div class="bw-tag-label">Walk &amp; Talk</div>
+        <div class="bw-beruf">Walk &amp; Talk</div>
         <h1>Neue Gedanken<span>kommen in Bewegung.</span></h1>
         <p>Wer geht, denkt anders. Walk &amp; Talk ist Therapie mit frischer Luft – keine Couch, kein Gegenübersitzen, sondern ein Gespräch auf Augenhöhe in der Natur. Für viele Menschen fühlt sich das leichter an.</p>
         <div class="bw-subhero-actions">
           <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
-          <a class="bw-btn bw-btn-outline" href="kontakt">Fragen? Ruf mich an</a>
+          <a class="bw-textlink" href="kontakt">Fragen? Ruf mich an</a>
         </div>
         <p class="bw-preiszeile">50 € pro Stunde · <a href="kontakt#kosten">Alle Preise</a></p>
       </div>
@@ -101,31 +101,29 @@
 
   <section class="bw-mark-topics">
     <div class="bw-wrap">
-      <div class="bw-split bw-reveal">
+      <div class="bw-split">
         <div>
-          <div class="bw-tag-label">Warum draußen?</div>
           <h2>Die Vorteile von Walk &amp; Talk</h2>
           <div class="bw-feature-list" style="margin-top:1.5rem">
-            <div class="bw-feature bw-reveal">
-              <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-natur.webp" width="88" height="80" alt=""></div>
+            <div class="bw-feature">
+              <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-natur.webp" width="164" height="182" alt=""></div>
               <div><b>Natur wirkt regulierend</b><p>Bewegung und frische Luft senken Stresshormone und machen das Denken freier.</p></div>
             </div>
-            <div class="bw-feature bw-reveal">
-              <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-nebeneinander.webp" width="88" height="80" alt=""></div>
+            <div class="bw-feature">
+              <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-nebeneinander.webp" width="198" height="155" alt=""></div>
               <div><b>Kein Gegenübersitzen</b><p>Das Nebeneinanderlaufen schafft eine andere Qualität von Gespräch – offener, weniger konfrontativ.</p></div>
             </div>
-            <div class="bw-feature bw-reveal">
-              <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-ganzheitlicher-ansatz.webp" width="88" height="80" alt=""></div>
+            <div class="bw-feature">
+              <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-ganzheitlicher-ansatz.webp" width="186" height="167" alt=""></div>
               <div><b>Körper und Geist verbunden</b><p>Bewegung hilft dabei, Gedanken und Gefühle zu integrieren – nicht nur im Kopf zu bearbeiten.</p></div>
             </div>
-            <div class="bw-feature bw-reveal">
-              <div class="bw-aquarell-icon"><img loading="lazy" src="icon-vorteil-einstieg.webp" width="88" height="80" alt=""></div>
+            <div class="bw-feature">
+              <div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-einstieg.webp" width="165" height="182" alt=""></div>
               <div><b>Niedrigschwelliger Einstieg</b><p>Für viele Menschen fühlt sich ein Spaziergang einfacher an als ein Termin in der Praxis.</p></div>
             </div>
           </div>
         </div>
         <div class="bw-kasten">
-          <div class="bw-tag-label">Praktisches</div>
           <h3 style="margin-bottom:1rem">Wie läuft es ab?</h3>
           <ul class="bw-list">
             <li>Wir treffen uns an einem vereinbarten Ort in der Natur</li>
@@ -142,7 +140,7 @@
 
   <section>
     <div class="bw-wrap">
-      <div class="bw-cta bw-reveal">
+      <div class="bw-cta">
         <div class="bw-cta-copy">
           <h2>Einfach mal rausgehen und reden?</h2>
           <p>Meld dich – wir finden einen Weg und einen Ort, der passt.</p>
@@ -244,17 +242,6 @@
 })();
 </script>
 <script>(function(){var u='hallo',d='berit-weise.de',e=u+'@'+d;document.querySelectorAll('.bw-email').forEach(function(a){a.href='mailto:'+e;a.textContent=e;});document.querySelectorAll('.bw-email-text').forEach(function(s){s.textContent=e;});})();</script>
-<script>
-(function(){
-  if(!('IntersectionObserver' in window)){document.querySelectorAll('.bw-reveal').forEach(function(el){el.classList.add('bw-visible')});return}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){entry.target.classList.add('bw-visible');io.unobserve(entry.target)}
-    });
-  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.bw-reveal').forEach(function(el){io.observe(el)});
-})();
-</script>
 <script>
 (function(){
   var btn = document.querySelector('.bw-burger');
