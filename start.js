@@ -79,14 +79,14 @@
   for (const was of ['pointerdown', 'keydown']) document.getElementById('start').addEventListener(was, () => { wippt = false; wink = 0; wake(); });
 })();
 
-// Drei ruhige Atemzüge, 4 Sekunden ein, 6 Sekunden aus
+// Das Atembild läuft von selbst, solange es zu sehen ist. Antippen hält es an oder startet es wieder.
 (function atem() {
-  const kreis = document.getElementById('atem'), knopf = document.getElementById('atem-knopf'), start = knopf.textContent;
-  let uhr = 0, runde = 0;
-  function halt(text) { clearTimeout(uhr); uhr = 0; runde = 0; kreis.classList.remove('ein'); knopf.textContent = text; }
-  function ein() { kreis.classList.add('ein'); kreis.classList.remove('aus'); knopf.textContent = 'Einatmen'; uhr = setTimeout(aus, 4000); }
-  function aus() { kreis.classList.add('aus'); kreis.classList.remove('ein'); knopf.textContent = 'Ausatmen'; uhr = setTimeout(() => ++runde < 3 ? ein() : halt('Gut. Nochmal?'), 6000); }
-  knopf.addEventListener('click', () => uhr ? halt(start) : ein());
+  const bild = document.getElementById('atem');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bild.disabled = true; bild.setAttribute('aria-hidden', 'true'); return; }   // dann steht das Bild still
+  let an = true, da = false;
+  const stelle = () => bild.classList.toggle('lebt', an && da);
+  new IntersectionObserver(e => { da = e[e.length - 1].isIntersecting; stelle(); }, { threshold: .25 }).observe(bild);
+  bild.addEventListener('click', () => { an = !an; stelle(); });
 })();
 
 // Menü am Handy
