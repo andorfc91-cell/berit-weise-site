@@ -139,9 +139,11 @@ html:has(.menue[open]){overflow:hidden}
 /* Alles unter dem Ring: runde Aquarellformen statt Kästen, alles auf einer Mittelachse */
 .wegweiser,.ruhe,.schritte,.schluss{text-align:center}
 .wegweiser h2,.ruhe h2,.schritte h2,.schluss h2{margin-inline:auto}
-.bild{position:relative;display:grid;place-items:center;aspect-ratio:1}
-/* Foto und Fleck haben dieselbe Fläche, das Foto lässt nur einen schmalen Aquarellrand frei */
-.bild .wash,.bild .foto{position:absolute;inset:-9%;width:118%;height:118%;max-width:none}
+/* Fotos ohne Rahmen: groß, mit weich auslaufenden Kanten */
+.bild{aspect-ratio:5/6}
+.bild .foto{width:100%;height:100%;object-fit:cover;--hoch:linear-gradient(#0000,#000 20%,#000 58%,#0000 98%);-webkit-mask-image:var(--hoch);mask-image:var(--hoch)}
+@media(max-width:819px){.bild{margin-inline:calc(-1*clamp(20px,3.6vw,48px))}}
+@media(min-width:820px){.bild .foto{--quer:linear-gradient(90deg,#0000,#000 20%,#000 80%,#0000);-webkit-mask-image:var(--hoch),var(--quer);-webkit-mask-composite:source-in;mask-image:var(--hoch),var(--quer);mask-composite:intersect}}
 /* kleine Kachel wie im Ring */
 .stein{position:relative;display:grid;place-items:center;width:var(--s,132px);aspect-ratio:1}
 .stein .grund{position:absolute;inset:0;width:100%;height:100%}
@@ -173,15 +175,13 @@ main{overflow-x:clip}
 
 /* Leistungen */
 .wegweiser{padding-top:clamp(110px,13vw,200px)}
-.paare{display:grid;gap:64px;margin-top:clamp(36px,5vw,70px)}
-.paare .bild{width:min(92%,490px);margin-inline:auto}
-.paare .stein{--s:28%;position:absolute;right:4%;bottom:3%}
-.paare article:nth-child(even) .stein{right:auto;left:4%}
+.paare{display:grid;gap:34px;margin-top:clamp(36px,5vw,70px)}
+.paare .icon{position:relative;width:74px;height:66px;object-fit:contain;margin:-64px auto 10px}
 .paare h3,.emdr-neu h3{font-size:clamp(30px,3.1vw,44px);line-height:1.04;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
-.paare h3{margin-top:22px}.paare p{margin-top:10px;text-wrap:balance}
+.paare p{margin-top:10px;text-wrap:balance}
 .paare ul{margin:10px 0 14px;color:var(--leise)}.paare li{padding-top:3px;text-wrap:balance}
 .paare a,.emdr-neu a,.ich a{display:inline-flex;align-items:center;min-height:44px}
-@media(min-width:820px){.paare{grid-template-columns:1fr 1fr;gap:100px 60px}}
+@media(min-width:820px){.paare{grid-template-columns:1fr 1fr;gap:70px 30px}}
 .emdr-neu{max-width:640px;margin:clamp(80px,9vw,130px) auto 0}
 .emdr-neu .stein{--s:170px;margin:0 auto 14px}.emdr-neu p{margin:14px 0 6px;color:var(--leise)}
 
@@ -208,11 +208,10 @@ main{overflow-x:clip}
 @media(hover:hover){.vier a:hover:not(:active) .taste>:not(.schatten){transform:translateY(-4px)}.vier a:hover .los{background:#9a3a50}}
 
 /* Über mich */
-.ich{display:grid;gap:34px;align-items:center;padding-top:clamp(110px,13vw,200px)}
-.ich .bild{width:min(94%,600px);margin-inline:auto}
+.ich{display:grid;gap:0;align-items:center;padding-top:clamp(110px,13vw,200px)}
 .ich>div:last-child{max-width:33em}.ich ul{margin:20px 0 10px;color:var(--leise)}.ich li{padding:3px 0}
 @media(max-width:899px){.ich>div:last-child{text-align:center;margin-inline:auto}}
-@media(min-width:900px){.ich{grid-template-columns:1.1fr 1fr;gap:80px}}
+@media(min-width:900px){.ich{grid-template-columns:1fr 1fr;gap:60px}}
 
 /* Ablauf: drei Schritte */
 .schritte{padding-top:clamp(110px,13vw,200px)}
