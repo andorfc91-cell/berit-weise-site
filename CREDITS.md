@@ -7,9 +7,9 @@ große Eckradien, weiche Schatten) wurden frei und eigenständig umgesetzt.
 
 ## Schriften
 
-- **Playfair Display** (Überschriften) – lokal eingebunden als `font-playfair.woff2`
-- **Inter** (Fließtext) – lokal eingebunden als `font-inter.woff2`
-- **Urbanist** (Startseite) – lokal eingebunden als `urbanist.woff2`, Lizenztext in `urbanist-lizenz.txt`
+- **Urbanist** (alle Seiten) – lokal eingebunden als `urbanist.woff2`, Lizenztext in `urbanist-lizenz.txt`
+- **Playfair Display**, **Inter** (bisheriger Look, nur noch in `style.css`) – lokal als
+  `font-playfair.woff2` und `font-inter.woff2`
 
 Alle Schriften stehen unter der **SIL Open Font License 1.1 (OFL)** und
 dürfen frei verwendet, verändert und weiterverbreitet werden. Es werden keine
@@ -36,19 +36,19 @@ verwendet.
 - `aquarell-rahmen-*.webp` (abstraktes Aquarell hinter den Porträts) und
   `karte-*.webp` (Grund der vier Themenkarten), dazu `foto-maske-*.webp`
   (weiche Fotokanten) – für dieses Projekt per eigenem Skript erzeugt, keine Stockgrafik
-- `berit.webp`, `rund-*.webp` (Startseite) – dieselben Fotos von Sarah Schneller Fotografie,
-  freigestellt bzw. mit weichem Aquarellrand versehen
+- `berit.webp`, `rund-*.webp`, `foto-*.webp` – dieselben Fotos von Sarah Schneller Fotografie,
+  freigestellt, zugeschnitten bzw. mit weichem Aquarellrand versehen
 - `wash-*.webp`, `kachel-*.webp`, `taste-*.webp`, `schatten-*.webp`, `kante-wein.webp`
-  (Aquarelle der Startseite) – für dieses Projekt per eigenem Skript erzeugt, keine Stockgrafik
+  (Aquarelle) – für dieses Projekt per eigenem Skript erzeugt, keine Stockgrafik
 - `baum.webp`, `logo.png` – eigenes Praxis-Logo, für die Startseite zugeschnitten
 - `nachweis-*.webp` (Über mich) – neutrale Platzhalter, für dieses Projekt erzeugt;
   werden durch Scans der Nachweise ersetzt
 
 ## Icons
 
-Die Icons der Startseite (`icon-*.svg`) und der Unterseiten (`linie-*.webp`) wurden von der Praxis
+Die Icons `icon-*.svg` und `linie-*.webp` wurden von der Praxis
 bereitgestellt (Iconset vom 25.12.2026) und für die Website freigestellt,
-für die Startseite zusätzlich in Vektorgrafiken umgewandelt.
+teils zusätzlich in Vektorgrafiken umgewandelt.
 
 Alle übrigen Icons (Navigation, Kontakt, Checklisten-Marker usw.) wurden
 selbst als einfache Linien-Grafiken (SVG) gezeichnet, eigens für dieses
@@ -63,7 +63,7 @@ Kundenstimmen sind auf der Website nicht enthalten.
 
 ## Code
 
-HTML, CSS (`style.css`, Startseite `start.css`) und das kleine JavaScript (Mobilmenü, Scroll-
+HTML, CSS (`start.css`, Unterseiten `seiten.css`, Selbsttests `tests.css`; `style.css` gehört zum bisherigen Look) und das kleine JavaScript (Mobilmenü, Scroll-
 Einblendung, Shift+D-Entwickler-Overlay, E-Mail-Schutz) wurden eigenständig
 und neu strukturiert für dieses Projekt geschrieben – eigene Klassennamen
 (Präfix `bw-`), eigene Layout-Aufteilung, kein Framework, kein Build-Schritt.
