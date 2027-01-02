@@ -21,7 +21,9 @@
 <meta name="twitter:title" content="Berit Weise – Praxis ganzheitliche Weise, Bobingen"/>
 <meta name="twitter:description" content="Psychotherapie, Walk &amp; Talk und ganzheitliche Gesundheitsberatung in Bobingen – für Erwachsene, Kinder und Jugendliche."/>
 <meta name="twitter:image" content="https://berit-weise.de/berit-portrait.jpg"/>
-<link rel="stylesheet" href="style.css"/>
+<link rel="preload" href="urbanist.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="start.css"/>
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,380 +59,165 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ico-leaf" viewBox="0 0 24 24"><g class="bw-ico"><path d="M5 19c7-1 12-6 13.5-13.5C11 6.5 5.5 11 5 19Z"/><path d="M6 18c3-4 6-7 11-10.5"/></g></symbol>
-  <symbol id="ico-heart" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 20.2S3.8 15 3.8 9.1C3.8 6 6.2 4 8.8 4c1.6 0 3 .8 3.2 2.2C12.2 4.8 13.6 4 15.2 4c2.6 0 5 2 5 5.1 0 5.9-8.2 11.1-8.2 11.1Z"/></g></symbol>
-  <symbol id="ico-feet" viewBox="0 0 24 24"><g class="bw-ico"><path d="M9 4.5c1.6 0 2.4 1.4 2.4 3.3 0 1.6-1 2.2-1 3.7 0 1.2.7 2 .7 3.2a2 2 0 1 1-4 0c0-1.6 1-2.3 1-4 0-1.4-1-1.9-1-3.5 0-1.5.7-2.7 1.9-2.7Z"/><path d="M16.3 9.5c1.4 0 2.1 1.2 2.1 2.9 0 1.4-.9 1.9-.9 3.2 0 1.1.6 1.8.6 2.8a1.8 1.8 0 1 1-3.6 0c0-1.4.9-2 .9-3.5 0-1.2-.9-1.7-.9-3 0-1.3.6-2.4 1.8-2.4Z"/></g></symbol>
-  <symbol id="ico-walk" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="13.2" cy="4.3" r="1.5"/><path d="M9.4 8 7 12l2 1.1 1.7-2.7v3.7L7.9 18l1.9 1.2 2.4-3.5 2.4 3.5L16.5 18l-2.8-4V9.9l1.7 2.7 2-1.1-2.4-4.3-2.7.1-2.9.7Z"/></g></symbol>
-  <symbol id="ico-apple" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12.3 7c.2-1.5 1.3-2.7 3-2.9 0 1.6-1.2 3-3 2.9Z"/><path d="M12.5 7.6c3.2-.4 5.8 1.9 6.2 5.1.5 3.6-1.7 7.3-4.4 8-1 .3-1.5-.4-2.3-.4s-1.4.7-2.4.4C6.8 19.9 4.6 16 5.1 12.5c.4-3 2.8-5.3 5.9-5.1.6 0 1 .2 1.5.2Z"/></g></symbol>
-  <symbol id="ico-person" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="12" cy="7.3" r="3.4"/><path d="M4.8 19.8c.6-4 3.5-6.6 7.2-6.6s6.6 2.6 7.2 6.6"/></g></symbol>
-  <symbol id="ico-shield" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 3.2 18.8 6v5.3c0 4.5-3 7.9-6.8 9.5-3.8-1.6-6.8-5-6.8-9.5V6Z"/><path d="m9.3 12 1.9 2 3.4-4"/></g></symbol>
-  <symbol id="ico-phone" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6.4 4.4h2.9c.3 1.2.5 2.3.9 3.4.1.4 0 .8-.3 1.1l-1.5 1.5a13 13 0 0 0 5.6 5.6l1.5-1.5c.3-.3.7-.4 1.1-.3 1.1.4 2.2.6 3.4.9v2.9c0 .8-.6 1.4-1.4 1.3C11.3 18.9 5.1 12.7 4.4 5.1c-.1-.8.5-1.4 1.3-1.4Z"/></g></symbol>
-  <symbol id="ico-pin" viewBox="0 0 24 24"><g class="bw-ico"><path d="M12 21.3S5.7 14 5.7 9.4a6.3 6.3 0 1 1 12.6 0c0 4.6-6.3 11.9-6.3 11.9Z"/><circle cx="12" cy="9.3" r="2.5"/></g></symbol>
-  <symbol id="ico-clock" viewBox="0 0 24 24"><g class="bw-ico"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6v4.6l3.2 2"/></g></symbol>
-  <symbol id="ico-eye" viewBox="0 0 24 24"><g class="bw-ico"><path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
-  <symbol id="ico-caret" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6 9.5 12 15l6-5.5"/></g></symbol>
-  <symbol id="ico-close" viewBox="0 0 24 24"><g class="bw-ico"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
-</svg>
-
-<header class="bw-header">
-  <div class="bw-wrap bw-nav">
-    <a class="bw-logo" href="/" aria-label="Startseite">
-      <img class="bw-mark" src="symbol-gold-klein.png" alt="">
-      <img class="bw-wordmark" src="logo-beritweise.png" alt="Berit Weise – Praxis ganzheitliche Weise">
-    </a>
-    <nav class="bw-menu" aria-label="Hauptnavigation">
-      <div class="bw-drop">
-        <button type="button">Leistungen <svg class="bw-caret"><use href="#ico-caret"/></svg></button>
-        <div class="bw-drop-panel">
-          <a href="psychotherapie"><svg><use href="#ico-heart"/></svg> Psychotherapie Erwachsene</a>
-          <a href="emdr"><svg><use href="#ico-eye"/></svg> EMDR</a>
-          <a href="kinder-jugendliche"><svg><use href="#ico-feet"/></svg> Kinder &amp; Jugendliche</a>
-          <a href="walk-talk"><svg><use href="#ico-walk"/></svg> Walk &amp; Talk</a>
-          <a href="gesundheit"><svg><use href="#ico-apple"/></svg> Ganzheitliche Gesundheit</a>
-        </div>
-      </div>
-      <a href="ueber-mich">Über mich</a>
-      <a href="/#tools">Selbsttests</a>
-      <a href="kontakt">Kontakt</a>
-    </nav>
-    <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
-    <button class="bw-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="bw-mobile-nav"><span></span><span></span><span></span></button>
-  </div>
+<header class="kopf huelle">
+  <a href="#start"><img src="logo.png" alt="Berit Weise, Praxis ganzheitliche Weise" width="300" height="75"></a>
+  <nav aria-label="Hauptnavigation">
+    <a class="breit" href="#leistungen">Leistungen</a><a class="breit" href="#tools">Selbsttests</a><a class="breit" href="#ueber">Über mich</a>
+    <a class="knopf" href="#termin">Termin</a>
+    <button type="button" class="rund" id="menue-auf" aria-label="Menü öffnen" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </nav>
 </header>
-<div class="bw-mobile-nav" id="bw-mobile-nav">
-  <a href="/">Startseite</a>
-  <a href="psychotherapie">Psychotherapie Erwachsene</a>
-  <a href="emdr">EMDR</a>
-  <a href="kinder-jugendliche">Kinder &amp; Jugendliche</a>
-  <a href="walk-talk">Walk &amp; Talk</a>
-  <a href="gesundheit">Ganzheitliche Gesundheit</a>
-  <a href="ueber-mich">Über mich</a>
-  <a href="/#tools">Selbsttests</a>
-  <a href="kontakt">Kontakt</a>
-  <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
-</div>
 
-<main class="bw-flow bw-stil">
+<!-- Menü am Handy. Der Knopf erscheint erst, wenn das Skript da ist. -->
+<dialog class="menue" id="menue" aria-label="Menü">
+  <img class="wash" src="wash-himmel.webp" alt="" width="1100" height="1100" loading="lazy">
+  <div class="menue-oben huelle"><img src="logo.png" alt="" width="300" height="75"><button type="button" class="rund" id="menue-zu" aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <nav class="huelle" aria-label="Menü">
+    <ul class="menue-gross">
+      <li><a href="psychotherapie">Psychotherapie für Erwachsene</a></li>
+      <li><a href="emdr">EMDR</a></li>
+      <li><a href="kinder-jugendliche">Kinder und Jugendliche</a></li>
+      <li><a href="walk-talk">Walk &amp; Talk</a></li>
+      <li><a href="gesundheit">Gesundheit und Ernährung</a></li>
+    </ul>
+    <ul class="menue-klein">
+      <li><a href="#tools">Selbsttests</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="kontakt">Kontakt</a></li>
+    </ul>
+    <a class="knopf" href="#termin">Kostenloses Erstgespräch</a>
+  </nav>
+</dialog>
 
-  <!-- ② Hero -->
-  <section class="bw-hero" id="hero">
-    <div class="bw-wrap bw-hero-grid">
-      <div class="bw-hero-copy">
-        <div class="bw-beruf">Heilpraktikerin für Psychotherapie in Bobingen</div>
-        <h1>Du musst nicht stark sein.<span>Du musst nur den ersten Schritt machen.</span></h1>
-        <p>Wenn Stress, Ängste oder Lebenskrisen deinen Alltag bestimmen, begleite ich dich – mit Zeit, Empathie und einem ganzheitlichen Blick zurück zu mehr Leichtigkeit. Für Erwachsene ebenso wie für Kinder und Jugendliche.</p>
-        <div class="bw-hero-actions">
-          <a class="bw-btn bw-btn-solid" href="kontakt">Termin vereinbaren</a>
-          <a class="bw-textlink" href="kontakt">Kostenloses Erstgespräch</a>
-        </div>
-      </div>
-      <div class="bw-hero-media">
-        <div class="bw-hero-portrait">
-          <img src="berit-portrait.jpg" alt="Berit Weise, Heilpraktikerin für Psychotherapie">
-        </div>
-        <div class="bw-hero-caption"><span class="bw-signature">Schön, dass du da bist</span><span>Berit Weise, Heilpraktikerin für Psychotherapie</span></div>
-      </div>
-    </div>
-  </section>
+<main>
+<section class="ring-start" id="start">
+  <h1>Du musst nicht stark sein.</h1>
+  <p class="beruf">Heilpraktikerin für Psychotherapie in Bobingen</p>
+  <div class="orbit" id="orbit">
+    <img class="wash ring-wash" src="wash-hero.webp" alt="" width="1300" height="1300">
+    <div class="ring-berit"><img src="berit.webp" alt="Berit Weise" width="756" height="1110"></div>
+  </div>
+  <div class="ring-fuss huelle">
+    <ul id="ring-texte">
+      <li data-icon="icon-belastung-gedankenkreisen.svg" data-farbe="rose"><a href="psychotherapie">Psychotherapie für Erwachsene</a><p>Raum für alles, was dich bewegt.</p></li>
+      <li data-icon="icon-methode-spielerisch.svg" data-farbe="gold"><a href="kinder-jugendliche">Kinder und Jugendliche</a><p>Wachsen darf auch mal schwierig sein.</p></li>
+      <li data-icon="icon-vorteil-nebeneinander.svg" data-farbe="salbei"><a href="walk-talk">Walk &amp; Talk</a><p>Neue Gedanken kommen in Bewegung.</p></li>
+      <li data-icon="icon-vorteil-ganzheitlicher-ansatz.svg" data-farbe="himmel"><a href="gesundheit">Gesundheit und Ernährung</a><p>Gesundheit ist mehr als Ernährung.</p></li>
+      <li data-icon="icon-methode-emdr.svg" data-farbe="rose"><a href="emdr">EMDR</a><p>Behutsam und in deinem Tempo.</p></li>
+      <li data-icon="icon-test-pausenoase.svg" data-farbe="gold"><a href="pausenoase">Pausenoase</a><p>Eine kleine bewusste Pause für zwischendurch.</p></li>
+    </ul>
+    <div class="ring-tasten" id="ring-tasten" hidden><button type="button" data-dreh="-1" aria-label="Zurück">&#8592;</button><a class="knopf" href="#termin">Kostenloses Erstgespräch</a><button type="button" data-dreh="1" aria-label="Weiter">&#8594;</button></div>
+  </div>
+</section>
 
-  <!-- ③ Leistungen -->
-  <section class="bw-services" id="leistungen">
-    <div class="bw-wrap">
-      <h2>Begleitung, die zu dir passt</h2>
-      <p class="bw-subhead">Vier Wege, die sich an deiner Lebenssituation orientieren – nicht an einem Schema.</p>
-      <div class="bw-services-grid">
+<!-- Symptome in einer Aquarellwolke: beim Scrollen kommen sie nach vorn und werden lesbar -->
+<section class="wolke huelle" id="symptome" aria-label="Kennst du das?">
+  <img class="wash" src="wash-himmel.webp" alt="" width="1100" height="1100" loading="lazy">
+  <ul>
+    <li><img src="icon-belastung-erschoepfung.svg" alt=""><span>Du fühlst dich ständig erschöpft.</span></li>
+    <li><img src="icon-belastung-funktionieren.svg" alt=""><span>Du funktionierst nur noch.</span></li>
+    <li><img src="icon-belastung-gedankenkreisen.svg" alt=""><span>Deine Gedanken kreisen.</span></li>
+    <li><img src="icon-belastung-aengste.svg" alt=""><span>Du hast Ängste.</span></li>
+    <li><img src="icon-belastung-entscheidungen.svg" alt=""><span>Entscheidungen fallen schwer.</span></li>
+    <li><img src="icon-belastung-orientierung.svg" alt=""><span>Du hast dich selbst aus den Augen verloren.</span></li>
+  </ul>
+  <p class="hier">Dann bist du hier richtig.</p>
+</section>
 
-        <article class="bw-card bw-karte-erwachsene">
-          <div class="bw-card-media"><img loading="lazy" src="berit-sitzung-steffi.jpg" alt="Therapeutisches Gespräch" style="object-position:50% 18%"></div>
-          <div class="bw-card-body">
-            <h3>Psychotherapie für Erwachsene</h3>
-            <p class="bw-muted">Wenn Gedanken nicht mehr zur Ruhe kommen.</p>
-            <ul class="bw-list">
-              <li>Ängste, Stress &amp; Überforderung</li>
-              <li>Erschöpfung &amp; Lebenskrisen</li>
-              <li>EMDR &amp; lösungsorientierte Kurztherapie</li>
-            </ul>
-            <a class="bw-more" href="psychotherapie">Mehr erfahren</a>
-          </div>
-        </article>
+<section class="wegweiser huelle" id="leistungen">
+  <h2>Begleitung, die zu dir passt</h2>
+  <div class="paare">
+    <article>
+      <div class="bild"><img class="wash" src="wash-rose.webp" alt="" width="1100" height="1100" loading="lazy"><img class="foto" src="rund-erwachsene.webp" alt="Therapeutisches Gespräch in der Praxis" width="760" height="760" loading="lazy"><span class="stein"><img class="grund" src="kachel-rose.webp" alt="" width="520" height="520" loading="lazy"><img src="icon-belastung-gedankenkreisen.svg" alt=""></span></div>
+      <h3>Psychotherapie für Erwachsene</h3><p>Wenn Gedanken nicht mehr zur Ruhe kommen.</p><ul><li>Ängste, Stress und Überforderung</li><li>Erschöpfung und Lebenskrisen</li><li>EMDR und lösungsorientierte Kurztherapie</li></ul><a href="psychotherapie">Mehr erfahren</a>
+    </article>
+    <article>
+      <div class="bild"><img class="wash" src="wash-gold.webp" alt="" width="1100" height="1100" loading="lazy"><img class="foto" src="rund-kinder.webp" alt="Systembrett mit Figuren" width="760" height="760" loading="lazy"><span class="stein"><img class="grund" src="kachel-gold.webp" alt="" width="520" height="520" loading="lazy"><img src="icon-methode-spielerisch.svg" alt=""></span></div>
+      <h3>Kinder und Jugendliche</h3><p>Systemisch gedacht, die ganze Familie im Blick.</p><ul><li>Systemische Familienarbeit</li><li>Altersgerechte, spielerische Methoden</li><li>Begleitung bei Schule, Ängsten, Umbrüchen</li></ul><a href="kinder-jugendliche">Mehr erfahren</a>
+    </article>
+    <article>
+      <div class="bild"><img class="wash" src="wash-salbei.webp" alt="" width="1100" height="1100" loading="lazy"><img class="foto" src="rund-walk.webp" alt="Berit Weise im Gespräch auf einem Spaziergang im Grünen" width="760" height="760" loading="lazy"><span class="stein"><img class="grund" src="kachel-salbei.webp" alt="" width="520" height="520" loading="lazy"><img src="icon-vorteil-nebeneinander.svg" alt=""></span></div>
+      <h3>Walk &amp; Talk</h3><p>Therapie in Bewegung, draußen im Grünen.</p><ul><li>Gespräch statt Sitzung</li><li>Bewegung bringt neue Gedanken</li><li>Körper und Geist im Einklang</li></ul><a href="walk-talk">Mehr erfahren</a>
+    </article>
+    <article>
+      <div class="bild"><img class="wash" src="wash-himmel.webp" alt="" width="1100" height="1100" loading="lazy"><img class="foto" src="rund-gesundheit.webp" alt="Praxisraum mit roten Sesseln" width="760" height="760" loading="lazy"><span class="stein"><img class="grund" src="kachel-himmel.webp" alt="" width="520" height="520" loading="lazy"><img src="icon-vorteil-ganzheitlicher-ansatz.svg" alt=""></span></div>
+      <h3>Ganzheitliche Gesundheit und Ernährung</h3><p>Körper und Seele gehören zusammen.</p><ul><li>Ernährungsberatung</li><li>Stressbewältigung und Prävention</li><li>Mehr Energie und Lebensfreude</li></ul><a href="gesundheit">Mehr erfahren</a>
+    </article>
+  </div>
+  <div class="emdr-neu"><span class="stein"><img class="grund" src="kachel-rose.webp" alt="" width="520" height="520" loading="lazy"><img src="icon-methode-emdr.svg" alt=""></span><h3>EMDR: wenn Erlebtes dich nicht loslässt</h3><p>Manche Erinnerungen fühlen sich an, als wären sie gerade erst passiert. EMDR ist eine Methode, um belastende Erlebnisse in einem geschützten Rahmen zu verarbeiten.</p><a href="emdr">Mehr über EMDR</a></div>
+</section>
 
-        <article class="bw-card bw-karte-kinder">
-          <div class="bw-card-media"><img loading="lazy" src="systembrett.jpg" alt="Systembrett mit Figuren" style="object-position:50% 55%"></div>
-          <div class="bw-card-body">
-            <h3>Kinder &amp; Jugendliche</h3>
-            <p class="bw-muted">Systemisch gedacht – die ganze Familie im Blick.</p>
-            <ul class="bw-list">
-              <li>Systemische Familienarbeit</li>
-              <li>Altersgerechte, spielerische Methoden</li>
-              <li>Begleitung bei Schule, Ängsten, Umbrüchen</li>
-            </ul>
-            <a class="bw-more" href="kinder-jugendliche">Mehr erfahren</a>
-          </div>
-        </article>
+<section class="ruhe huelle" id="tools">
+  <div class="atem-kreis" id="atem"><img class="wash" src="wash-hero.webp" alt="" width="1300" height="1300" loading="lazy"><button type="button" id="atem-knopf">Einmal durchatmen</button></div>
+  <h2>Finde heraus, wo du stehst</h2>
+  <p class="unterzeile">Vier kostenlose, anonyme Selbsttests, ganz ohne Verpflichtung.</p>
+  <ul class="vier">
+    <li><a href="pausenoase"><span class="stein taste"><img class="grund schatten" src="schatten-gold.webp" alt="" width="280" height="280" loading="lazy"><img class="grund" src="taste-gold.webp" alt="" width="560" height="560" loading="lazy"><img src="icon-test-pausenoase.svg" alt=""><svg class="los" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b>Pausenoase</b><small>Geführte Atemübung für 2, 5 oder 10 Minuten</small></a></li>
+    <li><a href="energie-check"><span class="stein taste"><img class="grund schatten" src="schatten-rose.webp" alt="" width="280" height="280" loading="lazy"><img class="grund" src="taste-rose.webp" alt="" width="560" height="560" loading="lazy"><img src="icon-test-energie-check.svg" alt=""><svg class="los" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b>Energie-Check</b><small>8 Fragen zu Stress und Energie</small></a></li>
+    <li><a href="lebensrad"><span class="stein taste"><img class="grund schatten" src="schatten-salbei.webp" alt="" width="280" height="280" loading="lazy"><img class="grund" src="taste-salbei.webp" alt="" width="560" height="560" loading="lazy"><img src="icon-test-lebensrad.svg" alt=""><svg class="los" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b>Lebensrad</b><small>Sechs Lebensbereiche im Überblick</small></a></li>
+    <li><a href="passende-begleitung"><span class="stein taste"><img class="grund schatten" src="schatten-himmel.webp" alt="" width="280" height="280" loading="lazy"><img class="grund" src="taste-himmel.webp" alt="" width="560" height="560" loading="lazy"><img src="icon-test-passende-begleitung.svg" alt=""><svg class="los" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b>Welche Begleitung passt zu mir?</b><small>Mit individueller Empfehlung</small></a></li>
+  </ul>
+  <p class="hinweis">Alle Tools sind kostenlos, anonym und ersetzen kein persönliches Gespräch.</p>
+</section>
 
-        <article class="bw-card bw-karte-walk">
-          <div class="bw-card-media"><img loading="lazy" src="walk-talk-spaziergang.jpg" alt="Berit Weise im Gespräch auf einem Spaziergang im Grünen" style="object-position:50% 25%"></div>
-          <div class="bw-card-body">
-            <h3>Walk &amp; Talk</h3>
-            <p class="bw-muted">Therapie in Bewegung – draußen im Grünen.</p>
-            <ul class="bw-list">
-              <li>Gespräch statt Sitzung</li>
-              <li>Bewegung bringt neue Gedanken</li>
-              <li>Körper &amp; Geist im Einklang</li>
-            </ul>
-            <a class="bw-more" href="walk-talk">Mehr erfahren</a>
-          </div>
-        </article>
+<section class="ich huelle" id="ueber">
+  <div class="bild"><img class="wash" src="wash-gold.webp" alt="" width="1100" height="1100" loading="lazy"><img class="foto" src="rund-berit.webp" alt="Berit Weise im roten Sessel" width="900" height="1080" loading="lazy"></div>
+  <div>
+    <h2>Ich bin Berit</h2>
+    <p class="gross">Ich begleite Menschen auf ihrem Weg zu sich selbst.</p>
+    <p>Mein eigener Weg hat mich gelehrt: Egal, wie schwierig eine Situation ist, es geht weiter. Nach 20 Jahren als PTA in der Apotheke begleite ich heute Menschen in meiner eigenen Praxis, empathisch, intuitiv und ehrlich.</p>
+    <ul><li>Heilpraktikerin für Psychotherapie</li><li>Fortbildung in EMDR</li><li>Systemische Arbeit mit dem Systembrett</li><li>Lösungsorientierte Kurztherapie</li><li>Ganzheitliche Gesundheitsberaterin</li></ul>
+    <a href="ueber-mich">Mehr über mich</a>
+  </div>
+</section>
 
-        <article class="bw-card bw-karte-gesundheit">
-          <div class="bw-card-media"><img loading="lazy" src="sitzecke-pflanze.jpg" alt="Praxisraum mit Pflanze" style="object-position:50% 20%"></div>
-          <div class="bw-card-body">
-            <h3>Ganzheitliche Gesundheit &amp; Ernährung</h3>
-            <p class="bw-muted">Körper und Seele gehören zusammen.</p>
-            <ul class="bw-list">
-              <li>Ernährungsberatung</li>
-              <li>Stressbewältigung &amp; Prävention</li>
-              <li>Mehr Energie &amp; Lebensfreude</li>
-            </ul>
-            <a class="bw-more" href="gesundheit">Mehr erfahren</a>
-          </div>
-        </article>
+<section class="schritte huelle" id="ablauf">
+  <h2>So läuft unsere Zusammenarbeit ab</h2>
+  <ol>
+    <li><div class="fleck"><img class="wash" src="wash-rose.webp" alt="" loading="lazy"><img src="icon-ablauf-telefonat.svg" alt=""></div><h3>Kostenloses Erstgespräch</h3><p>Ca. 20 Minuten, am Telefon oder in der Praxis. Wir klären dein Anliegen und schauen, ob es für uns beide passt.</p></li>
+    <li><div class="fleck"><img class="wash" src="wash-himmel.webp" alt="" loading="lazy"><img src="icon-ablauf-erstgespraech.svg" alt=""></div><h3>Erster Termin</h3><p>Wir nehmen uns Zeit für deine Geschichte und besprechen, was du dir wünschst.</p></li>
+    <li><div class="fleck"><img class="wash" src="wash-salbei.webp" alt="" loading="lazy"><img src="icon-ablauf-begleitung.svg" alt=""></div><h3>Individuelle Begleitung</h3><p>Wir arbeiten an deinen Zielen, in deinem Tempo und mit passenden Methoden.</p></li>
+  </ol>
+  <ul class="sechs">
+    <li><img src="icon-vorteil-zeit-statt-zeitdruck.svg" alt="">Zeit statt Zeitdruck</li>
+    <li><img src="icon-vorteil-diskretion.svg" alt="">Diskrete Atmosphäre</li>
+    <li><img src="icon-vorteil-individuelle-loesungen.svg" alt="">Individuelle Lösungen</li>
+    <li><img src="icon-vorteil-ganzheitlicher-ansatz.svg" alt="">Ganzheitlicher Ansatz</li>
+    <li><img src="icon-vorteil-praxis-bobingen.svg" alt="">Praxis in Bobingen</li>
+    <li><img src="icon-vorteil-flexible-termine.svg" alt="">Flexible Termine</li>
+  </ul>
+</section>
 
-      </div>
-
-      <div class="bw-emdr-band">
-        <div class="bw-zeichnung"><img loading="lazy" src="linie-methode-emdr.webp" width="173" height="173" alt=""></div>
-        <div>
-          <h3>EMDR: wenn Erlebtes dich nicht loslässt</h3>
-          <p>Manche Erinnerungen fühlen sich an, als wären sie gerade erst passiert. EMDR ist eine Methode, um belastende Erlebnisse in einem geschützten Rahmen zu verarbeiten.</p>
-        </div>
-        <a class="bw-btn bw-btn-outline" href="emdr">Mehr über EMDR</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ④ Symptome -->
-  <section class="bw-pains" aria-labelledby="symptom-title">
-    <div class="bw-wrap">
-      <div class="bw-pain-grid">
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-erschoepfung.webp" width="226" height="96" alt=""></div><p>Du fühlst dich ständig erschöpft.</p></div>
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-funktionieren.webp" width="168" height="181" alt=""></div><p>Du funktionierst nur noch.</p></div>
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-gedankenkreisen.webp" width="171" height="179" alt=""></div><p>Deine Gedanken kreisen.</p></div>
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-aengste.webp" width="210" height="146" alt=""></div><p>Du hast Ängste.</p></div>
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-entscheidungen.webp" width="205" height="150" alt=""></div><p>Entscheidungen fallen schwer.</p></div>
-        <div class="bw-pain"><div class="bw-zeichnung"><img loading="lazy" src="linie-belastung-orientierung.webp" width="175" height="176" alt=""></div><p>Du hast dich selbst aus den Augen verloren.</p></div>
-      </div>
-      <div class="bw-script-line" id="symptom-title">Dann bist du hier richtig.</div>
-    </div>
-  </section>
-
-  <!-- ⑤ Selbsttests -->
-  <section class="bw-tests" id="tools">
-    <div class="bw-wrap">
-      <h2>Finde in wenigen Minuten heraus, wo du stehst</h2>
-      <p class="bw-subhead">Vier kostenlose, anonyme Selbsttests – als erster Schritt, ganz ohne Verpflichtung.</p>
-      <div class="bw-tests-grid">
-        <a class="bw-testcard" href="energie-check">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-test-energie-check.webp" width="226" height="132" alt=""></div>
-          <h3>Energie-Check</h3>
-          <ul class="bw-list"><li>8 Fragen zu Stress &amp; Energie – mit sofortiger Auswertung</li><li>Erkenne deine Erschöpfungsfallen</li><li>Erste Impulse für mehr Kraft</li></ul>
-          <span class="bw-more">Jetzt starten</span>
-        </a>
-        <a class="bw-testcard" href="lebensrad">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-test-lebensrad.webp" width="174" height="177" alt=""></div>
-          <h3>Lebensrad</h3>
-          <ul class="bw-list"><li>Sechs Lebensbereiche im Überblick</li><li>Wo gibt es Balance – wo fehlen Ressourcen?</li><li>Klarheit auf einen Blick</li></ul>
-          <span class="bw-more">Jetzt starten</span>
-        </a>
-        <a class="bw-testcard" href="passende-begleitung">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-test-passende-begleitung.webp" width="164" height="187" alt=""></div>
-          <h3>Welche Begleitung passt zu mir?</h3>
-          <ul class="bw-list"><li>Finde heraus, welche Unterstützung zu dir passt</li><li>Individuelle Empfehlung</li><li>Für mehr Klarheit bei deiner Wahl</li></ul>
-          <span class="bw-more">Jetzt starten</span>
-        </a>
-        <a class="bw-testcard" href="pausenoase">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-test-pausenoase.webp" width="225" height="82" alt=""></div>
-          <h3>Pausenoase</h3>
-          <ul class="bw-list"><li>Geführte Atemübung für 2, 5 oder 10 Minuten</li><li>Kleine Auszeit zwischendurch</li><li>Für mehr Ruhe und Entspannung</li></ul>
-          <span class="bw-more">Jetzt starten</span>
-        </a>
-      </div>
-      <p class="bw-tests-note">Alle Tools sind kostenlos, anonym und ersetzen kein persönliches Gespräch.</p>
-    </div>
-  </section>
-
-  <!-- ⑥ Über mich -->
-  <section class="bw-about" id="ueber">
-    <div class="bw-wrap">
-      <div class="bw-about-grid">
-        <div class="bw-about-media"><img loading="lazy" src="berit-portrait-sessel.jpg" alt="Berit Weise im roten Sessel"></div>
-        <div class="bw-about-copy">
-          <h2>Ich bin Berit – und ich begleite Menschen auf ihrem Weg zu sich selbst.</h2>
-          <p>Mein eigener Weg hat mich gelehrt: Egal, wie schwierig eine Situation ist, es geht weiter. Nach 20 Jahren als PTA in der Apotheke begleite ich heute Menschen in meiner eigenen Praxis, empathisch, intuitiv und ehrlich.</p>
-          <ul class="bw-list" style="margin-top:1.2rem">
-            <li>Heilpraktikerin für Psychotherapie</li>
-            <li>Fortbildung in EMDR</li>
-            <li>Systemische Arbeit mit dem Systembrett</li>
-            <li>Lösungsorientierte Kurztherapie</li>
-            <li>Ganzheitliche Gesundheitsberaterin &amp; ehem. PTA</li>
-          </ul>
-          <div class="bw-about-actions">
-            <a class="bw-btn" style="background:#fff;color:var(--bw-sage-deep)" href="ueber-mich">Mehr über mich</a>
-            <a class="bw-btn bw-btn-ghost" href="kontakt">Termin vereinbaren</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ⑦ Ablauf -->
-  <section class="bw-process" id="ablauf">
-    <div class="bw-wrap bw-zwei">
-      <h2>So läuft unsere Zusammenarbeit ab</h2>
-      <div class="bw-steps">
-        <div class="bw-step">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-ablauf-telefonat.webp" width="216" height="144" alt=""></div>
-          <strong><span class="bw-nur-vorlesen">1. </span>Kostenloses Erstgespräch</strong>
-          <p>Ca. 20 Minuten, am Telefon oder in der Praxis. Wir klären dein Anliegen und schauen, ob es für uns beide passt.</p>
-        </div>
-        <div class="bw-step">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-ablauf-erstgespraech.webp" width="230" height="134" alt=""></div>
-          <strong><span class="bw-nur-vorlesen">2. </span>Erster Termin</strong>
-          <p>Wir nehmen uns Zeit für deine Geschichte und besprechen, was du dir wünschst.</p>
-        </div>
-        <div class="bw-step">
-          <div class="bw-zeichnung"><img loading="lazy" src="linie-ablauf-begleitung.webp" width="225" height="136" alt=""></div>
-          <strong><span class="bw-nur-vorlesen">3. </span>Individuelle Begleitung</strong>
-          <p>Wir arbeiten an deinen Zielen, in deinem Tempo und mit passenden Methoden.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ⑧ Vertrauen -->
-  <section class="bw-trust">
-    <div class="bw-wrap">
-      <h2>Darum fühlen sich meine Klienten gut aufgehoben</h2>
-      <div class="bw-trust-grid">
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-zeit-statt-zeitdruck.webp" width="175" height="179" alt=""></div><div><b>Zeit statt Zeitdruck</b><p>Du stehst im Mittelpunkt.</p></div></div>
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-diskretion.webp" width="166" height="191" alt=""></div><div><b>Diskrete Atmosphäre</b><p>Vertrauen ist die Basis.</p></div></div>
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-individuelle-loesungen.webp" width="205" height="151" alt=""></div><div><b>Individuelle Lösungen</b><p>Keine Muster – sondern du.</p></div></div>
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-ganzheitlicher-ansatz.webp" width="186" height="167" alt=""></div><div><b>Ganzheitlicher Ansatz</b><p>Körper, Geist &amp; Seele.</p></div></div>
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-praxis-bobingen.webp" width="180" height="173" alt=""></div><div><b>Praxis in Bobingen</b><p>Ruhig gelegen, gut erreichbar.</p></div></div>
-        <div class="bw-trust-tile"><div class="bw-zeichnung"><img loading="lazy" src="linie-vorteil-flexible-termine.webp" width="184" height="169" alt=""></div><div><b>Flexible Termine</b><p>Nach telefonischer Vereinbarung.</p></div></div>
-      </div>
-      <p class="bw-bewertungen">Was andere über die Praxis sagen: <a class="bw-textlink" href="https://search.google.com/local/reviews?placeid=ChIJGaf4d0OhnkcRMRyHl5oaTSk" target="_blank" rel="noopener">Bewertungen auf Google ansehen</a></p>
-    </div>
-  </section>
-
-  <!-- ⑧b Stimmen -->
-  <!-- PLATZHALTER: Die beiden Zitate + Namen unten sind Beispieltexte und müssen vor dem Live-Gang durch echte, freigegebene Klienten-Stimmen ersetzt werden. -->
-  <!-- Ausgeblendet, bis echte Rückmeldungen vorliegen: dann <template> und </template> entfernen. -->
-  <template>
-  <section class="bw-voices">
-    <div class="bw-wrap">
-      <h2>Was Klient:innen berichten</h2>
-      <p class="bw-subhead">Platzhalter – wird durch echte, freigegebene Rückmeldungen ersetzt.</p>
-      <div class="bw-voices-grid">
-        <figure class="bw-voice">
-          <span class="bw-voice-flag">Platzhalter</span>
-          <svg class="bw-voice-quote" viewBox="0 0 24 24" aria-hidden="true"><g class="bw-ico"><path d="M4.5 10.2c0-2.6 1.8-4.4 4.3-4.7M4.5 10.2v4.3h4.3v-4.3H6.3"/><path d="M13.8 10.2c0-2.6 1.8-4.4 4.3-4.7M13.8 10.2v4.3h4.3v-4.3h-2.5"/></g></svg>
-          <blockquote>„Beispieltext: Ich habe mich von der ersten Minute an verstanden und ernst genommen gefühlt. Der ganzheitliche Blick hat mir geholfen, wieder klarer zu sehen.“</blockquote>
-          <figcaption>— Platzhaltername, Klient:in</figcaption>
-        </figure>
-        <figure class="bw-voice">
-          <span class="bw-voice-flag">Platzhalter</span>
-          <svg class="bw-voice-quote" viewBox="0 0 24 24" aria-hidden="true"><g class="bw-ico"><path d="M4.5 10.2c0-2.6 1.8-4.4 4.3-4.7M4.5 10.2v4.3h4.3v-4.3H6.3"/><path d="M13.8 10.2c0-2.6 1.8-4.4 4.3-4.7M13.8 10.2v4.3h4.3v-4.3h-2.5"/></g></svg>
-          <blockquote>„Beispieltext: Die Gespräche haben mir Werkzeuge an die Hand gegeben, die ich bis heute im Alltag nutze. Sehr empfehlenswert.“</blockquote>
-          <figcaption>— Platzhaltername, Klient:in</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-  </template>
-
-  <!-- ⑨ CTA -->
-  <section class="bw-cta-wrap">
-    <div class="bw-wrap">
-      <div class="bw-cta">
-        <div class="bw-cta-copy">
-          <h2>Deine Veränderung beginnt mit einem ersten Schritt.</h2>
-          <p>Ruf mich an oder schreib mir – ich freue mich auf dich.</p>
-          <div class="bw-cta-actions">
-            <a class="bw-btn" style="background:#fff;color:var(--bw-sage-deep)" href="kontakt">Termin anfragen</a>
-            <a class="bw-btn bw-btn-ghost" href="#tools">Erst einen Selbsttest machen</a>
-          </div>
-          <p class="bw-cta-signature">Herzlich, deine Berit</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="schluss" id="termin">
+  <div class="huelle">
+    <img class="baum" src="baum.webp" alt="" width="512" height="506" loading="lazy">
+    <h2>Deine Veränderung beginnt mit einem ersten Schritt.</h2>
+    <p>Ruf mich an oder schreib mir, ich freue mich auf dich.</p>
+    <a class="telefon" href="tel:+4982349984587">08234 – 99 84 58 7</a>
+    <a class="knopf" href="kontakt">Termin anfragen</a>
+    <p class="gruss">Herzlich, deine Berit</p>
+  </div>
+</section>
 </main>
 
-<div class="bw-trust-strip">
-  <div class="bw-wrap bw-trust-items">
-    <span class="bw-trust-chip"><svg><use href="#ico-shield"/></svg> Heilpraktikerin für Psychotherapie</span>
-    <span class="bw-trust-chip"><svg><use href="#ico-leaf"/></svg> EMDR · Systemisch · Lösungsorientiert</span>
-    <span class="bw-trust-chip"><svg><use href="#ico-pin"/></svg> Praxis in Bobingen</span>
-    <span class="bw-trust-chip"><svg><use href="#ico-clock"/></svg> Termine nach telefonischer Vereinbarung</span>
-  </div>
-</div>
-
-<footer id="kontakt-footer">
-  <div class="bw-wrap">
-    <div class="bw-foot-grid">
-      <div>
-        <img loading="lazy" src="logo-beritweise.png" alt="Berit Weise Logo">
-        <p>Psychotherapeutische Begleitung mit Herz, Verstand und einem ganzheitlichen Blick.</p>
-      </div>
-      <div>
-        <h4>Kontakt</h4>
-        <a href="tel:+4982349984587">08234 – 99 84 58 7</a>
-        <a href="#" class="bw-email" aria-label="E-Mail an Berit Weise senden"></a>
-        <a href="https://www.instagram.com/ganzheitlicheweise/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <div>
-        <h4>Praxis</h4>
-        <p>Hochstraße 15<br>86399 Bobingen</p>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <a href="/">Startseite</a>
-        <a href="psychotherapie">Psychotherapie</a>
-        <a href="emdr">EMDR</a>
-        <a href="kinder-jugendliche">Kinder &amp; Jugendliche</a>
-        <a href="walk-talk">Walk &amp; Talk</a>
-        <a href="gesundheit">Gesundheit &amp; Ernährung</a>
-        <a href="ueber-mich">Über mich</a>
-        <a href="kontakt">Kontakt</a>
-      </div>
-    </div>
-    <div class="bw-legal">
-      <span>© Berit Weise – Praxis ganzheitliche Weise</span>
-      <span><a href="impressum">Impressum</a> · <a href="datenschutz">Datenschutz</a></span>
-    </div>
-  </div>
-</footer>
-
+<footer class="dunkel"><div class="huelle fuss">
+  <p>Berit Weise, Praxis ganzheitliche Weise<br>Hochstraße 15, 86399 Bobingen</p>
+  <nav aria-label="Fußzeile"><a href="tel:+4982349984587">08234 – 99 84 58 7</a><a href="#" class="bw-email" aria-label="E-Mail an Berit Weise senden"></a><a href="https://www.instagram.com/ganzheitlicheweise/">Instagram</a><a href="https://search.google.com/local/reviews?placeid=ChIJGaf4d0OhnkcRMRyHl5oaTSk">Bewertungen auf Google</a><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a></nav>
+</div></footer>
+<script src="start.js"></script>
 <script>
 (function(){
   var sections=[
     {sel:'header',label:'① Navigation'},
-    {sel:'.bw-hero, .bw-subhero',label:'② Hero'},
-    {sel:'#leistungen',label:'③ Leistungen'},
-    {sel:'.bw-pains',label:'④ Symptome'},
+    {sel:'#start',label:'② Ring'},
+    {sel:'#symptome',label:'③ Symptome'},
+    {sel:'#leistungen',label:'④ Leistungen'},
     {sel:'#tools',label:'⑤ Selbsttests'},
     {sel:'#ueber',label:'⑥ Über mich'},
     {sel:'#ablauf',label:'⑦ Ablauf'},
-    {sel:'.bw-trust',label:'⑧ Vertrauen'},
-    {sel:'.bw-cta-wrap',label:'⑨ CTA'},
-    {sel:'footer',label:'⑩ Footer'},
-    {sel:'.bw-mark-intro',label:'② Intro'},
-    {sel:'.bw-mark-topics',label:'③ Themen'},
-    {sel:'.bw-mark-methods',label:'④ Methoden'},
-    {sel:'.bw-mark-process',label:'⑤ Ablauf'},
+    {sel:'#termin',label:'⑧ Termin'},
+    {sel:'footer',label:'⑨ Fußzeile'},
   ];
   var active=false,overlays=[];
   function show(){
@@ -440,7 +227,7 @@
       var r=el.getBoundingClientRect();
       var d=document.createElement('div');
       d.textContent=s.label;
-      d.style.cssText='position:fixed;background:rgba(169,59,53,.88);color:#fff;font:700 12px/1 Inter,sans-serif;padding:5px 10px;border-radius:0 0 8px 0;z-index:99999;pointer-events:none;top:'+(r.top)+'px;left:'+(r.left)+'px';
+      d.style.cssText='position:fixed;background:rgba(169,59,53,.88);color:#fff;font:700 12px/1 Urbanist,sans-serif;padding:5px 10px;border-radius:0 0 8px 0;z-index:99999;pointer-events:none;top:'+(r.top)+'px;left:'+(r.left)+'px';
       el.style.outline='2px dashed rgba(169,59,53,.45)';
       el.style.outlineOffset='-2px';
       document.body.appendChild(d);
@@ -448,7 +235,7 @@
     });
     var leg=document.createElement('div');
     leg.innerHTML='<b style="display:block;margin-bottom:5px">Shift+D ausblenden</b>Bereiche sind nummeriert.<br>Sage z.B. "③ Karte 2 – Text ändern"';
-    leg.style.cssText='position:fixed;bottom:20px;right:20px;background:rgba(20,16,10,.88);color:#fff;font:13px/1.7 Inter,sans-serif;padding:14px 18px;border-radius:12px;z-index:99999;pointer-events:none;max-width:240px';
+    leg.style.cssText='position:fixed;bottom:20px;right:20px;background:rgba(20,16,10,.88);color:#fff;font:13px/1.7 Urbanist,sans-serif;padding:14px 18px;border-radius:12px;z-index:99999;pointer-events:none;max-width:240px';
     document.body.appendChild(leg);
     overlays.push({div:leg,el:null});
   }
@@ -457,27 +244,6 @@
 })();
 </script>
 <script>(function(){var u='hallo',d='berit-weise.de',e=u+'@'+d;document.querySelectorAll('.bw-email').forEach(function(a){a.href='mailto:'+e;a.textContent=e;});document.querySelectorAll('.bw-email-text').forEach(function(s){s.textContent=e;});})();</script>
-<script>
-(function(){
-  var btn = document.querySelector('.bw-burger');
-  var menu = document.getElementById('bw-mobile-nav');
-  if(!btn || !menu) return;
-  btn.addEventListener('click', function(){
-    var open = menu.classList.toggle('bw-nav-open');
-    btn.classList.toggle('bw-burger-active', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.classList.toggle('bw-scroll-lock', open);
-  });
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      menu.classList.remove('bw-nav-open');
-      btn.classList.remove('bw-burger-active');
-      btn.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('bw-scroll-lock');
-    });
-  });
-})();
-</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e5427e247d64a1f91dc8dea2139e946"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
