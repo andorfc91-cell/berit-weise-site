@@ -51,12 +51,6 @@ html:has(.menue[open]){overflow:hidden}
 @media(min-width:820px){.emdr{grid-template-columns:auto 1fr;gap:56px}.fleck{width:300px}}
 
 /* Atmen und Selbsttests */
-.atem{background:var(--tief);color:#fbeeea;padding-block:clamp(90px,11vw,160px);border-radius:48px}
-.atem-gitter{display:grid;gap:56px;align-items:center}
-.atem-kreis{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
-.atem-kreis .wash{position:absolute;inset:0;width:100%;scale:.72;transition:scale 4s ease-in-out}
-.atem-kreis.ein .wash{scale:1.06}.atem-kreis.aus .wash{transition-duration:6s}
-.atem-kreis button{position:relative;min-width:180px;min-height:180px;padding:0 20px;border:0;border-radius:50%;background:none;color:#3b1f2a;font:400 30px/1.05 Urbanist,system-ui,sans-serif;letter-spacing:-.03em;cursor:pointer;max-width:200px}
 .lead{margin-top:20px;font-size:21px;color:#e6c9c6}
 .tests{margin-top:32px}
 .tests a{display:flex;align-items:center;gap:20px;padding:16px 0;border-top:1px solid #74404e;color:inherit;text-decoration:none}
@@ -65,7 +59,6 @@ html:has(.menue[open]){overflow:hidden}
 .tests b{display:block;color:#fff;font-size:22px;line-height:1.2;font-weight:550;letter-spacing:-.02em}
 .tests span{color:#e6c9c6;font-size:17px;line-height:1.35}
 .klein{margin-top:20px;font-size:16px;color:#d9b6b5}
-@media(min-width:1000px){.atem-gitter{grid-template-columns:1fr 1fr;gap:80px}}
 
 /* Über mich */
 .ueber{display:grid;gap:40px;align-items:center;padding-block:clamp(90px,11vw,170px)}
@@ -139,9 +132,11 @@ html:has(.menue[open]){overflow:hidden}
 /* Alles unter dem Ring: runde Aquarellformen statt Kästen, alles auf einer Mittelachse */
 .wegweiser,.ruhe,.schritte,.schluss{text-align:center}
 .wegweiser h2,.ruhe h2,.schritte h2,.schluss h2{margin-inline:auto}
-.bild{position:relative;display:grid;place-items:center;aspect-ratio:1}
-.bild .wash{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:contain}
-.bild .foto{position:relative;width:88%}
+/* Fotos ohne Rahmen: groß, mit weich auslaufenden Kanten */
+.bild{aspect-ratio:5/6}
+.bild .foto{width:100%;height:100%;object-fit:cover;--hoch:linear-gradient(#0000,#000 20%,#000 58%,#0000 98%);-webkit-mask-image:var(--hoch);mask-image:var(--hoch)}
+@media(max-width:819px){.bild{margin-inline:calc(-1*clamp(20px,3.6vw,48px))}}
+@media(min-width:820px){.bild .foto{--quer:linear-gradient(90deg,#0000,#000 20%,#000 80%,#0000);-webkit-mask-image:var(--hoch),var(--quer);-webkit-mask-composite:source-in;mask-image:var(--hoch),var(--quer);mask-composite:intersect}}
 /* kleine Kachel wie im Ring */
 .stein{position:relative;display:grid;place-items:center;width:var(--s,132px);aspect-ratio:1}
 .stein .grund{position:absolute;inset:0;width:100%;height:100%}
@@ -173,23 +168,30 @@ main{overflow-x:clip}
 
 /* Leistungen */
 .wegweiser{padding-top:clamp(110px,13vw,200px)}
-.paare{display:grid;gap:64px;margin-top:clamp(36px,5vw,70px)}
-.paare .bild{width:min(84%,470px);margin-inline:auto}
-.paare .stein{--s:31%;position:absolute;right:4%;bottom:3%}
-.paare article:nth-child(even) .stein{right:auto;left:4%}
+.paare{display:grid;gap:34px;margin-top:clamp(36px,5vw,70px)}
+.paare .icon{position:relative;width:74px;height:66px;object-fit:contain;margin:-64px auto 10px}
 .paare h3,.emdr-neu h3{font-size:clamp(30px,3.1vw,44px);line-height:1.04;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
-.paare h3{margin-top:22px}.paare p{margin-top:10px;text-wrap:balance}
+.paare p{margin-top:10px;text-wrap:balance}
 .paare ul{margin:10px 0 14px;color:var(--leise)}.paare li{padding-top:3px;text-wrap:balance}
 .paare a,.emdr-neu a,.ich a{display:inline-flex;align-items:center;min-height:44px}
-@media(min-width:820px){.paare{grid-template-columns:1fr 1fr;gap:100px 60px}}
+@media(min-width:820px){.paare{grid-template-columns:1fr 1fr;gap:70px 30px}}
 .emdr-neu{max-width:640px;margin:clamp(80px,9vw,130px) auto 0}
 .emdr-neu .stein{--s:170px;margin:0 auto 14px}.emdr-neu p{margin:14px 0 6px;color:var(--leise)}
 
 /* Durchatmen und Selbsttests */
-.ruhe{padding-top:clamp(100px,12vw,180px)}
-.ruhe .atem-kreis{max-width:min(100%,520px);margin-bottom:10px}
-.ruhe .atem-kreis .wash{scale:.8}.ruhe .atem-kreis.ein .wash{scale:1.08}
-.ruhe .atem-kreis button{font-size:34px;max-width:230px;min-width:210px;min-height:210px}
+.ruhe{padding-top:clamp(64px,8vw,120px)}
+/* Atembild: vier Farbkreise öffnen sich 4 Sekunden lang und sinken 6 Sekunden lang zusammen */
+.atem-titel{font-size:clamp(34px,4.4vw,60px);font-weight:300;letter-spacing:-.045em;line-height:1}
+.atem-bild{position:relative;display:block;width:min(100vw,500px);aspect-ratio:1;left:50%;translate:-50% 0;margin:-6px 0 18px;padding:0;border:0;border-radius:50%;background:radial-gradient(closest-side,#f9ead4b0,#f6e1de80 62%,#f6e1de00);color:var(--tinte);font:400 clamp(34px,9.4vw,42px)/1 Urbanist,system-ui,sans-serif;letter-spacing:-.035em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.atem-bild img{position:absolute;inset:11%;width:78%;height:78%;transform:scale(.8);animation:atmen 10s infinite paused}
+.atem-bild img:nth-child(1){--x:-13%;--y:-9%;--r:-16deg}.atem-bild img:nth-child(2){--x:12%;--y:-12%;--r:14deg}.atem-bild img:nth-child(3){--x:10%;--y:11%;--r:-12deg}.atem-bild img:nth-child(4){--x:-10%;--y:12%;--r:18deg}
+.atem-bild span{position:absolute;inset:0;display:grid;place-items:center;animation:wort-ein 10s infinite paused}
+.atem-bild .aus{opacity:0;animation-name:wort-aus}
+.atem-bild.lebt :is(img,span){animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.atem-bild span{display:none}.atem-bild{cursor:default}.atem-bild img{transform:translate(var(--x),var(--y)) scale(.98)}}
+@keyframes atmen{0%,100%{transform:scale(.8);animation-timing-function:cubic-bezier(.45,.05,.4,1)}40%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.98);animation-timing-function:cubic-bezier(.45,.05,.45,1)}}
+@keyframes wort-ein{0%,35%{opacity:1}40%,95%{opacity:0}100%{opacity:1}}
+@keyframes wort-aus{0%,37%{opacity:0}42%,93%{opacity:1}98%,100%{opacity:0}}
 .unterzeile{margin-top:18px;font-size:21px;line-height:1.35;color:var(--leise);text-wrap:balance}
 .vier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px;margin-top:clamp(36px,4vw,60px)}
 .vier a{display:block;color:inherit;text-decoration:none}
@@ -208,11 +210,10 @@ main{overflow-x:clip}
 @media(hover:hover){.vier a:hover:not(:active) .taste>:not(.schatten){transform:translateY(-4px)}.vier a:hover .los{background:#9a3a50}}
 
 /* Über mich */
-.ich{display:grid;gap:34px;align-items:center;padding-top:clamp(110px,13vw,200px)}
-.ich .bild{aspect-ratio:5/6;width:min(100%,600px);margin-inline:auto}.ich .foto{width:96%}
+.ich{display:grid;gap:0;align-items:center;padding-top:clamp(110px,13vw,200px)}
 .ich>div:last-child{max-width:33em}.ich ul{margin:20px 0 10px;color:var(--leise)}.ich li{padding:3px 0}
 @media(max-width:899px){.ich>div:last-child{text-align:center;margin-inline:auto}}
-@media(min-width:900px){.ich{grid-template-columns:1.1fr 1fr;gap:80px}}
+@media(min-width:900px){.ich{grid-template-columns:1fr 1fr;gap:60px}}
 
 /* Ablauf: drei Schritte */
 .schritte{padding-top:clamp(110px,13vw,200px)}

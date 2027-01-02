@@ -4,7 +4,7 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const orbit = document.getElementById('orbit'), tasten = document.getElementById('ring-tasten');
   const texte = [...document.querySelectorAll('#ring-texte li')], N = texte.length, STEP = 2 * Math.PI / N;
-  let size = 0, wide = false, turned = 0, drag = 0, shown = calm ? 0 : -1.6, front = -1, raf = 0, moved = false, down = null, last = 0;
+  let size = 0, wide = false, turned = 0, drag = 0, shown = calm ? 0 : -1.6, front = -1, raf = 0, moved = false, down = null, last = 0, wink = 0;
 
   const kacheln = texte.map((li, i) => {
     const b = document.createElement('button');
@@ -38,7 +38,7 @@
   }
   function tick(now) {
     const dt = Math.min(50, now - last || 16); last = now;
-    const goal = turned + drag, d = goal - shown;
+    const goal = turned + drag + wink, d = goal - shown;
     shown = calm || Math.abs(d) < .0008 ? goal : shown + d * (1 - Math.exp(-dt / (down ? 45 : 130))); // weiches Nachlaufen
     draw();
     raf = shown === goal ? 0 : requestAnimationFrame(tick);       // im Stand läuft keine Schleife
@@ -64,16 +64,29 @@
   orbit.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); go(n); } });
   tasten.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.dreh); });
   addEventListener('resize', measure); measure();
+
+  // Beim Ankommen wippt der Ring einmal sanft nach links und rechts: Man sieht, dass er sich drehen lässt.
+  // Er bleibt dabei auf derselben Kachel. Wer den Ring berührt, übernimmt sofort.
+  let beginn = 0, wippt = !calm;
+  function wippe(jetzt) {
+    if (!wippt) return;
+    beginn ||= jetzt;
+    const x = Math.min(1, (jetzt - beginn) / 3400);
+    wink = .46 * Math.sin(x * 4 * Math.PI) * (1 - x) ** .8; wake();
+    if (x < 1) requestAnimationFrame(wippe); else { wink = 0; wake(); }
+  }
+  setTimeout(() => requestAnimationFrame(wippe), 1300);
+  for (const was of ['pointerdown', 'keydown']) document.getElementById('start').addEventListener(was, () => { wippt = false; wink = 0; wake(); });
 })();
 
-// Drei ruhige Atemzüge, 4 Sekunden ein, 6 Sekunden aus
+// Das Atembild läuft von selbst, solange es zu sehen ist. Antippen hält es an oder startet es wieder.
 (function atem() {
-  const kreis = document.getElementById('atem'), knopf = document.getElementById('atem-knopf'), start = knopf.textContent;
-  let uhr = 0, runde = 0;
-  function halt(text) { clearTimeout(uhr); uhr = 0; runde = 0; kreis.classList.remove('ein'); knopf.textContent = text; }
-  function ein() { kreis.classList.add('ein'); kreis.classList.remove('aus'); knopf.textContent = 'Einatmen'; uhr = setTimeout(aus, 4000); }
-  function aus() { kreis.classList.add('aus'); kreis.classList.remove('ein'); knopf.textContent = 'Ausatmen'; uhr = setTimeout(() => ++runde < 3 ? ein() : halt('Gut. Nochmal?'), 6000); }
-  knopf.addEventListener('click', () => uhr ? halt(start) : ein());
+  const bild = document.getElementById('atem');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bild.disabled = true; bild.setAttribute('aria-hidden', 'true'); return; }   // dann steht das Bild still
+  let an = true, da = false;
+  const stelle = () => bild.classList.toggle('lebt', an && da);
+  new IntersectionObserver(e => { da = e[e.length - 1].isIntersecting; stelle(); }, { threshold: .25 }).observe(bild);
+  bild.addEventListener('click', () => { an = !an; stelle(); });
 })();
 
 // Menü am Handy
