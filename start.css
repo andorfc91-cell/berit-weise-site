@@ -140,8 +140,8 @@ html:has(.menue[open]){overflow:hidden}
 .wegweiser,.ruhe,.schritte,.schluss{text-align:center}
 .wegweiser h2,.ruhe h2,.schritte h2,.schluss h2{margin-inline:auto}
 .bild{position:relative;display:grid;place-items:center;aspect-ratio:1}
-.bild .wash{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:contain}
-.bild .foto{position:relative;width:88%}
+/* Foto und Fleck haben dieselbe Fläche, das Foto lässt nur einen schmalen Aquarellrand frei */
+.bild .wash,.bild .foto{position:absolute;inset:-9%;width:118%;height:118%;max-width:none}
 /* kleine Kachel wie im Ring */
 .stein{position:relative;display:grid;place-items:center;width:var(--s,132px);aspect-ratio:1}
 .stein .grund{position:absolute;inset:0;width:100%;height:100%}
@@ -174,8 +174,8 @@ main{overflow-x:clip}
 /* Leistungen */
 .wegweiser{padding-top:clamp(110px,13vw,200px)}
 .paare{display:grid;gap:64px;margin-top:clamp(36px,5vw,70px)}
-.paare .bild{width:min(84%,470px);margin-inline:auto}
-.paare .stein{--s:31%;position:absolute;right:4%;bottom:3%}
+.paare .bild{width:min(92%,490px);margin-inline:auto}
+.paare .stein{--s:28%;position:absolute;right:4%;bottom:3%}
 .paare article:nth-child(even) .stein{right:auto;left:4%}
 .paare h3,.emdr-neu h3{font-size:clamp(30px,3.1vw,44px);line-height:1.04;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
 .paare h3{margin-top:22px}.paare p{margin-top:10px;text-wrap:balance}
@@ -209,7 +209,7 @@ main{overflow-x:clip}
 
 /* Über mich */
 .ich{display:grid;gap:34px;align-items:center;padding-top:clamp(110px,13vw,200px)}
-.ich .bild{aspect-ratio:5/6;width:min(100%,600px);margin-inline:auto}.ich .foto{width:96%}
+.ich .bild{width:min(94%,600px);margin-inline:auto}
 .ich>div:last-child{max-width:33em}.ich ul{margin:20px 0 10px;color:var(--leise)}.ich li{padding:3px 0}
 @media(max-width:899px){.ich>div:last-child{text-align:center;margin-inline:auto}}
 @media(min-width:900px){.ich{grid-template-columns:1.1fr 1fr;gap:80px}}

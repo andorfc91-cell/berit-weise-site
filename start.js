@@ -4,7 +4,7 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const orbit = document.getElementById('orbit'), tasten = document.getElementById('ring-tasten');
   const texte = [...document.querySelectorAll('#ring-texte li')], N = texte.length, STEP = 2 * Math.PI / N;
-  let size = 0, wide = false, turned = 0, drag = 0, shown = calm ? 0 : -1.6, front = -1, raf = 0, moved = false, down = null, last = 0;
+  let size = 0, wide = false, turned = 0, drag = 0, shown = calm ? 0 : -1.6, front = -1, raf = 0, moved = false, down = null, last = 0, wink = 0;
 
   const kacheln = texte.map((li, i) => {
     const b = document.createElement('button');
@@ -38,7 +38,7 @@
   }
   function tick(now) {
     const dt = Math.min(50, now - last || 16); last = now;
-    const goal = turned + drag, d = goal - shown;
+    const goal = turned + drag + wink, d = goal - shown;
     shown = calm || Math.abs(d) < .0008 ? goal : shown + d * (1 - Math.exp(-dt / (down ? 45 : 130))); // weiches Nachlaufen
     draw();
     raf = shown === goal ? 0 : requestAnimationFrame(tick);       // im Stand läuft keine Schleife
@@ -64,6 +64,19 @@
   orbit.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); go(n); } });
   tasten.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.dreh); });
   addEventListener('resize', measure); measure();
+
+  // Beim Ankommen wippt der Ring einmal sanft nach links und rechts: Man sieht, dass er sich drehen lässt.
+  // Er bleibt dabei auf derselben Kachel. Wer den Ring berührt, übernimmt sofort.
+  let beginn = 0, wippt = !calm;
+  function wippe(jetzt) {
+    if (!wippt) return;
+    beginn ||= jetzt;
+    const x = Math.min(1, (jetzt - beginn) / 3400);
+    wink = .46 * Math.sin(x * 4 * Math.PI) * (1 - x) ** .8; wake();
+    if (x < 1) requestAnimationFrame(wippe); else { wink = 0; wake(); }
+  }
+  setTimeout(() => requestAnimationFrame(wippe), 1300);
+  for (const was of ['pointerdown', 'keydown']) document.getElementById('start').addEventListener(was, () => { wippt = false; wink = 0; wake(); });
 })();
 
 // Drei ruhige Atemzüge, 4 Sekunden ein, 6 Sekunden aus
