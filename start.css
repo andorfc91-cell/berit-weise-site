@@ -235,3 +235,43 @@ main{overflow-x:clip}
 .schluss .gruss{margin-top:34px;font-size:25px;letter-spacing:-.02em;color:#e3bd84}
 .dunkel{background:var(--tief)}.dunkel .fuss{border-top:1px solid #74404e;color:#e6c9c6}
 @media(hover:hover){.schluss .knopf:hover{background:#fff}.schluss .telefon:hover{color:#f3d9ae}}
+
+/* Laptop und Desktop: Alles unter dem Einstieg bleibt kleiner als dessen Überschrift und richtet sich auch nach der Fensterhöhe */
+@media(min-width:900px){
+  :root{--titel:clamp(38px,min(3.9vw,7.4svh),60px);--luft:clamp(72px,min(8vw,15svh),140px)}
+  h2,.wolke .hier{font-size:var(--titel);line-height:1.04}
+  .wolke{padding-top:clamp(40px,7svh,80px)}
+  .wolke ul{gap:clamp(34px,6svh,56px) 40px;max-width:980px}
+  .wolke li,.wolke li:nth-child(even){gap:12px;font-size:clamp(22px,min(1.9vw,3.8svh),30px);line-height:1.14;letter-spacing:-.025em}
+  .wolke li img{width:92px;height:74px}
+  .wolke .hier{margin-top:clamp(40px,7svh,70px)}
+  .wegweiser,.ich,.schritte{padding-top:var(--luft)}
+  .paare{max-width:1060px;margin:clamp(24px,4svh,44px) auto 0;gap:clamp(44px,8svh,70px) 30px}
+  .bild{width:min(100%,max(360px,72svh));margin-inline:auto}
+  .paare h3,.emdr-neu h3,.schritte h3{font-size:clamp(25px,min(2.2vw,4.4svh),34px);line-height:1.1;letter-spacing:-.03em}
+  .emdr-neu{margin-top:var(--luft)}.emdr-neu .stein{--s:128px}
+  .ruhe{padding-top:var(--luft)}
+  .atem-titel{font-size:var(--titel)}
+  .atem-bild{width:clamp(330px,64svh,480px);font-size:clamp(28px,5svh,38px)}
+  .unterzeile,.termin p,.schluss p{font-size:19px;margin-top:14px}
+  .vier{max-width:1060px;margin:clamp(24px,4svh,44px) auto 0}
+  .taste{--s:min(100%,190px)}.vier b{font-size:21px}
+  .ich{max-width:1160px}.gross{margin:14px 0 16px;font-size:clamp(22px,min(1.9vw,3.8svh),30px)}
+  .schritte ol{max-width:1060px;margin:clamp(20px,3svh,40px) auto 0}.schritte .fleck{width:min(100%,clamp(190px,34svh,260px))}
+  .sechs{margin-top:clamp(48px,8svh,80px)}
+  .schluss{margin-top:clamp(50px,8svh,100px);padding-bottom:56px}
+  .schluss .baum{width:clamp(130px,23svh,200px);margin-bottom:22px}
+  .schluss .telefon{margin:20px auto;font-size:clamp(40px,min(4.8vw,8.6svh),72px)}
+  .schluss .gruss{margin-top:26px;font-size:22px}
+}
+/* niedrige Laptopfenster: Ring, Text und Knopf passen zusammen auf den Bildschirm */
+@media(min-width:900px) and (max-height:760px){
+  .kopf{height:76px}
+  .ring-start{--d:31svh;padding-top:76px}
+  .ring-start h1{font-size:clamp(40px,min(6.6vw,10.4svh),104px)}
+  .beruf{margin:8px 0 4px;font-size:18px}
+  .ring-start .orbit{min-height:calc(var(--d)*1.42)}
+  .ring-fuss{gap:10px;padding-bottom:16px}
+  #ring-texte a{font-size:clamp(22px,4.4svh,30px)}#ring-texte p{margin-top:0;font-size:17px;line-height:1.35}
+  .ring-tasten .knopf{min-height:48px}.ring-tasten button{width:46px;height:46px}
+}
