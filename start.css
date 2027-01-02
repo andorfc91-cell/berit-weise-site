@@ -1,0 +1,236 @@
+/* Startseite Praxis ganzheitliche Weise (Unterseiten nutzen style.css): klare Flächen, leichte Schrift, Aquarell als einziges Ornament */
+@font-face{font-family:Urbanist;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--papier:#fffdfb;--tinte:#3b1f2a;--leise:#765d62;--wein:#842b40;--tief:#4b1827;--rose:#f6e1de;--gold:#f9ead4;--salbei:#e3ebdd;--himmel:#e2e9f1;--linie:#e8dad6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--papier)}
+body{margin:0;overflow-x:clip;background:var(--papier);color:var(--tinte);font:450 19px/1.5 Urbanist,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:300;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(44px,max(9.4vw,min(14.6vw,58px)),120px);line-height:.92}
+h2{max-width:11em;font-size:clamp(40px,6vw,88px);line-height:.98}
+h3{font-size:25px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+a{color:var(--wein);text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #c0904f;outline-offset:3px;border-radius:6px}
+.huelle{width:100%;max-width:1320px;margin-inline:auto;padding-inline:clamp(20px,3.6vw,48px)}
+section{scroll-margin-top:20px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:99px;background:var(--wein);color:#fff;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .15s}
+.knopf:active{transform:scale(.97)}
+.wash{pointer-events:none;user-select:none}
+
+.kopf{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;height:88px}
+.kopf img{width:170px}
+.kopf nav{display:flex;align-items:center;gap:32px}
+.kopf nav a{color:inherit;text-decoration:none;font-weight:550}
+.kopf .knopf{min-height:46px;padding:0 24px;color:#fff;font-size:17px}
+.rund{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:1px solid var(--linie);border-radius:50%;background:#fff;color:var(--wein);cursor:pointer}
+.rund[hidden]{display:none}.rund svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+@media(min-width:820px){.kopf .rund{display:none}}
+@media(max-width:819px){.kopf .breit{display:none}.kopf nav{gap:8px}}
+@media(max-width:379px){.kopf img{width:min(138px,38vw)}.kopf .knopf{padding:0 18px}}
+
+/* Menü am Handy */
+.menue{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--papier);color:var(--tinte)}
+.menue[open]{display:flex;flex-direction:column;animation:menue .28s ease-out}
+@keyframes menue{from{opacity:0;transform:translateY(-14px)}}
+.menue::backdrop{background:var(--papier)}
+html:has(.menue[open]){overflow:hidden}
+.menue .wash{position:absolute;right:-46vw;bottom:-22vw;width:min(120vw,640px);max-width:none;opacity:.6}
+.menue-oben{position:relative;display:flex;flex:none;align-items:center;justify-content:space-between;height:88px}
+.menue-oben img{width:170px}
+.menue nav{position:relative;display:flex;flex:1;flex-direction:column;align-items:flex-start;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.menue nav a:not(.knopf){display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.menue-gross{width:100%;font-size:clamp(25px,min(7.6vw,4.3svh),36px);line-height:1.08;letter-spacing:-.035em}
+.menue-gross li{border-bottom:1px solid var(--linie)}.menue-gross a{padding-block:clamp(7px,1.5svh,15px)}
+.menue-klein{display:grid;grid-template-columns:repeat(2,auto);gap:0 44px;margin-block:clamp(10px,2.4svh,26px);font-weight:550}
+.menue .knopf{margin-top:auto}
+
+.fleck{position:relative;display:grid;place-items:center;width:240px;aspect-ratio:1}
+.fleck .wash{position:absolute;inset:-6%;width:112%;max-width:none}
+.fleck>img:last-child{position:relative;width:52%;max-height:52%}
+@media(min-width:820px){.emdr{grid-template-columns:auto 1fr;gap:56px}.fleck{width:300px}}
+
+/* Atmen und Selbsttests */
+.atem{background:var(--tief);color:#fbeeea;padding-block:clamp(90px,11vw,160px);border-radius:48px}
+.atem-gitter{display:grid;gap:56px;align-items:center}
+.atem-kreis{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.atem-kreis .wash{position:absolute;inset:0;width:100%;scale:.72;transition:scale 4s ease-in-out}
+.atem-kreis.ein .wash{scale:1.06}.atem-kreis.aus .wash{transition-duration:6s}
+.atem-kreis button{position:relative;min-width:180px;min-height:180px;padding:0 20px;border:0;border-radius:50%;background:none;color:#3b1f2a;font:400 30px/1.05 Urbanist,system-ui,sans-serif;letter-spacing:-.03em;cursor:pointer;max-width:200px}
+.lead{margin-top:20px;font-size:21px;color:#e6c9c6}
+.tests{margin-top:32px}
+.tests a{display:flex;align-items:center;gap:20px;padding:16px 0;border-top:1px solid #74404e;color:inherit;text-decoration:none}
+.tests li:last-child a{border-bottom:1px solid #74404e}
+.tests img{flex:none;width:64px;height:64px;padding:11px;object-fit:contain;border-radius:20px;background:#fbeeea}
+.tests b{display:block;color:#fff;font-size:22px;line-height:1.2;font-weight:550;letter-spacing:-.02em}
+.tests span{color:#e6c9c6;font-size:17px;line-height:1.35}
+.klein{margin-top:20px;font-size:16px;color:#d9b6b5}
+@media(min-width:1000px){.atem-gitter{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* Über mich */
+.ueber{display:grid;gap:40px;align-items:center;padding-block:clamp(90px,11vw,170px)}
+.ueber>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:36px 36px 36px 180px}
+.gross{margin:20px 0 22px;font-size:clamp(25px,2.5vw,36px);line-height:1.15;letter-spacing:-.03em;color:var(--wein)}
+.ueber ul{margin:22px 0;color:var(--leise)}.ueber li{padding:3px 0}
+.ueber div{max-width:33em}
+@media(min-width:900px){.ueber{grid-template-columns:1.05fr 1fr;gap:88px}}
+
+/* Ablauf */
+.ablauf{padding-bottom:clamp(80px,10vw,150px)}
+.ablauf ol{display:grid;gap:44px;margin-top:clamp(40px,5vw,70px)}
+.ablauf h3{margin-top:14px;font-size:30px;font-weight:400;letter-spacing:-.035em}
+.ablauf li p{margin-top:8px;max-width:21em;color:var(--leise)}
+.ablauf ol li:nth-child(2){justify-self:end;width:min(100%,290px)}
+@media(min-width:900px){.ablauf ol{grid-template-columns:repeat(3,1fr);gap:40px}.ablauf ol li:nth-child(2){justify-self:auto;width:auto;margin-top:110px}.ablauf ol li:nth-child(3){margin-top:30px}.ablauf .fleck{width:330px;max-width:100%}}
+.vorteile{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 20px;margin-top:clamp(64px,8vw,120px);padding-top:44px;border-top:1px solid var(--linie);font-weight:550;line-height:1.2}
+.vorteile img{height:54px;width:auto;margin-bottom:12px}
+@media(min-width:900px){.vorteile{grid-template-columns:repeat(6,1fr)}}
+
+/* Termin */
+.termin{position:relative;text-align:center;overflow:clip;padding-block:clamp(110px,11vw,170px);-webkit-mask:linear-gradient(transparent,#000 110px,#000 calc(100% - 110px),transparent);mask:linear-gradient(transparent,#000 110px,#000 calc(100% - 110px),transparent)}
+.termin .wash{position:absolute;left:50%;top:50%;width:max(1000px,104vw);max-width:none;translate:-50% -50%;opacity:.42}
+.termin .huelle{position:relative}
+.baum{width:150px;margin:0 auto 30px}
+.termin h2{margin-inline:auto}
+.termin p{margin-top:22px;font-size:21px}
+.telefon{display:inline-block;margin:26px 0 22px;font-size:clamp(38px,7vw,104px);line-height:1.05;font-weight:300;letter-spacing:-.05em;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding-block:36px 48px;font-size:17px;color:var(--leise)}
+.fuss nav{display:flex;flex-wrap:wrap;gap:4px 26px}.fuss a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+
+@media(hover:hover){.knopf:hover{background:#9a3a50}.telefon:hover{color:#a33c54}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Ring mit schwebenden Aquarell-Kacheln. --d = Durchmesser der Mitte, alles hängt daran */
+.ring-start{--d:min(66vw,33svh);position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:90px;overflow:clip;text-align:center}
+.ring-start h1{max-width:none;padding-inline:20px;font-size:clamp(40px,min(6.6vw,11svh),104px);line-height:.95}
+.orbit{position:relative;flex:1;min-height:calc(var(--d)*1.6);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.js .orbit{cursor:grab}.js .orbit:active{cursor:grabbing}
+.orbit>*{position:absolute;left:50%;top:calc(var(--d)*.82)}
+.ring-wash{z-index:2;width:calc(var(--d)*1.5);max-width:none;translate:-50% -50%}
+/* Kopf ragt oben heraus, unten schneidet der Kreis das Foto rund ab */
+.ring-berit{z-index:3;width:var(--d);height:calc(var(--d)*1.24);margin:calc(var(--d)*-.74) 0 0 calc(var(--d)*-.5);border-radius:0 0 calc(var(--d)*.5) calc(var(--d)*.5);overflow:hidden;pointer-events:none}
+.ring-berit img{width:90%;max-width:none;margin:0 auto}
+.kachel{--w:calc(var(--d)*.52);width:var(--w);height:var(--w);margin:calc(var(--w)*-.5) 0 0 calc(var(--w)*-.5);padding:0;border:0;background:none;cursor:inherit;will-change:transform;-webkit-tap-highlight-color:transparent}
+.kachel span{display:grid;place-items:center;height:100%;background:center/100% 100% no-repeat;animation:schweben 7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2.3s)}
+.kachel img{width:50%;height:50%;object-fit:contain;pointer-events:none}
+@keyframes schweben{from{transform:translateY(-4%) rotate(-2.5deg)}to{transform:translateY(4%) rotate(2.5deg)}}
+.ring-fuss{position:relative;z-index:12;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+#ring-texte{display:grid;gap:18px}
+#ring-texte a{font-size:clamp(23px,2.4vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.03em}
+#ring-texte p{margin-top:4px;color:var(--leise);text-wrap:balance}
+.js #ring-texte li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .28s,transform .28s,visibility 0s .28s}
+.js #ring-texte li.an{opacity:1;visibility:visible;transform:none;transition:opacity .28s .08s,transform .28s .08s}
+.ring-tasten{display:flex;justify-content:center;align-items:center;gap:12px}
+.ring-tasten[hidden]{display:none}
+.ring-tasten .knopf{padding-inline:24px}
+.ring-tasten button{flex:none;width:52px;height:52px;border:1px solid var(--linie);border-radius:50%;background:#fff;color:var(--wein);font:400 22px/1 Urbanist,sans-serif;cursor:pointer}
+@media(max-width:500px){#ring-texte p{font-size:17px;line-height:1.35}.ring-tasten{gap:8px}.ring-tasten .knopf{flex:1;min-width:0;max-width:260px;padding-inline:12px;font-size:17px;min-height:52px}}
+@media(min-width:900px){.ring-start{--d:min(40vw,37svh)}}
+/* niedrige Handys: Ring, Text und Knopf passen zusammen auf den Bildschirm */
+@media(max-width:899px) and (max-height:600px){
+  .ring-start{--d:min(58vw,28svh);padding-top:80px}
+  .ring-start h1{font-size:clamp(32px,10.4vw,40px)}
+  #ring-texte a{font-size:21px}#ring-texte p{margin-top:2px;font-size:16px}
+  .ring-fuss{gap:10px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .ring-tasten .knopf{min-height:48px}.ring-tasten button{width:48px;height:48px}
+}
+@media(max-width:359px){.ring-tasten .knopf{padding-inline:6px;font-size:15px}}
+
+/* Alles unter dem Ring: runde Aquarellformen statt Kästen, alles auf einer Mittelachse */
+.wegweiser,.ruhe,.schritte,.schluss{text-align:center}
+.wegweiser h2,.ruhe h2,.schritte h2,.schluss h2{margin-inline:auto}
+.bild{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.bild .wash{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:contain}
+.bild .foto{position:relative;width:88%}
+/* kleine Kachel wie im Ring */
+.stein{position:relative;display:grid;place-items:center;width:var(--s,132px);aspect-ratio:1}
+.stein .grund{position:absolute;inset:0;width:100%;height:100%}
+.stein img:not(.grund){position:relative;width:50%;height:50%;object-fit:contain}
+
+main{overflow-x:clip}
+.beruf{margin:12px 0 10px;padding-inline:16px;font-size:clamp(16px,1.5vw,20px);line-height:1.25;color:var(--leise)}
+.ring-start .orbit{min-height:calc(var(--d)*1.5)}
+@media(max-width:899px) and (max-height:700px){.ring-start{--d:min(62vw,30svh);padding-top:82px}.beruf{margin:8px 0 6px}}
+@media(max-width:899px) and (max-height:600px){.ring-start{--d:min(54vw,25svh);padding-top:78px}.beruf{margin:5px 0 4px;font-size:14.5px}}
+@media(min-width:900px){.ring-start{--d:min(38vw,34svh)}}
+@media(max-width:359px){.ring-start .beruf{padding-inline:8px;font-size:14px;letter-spacing:-.015em}.ring-tasten{gap:6px}.ring-tasten .knopf{padding-inline:0;font-size:14.5px}.ring-tasten button{width:44px;height:44px}}
+
+/* Symptome in der Aquarellwolke. --n = Nähe, 0 fern bis 1 vorn, kommt aus wolke.js */
+.wolke{position:relative;padding-top:clamp(70px,8vw,120px)}
+.wolke .wash{position:absolute;left:50%;top:46%;width:max(125%,660px);height:112%;max-width:none;translate:-50% -50%;opacity:.38;object-fit:fill}
+.wolke ul{position:relative;display:grid;gap:34px;max-width:430px;margin-inline:auto}
+.wolke li{display:flex;align-items:center;gap:18px;font-size:clamp(25px,7.7vw,33px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.wolke li:nth-child(even){padding-left:clamp(0px,6vw,30px)}
+.wolke li img{flex:none;width:64px;height:60px;object-fit:contain}
+.wolke .hier{position:relative;margin-top:clamp(54px,6vw,90px);text-align:center;font-size:clamp(40px,6vw,88px);line-height:1;font-weight:300;letter-spacing:-.045em;color:var(--wein);text-wrap:balance}
+.wolke.lebt li,.wolke.lebt .hier{opacity:calc(.1 + .9*var(--n,0));transform:scale(calc(.68 + .32*var(--n,0)))}
+@media(min-width:900px){
+  .wolke ul{grid-template-columns:repeat(3,1fr);gap:70px 48px;max-width:1120px}
+  .wolke li,.wolke li:nth-child(even){flex-direction:column;justify-content:flex-start;padding:0;text-align:center;font-size:clamp(28px,2.9vw,40px)}
+  .wolke li img{width:120px;height:96px}
+  .wolke .wash{width:112%;height:118%}
+}
+
+/* Leistungen */
+.wegweiser{padding-top:clamp(110px,13vw,200px)}
+.paare{display:grid;gap:64px;margin-top:clamp(36px,5vw,70px)}
+.paare .bild{width:min(84%,470px);margin-inline:auto}
+.paare .stein{--s:31%;position:absolute;right:4%;bottom:3%}
+.paare article:nth-child(even) .stein{right:auto;left:4%}
+.paare h3,.emdr-neu h3{font-size:clamp(30px,3.1vw,44px);line-height:1.04;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
+.paare h3{margin-top:22px}.paare p{margin-top:10px;text-wrap:balance}
+.paare ul{margin:10px 0 14px;color:var(--leise)}.paare li{padding-top:3px;text-wrap:balance}
+.paare a,.emdr-neu a,.ich a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:820px){.paare{grid-template-columns:1fr 1fr;gap:100px 60px}}
+.emdr-neu{max-width:640px;margin:clamp(80px,9vw,130px) auto 0}
+.emdr-neu .stein{--s:170px;margin:0 auto 14px}.emdr-neu p{margin:14px 0 6px;color:var(--leise)}
+
+/* Durchatmen und Selbsttests */
+.ruhe{padding-top:clamp(100px,12vw,180px)}
+.ruhe .atem-kreis{max-width:min(100%,520px);margin-bottom:10px}
+.ruhe .atem-kreis .wash{scale:.8}.ruhe .atem-kreis.ein .wash{scale:1.08}
+.ruhe .atem-kreis button{font-size:34px;max-width:230px;min-width:210px;min-height:210px}
+.unterzeile{margin-top:18px;font-size:21px;line-height:1.35;color:var(--leise);text-wrap:balance}
+.vier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px;margin-top:clamp(36px,4vw,60px)}
+.vier a{display:block;color:inherit;text-decoration:none}
+.vier a{-webkit-tap-highlight-color:transparent}
+/* weiche Taste: Aquarellkissen über farbigem Schatten, sinkt beim Antippen ein */
+.taste{--s:min(106%,232px);left:50%;margin:0 0 4px;translate:-50% 0}
+.taste>*{transition:transform .16s,opacity .16s}
+.taste img:not(.grund){width:42%;height:42%}
+.los{position:absolute;right:13%;bottom:11%;width:40px;height:40px;padding:10px;border-radius:50%;background:var(--wein);box-shadow:0 3px 10px rgba(75,24,39,.28);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vier a:active .taste>:not(.schatten){transform:translateY(6px)}
+.vier a:active .schatten{transform:scale(.95);opacity:.65}
+.vier b{display:block;font-size:22px;line-height:1.14;font-weight:500;letter-spacing:-.025em;color:var(--wein);text-wrap:balance}
+.vier small{display:block;margin:6px auto 0;max-width:15em;font-size:17px;line-height:1.3;color:var(--leise);text-wrap:balance}
+.hinweis{margin-top:36px;font-size:16px;color:var(--leise);text-wrap:balance}
+@media(min-width:900px){.vier{grid-template-columns:repeat(4,1fr)}.vier b{font-size:25px}}
+@media(hover:hover){.vier a:hover:not(:active) .taste>:not(.schatten){transform:translateY(-4px)}.vier a:hover .los{background:#9a3a50}}
+
+/* Über mich */
+.ich{display:grid;gap:34px;align-items:center;padding-top:clamp(110px,13vw,200px)}
+.ich .bild{aspect-ratio:5/6;width:min(100%,600px);margin-inline:auto}.ich .foto{width:96%}
+.ich>div:last-child{max-width:33em}.ich ul{margin:20px 0 10px;color:var(--leise)}.ich li{padding:3px 0}
+@media(max-width:899px){.ich>div:last-child{text-align:center;margin-inline:auto}}
+@media(min-width:900px){.ich{grid-template-columns:1.1fr 1fr;gap:80px}}
+
+/* Ablauf: drei Schritte */
+.schritte{padding-top:clamp(110px,13vw,200px)}
+.schritte ol{display:grid;gap:40px;margin-top:clamp(30px,4vw,60px)}
+.schritte .fleck{width:230px;margin-inline:auto}
+.schritte h3{margin-top:10px;font-size:30px;font-weight:400;letter-spacing:-.035em}
+.schritte li p{max-width:21em;margin:8px auto 0;color:var(--leise);text-wrap:balance}
+@media(min-width:900px){.schritte ol{grid-template-columns:repeat(3,1fr);gap:40px}.schritte .fleck{width:min(100%,310px)}}
+.sechs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px;margin-top:clamp(64px,8vw,110px);font-weight:550;line-height:1.2}
+.sechs img{height:54px;width:auto;margin:0 auto 12px}
+@media(min-width:900px){.sechs{grid-template-columns:repeat(6,1fr)}}
+
+/* Weinroter Schluss mit goldenem Baum */
+.schluss{--k:clamp(150px,17.5vw,420px);margin-top:clamp(70px,8vw,130px);padding:calc(var(--k) + 30px) 0 70px;background:linear-gradient(transparent calc(var(--k) - 40px),var(--tief) calc(var(--k) - 2px)),url(kante-wein.webp) 50% 0/auto var(--k) repeat-x;color:#fbeeea}
+.schluss .baum{width:clamp(170px,17vw,230px)}
+.schluss p{margin-top:20px;font-size:21px;color:#ecd3cf;text-wrap:balance}
+.schluss .telefon{display:block;width:fit-content;margin:26px auto 24px;color:#fff}
+.schluss .knopf{background:#fbeeea;color:var(--wein)}
+.schluss .gruss{margin-top:34px;font-size:25px;letter-spacing:-.02em;color:#e3bd84}
+.dunkel{background:var(--tief)}.dunkel .fuss{border-top:1px solid #74404e;color:#e6c9c6}
+@media(hover:hover){.schluss .knopf:hover{background:#fff}.schluss .telefon:hover{color:#f3d9ae}}
