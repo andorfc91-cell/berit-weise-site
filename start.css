@@ -1,4 +1,4 @@
-/* Startseite Praxis ganzheitliche Weise (Unterseiten nutzen style.css): klare Flächen, leichte Schrift, Aquarell als einziges Ornament */
+/* Startseite Praxis ganzheitliche Weise (Grundlage auch für alle Unterseiten, dort ergänzt um seiten.css): klare Flächen, leichte Schrift, Aquarell als einziges Ornament */
 @font-face{font-family:Urbanist;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--papier:#fffdfb;--tinte:#3b1f2a;--leise:#765d62;--wein:#842b40;--tief:#4b1827;--rose:#f6e1de;--gold:#f9ead4;--salbei:#e3ebdd;--himmel:#e2e9f1;--linie:#e8dad6}
 *{box-sizing:border-box}

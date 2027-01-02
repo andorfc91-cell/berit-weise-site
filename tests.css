@@ -1,0 +1,123 @@
+/* Die vier Selbsttests im Look der Startseite. Lädt nach start.css und seiten.css.
+   Klassen und ids kommen aus den Testskripten, --gold/--wine/--line werden dort auch als Farbe gesetzt. */
+.test{--gold:#c79a5b;--wine:var(--wein);--line:var(--linie);--kraft:#a9773a;padding-bottom:10px}
+.test.bw-thema-erwachsene{--kraft:#b35f6b}.test.bw-thema-walk{--kraft:#5f8055}.test.bw-thema-gesundheit{--kraft:#55779f}
+.test .hidden{display:none!important}
+.test button{color:inherit;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.test .bw-wrap{display:grid;gap:30px;padding-top:84px}
+.test-kopf{text-align:center}
+.test-taste{position:relative;display:grid;place-items:center;width:150px;aspect-ratio:1;margin:0 auto 2px;animation:ruhig 7s ease-in-out infinite}
+.test-taste img{grid-area:1/1;width:100%}.test-taste img+img{width:44%}
+@keyframes ruhig{50%{transform:scale(1.06)}}
+.eyebrow{font-size:18px;line-height:1.25;color:var(--leise)}
+.test h1{margin:10px auto 0;font-size:clamp(36px,10vw,50px)}
+.lede{max-width:32em;margin:16px auto 0}
+.streak-bar{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:8px 18px;border-radius:99px;background:var(--ton);font-size:17px}
+.streak-count{font-weight:700}
+
+.card{position:relative;scroll-margin-top:16px;padding-block:38px 30px}
+.card::before{content:"";position:absolute;inset:0 calc(-1*clamp(20px,3.6vw,48px));background:linear-gradient(#0000,var(--ton) 60px,var(--ton) calc(100% - 60px),#0000);opacity:.5}
+.card>*{position:relative}
+
+/* Auswahl: helle Felder ohne harte Linie, gewählt heißt kräftiger Rand und Haken */
+.question,.section-label{font-size:25px;font-weight:400;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+.question-hint{margin-top:8px;color:var(--leise)}
+.options,#technique-list{display:grid;gap:10px;margin-top:20px}
+.option,.tech-card,.choice{position:relative;width:100%;min-height:56px;padding:13px 50px 13px 22px;border:0;border-radius:28px;background:#fffdfbe6;box-shadow:0 3px 14px -5px #4b182726;font-size:18px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer;transition:box-shadow .15s,transform .15s}
+:is(.option,.tech-card,.choice):active{transform:scale(.985)}
+:is(.option,.tech-card,.choice).selected{box-shadow:inset 0 0 0 2px var(--kraft),0 3px 14px -5px #4b182726}
+:is(.option,.tech-card).selected::after{content:"";position:absolute;right:23px;top:50%;width:8px;height:15px;border:solid var(--kraft);border-width:0 2.5px 2.5px 0;transform:translateY(-62%) rotate(45deg)}
+@media(hover:hover){:is(.option,.tech-card,.choice):not(.selected):hover{box-shadow:inset 0 0 0 1.5px var(--punkt),0 3px 14px -5px #4b182726}}
+.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 32px}
+.choice{padding-inline:8px;text-align:center}
+.tech-name{font-size:19px;font-weight:600}.tech-desc{margin-top:2px;font-size:17px;color:var(--leise)}
+
+.progress-row{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:17px;color:var(--leise)}
+.progress-track,.meter{flex:1;height:8px;border-radius:9px;background:#fffdfb;overflow:hidden}
+.progress-fill,.meter-fill{height:100%;width:0;border-radius:9px;background:var(--kraft);transition:width .45s ease}
+.progress-label{white-space:nowrap}
+.nav-row{display:flex;justify-content:space-between;margin-top:26px}
+.test .btn{min-height:54px;padding:0 28px;border:0;border-radius:99px;font-size:18px;font-weight:600;cursor:pointer;transition:background-color .2s,transform .15s,opacity .2s}
+.test .btn:active{transform:scale(.97)}
+.test .btn-primary{background:var(--wein);color:#fff}
+.test .btn-ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--wein);color:var(--wein)}
+.test .btn:disabled{opacity:.38;cursor:default;transform:none}
+#start-btn,#show-result-btn,#again-btn{display:block;width:fit-content;min-width:230px;margin:30px auto 0}
+
+/* Regler im Lebensrad */
+.area-block+.area-block{margin-top:30px}
+.area-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.area-name{font-size:23px;line-height:1.2;letter-spacing:-.025em}
+.area-value{font-size:30px;font-weight:300;line-height:1;color:var(--wein);font-variant-numeric:tabular-nums}
+.area-desc{margin:4px 0 6px;font-size:18px;line-height:1.35;color:var(--leise)}
+.test input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;border-radius:22px;background:linear-gradient(#fffdfb,#fffdfb) center/100% 8px no-repeat;cursor:pointer}
+.test input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border:4px solid #fff;border-radius:50%;background:var(--kraft);box-shadow:0 3px 10px #4b18273d}
+.test input[type=range]::-moz-range-thumb{width:22px;height:22px;border:4px solid #fff;border-radius:50%;background:var(--kraft);box-shadow:0 3px 10px #4b18273d}
+.scale-labels,.meter-labels{display:flex;justify-content:space-between;font-size:16px;color:var(--leise)}
+
+/* Atemübung */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;line-height:1.3}
+.switch{position:relative;flex:none;width:58px;height:44px;cursor:pointer}
+.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.slider{position:absolute;inset:6px 0;border-radius:99px;background:#cdbab5;transition:background .2s;pointer-events:none}
+.slider::before{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #4b182733;transition:transform .2s}
+input:checked+.slider{background:var(--kraft)}input:checked+.slider::before{transform:translateX(26px)}
+input:focus-visible+.slider{outline:3px solid #c0904f;outline-offset:3px}
+.session{display:flex;flex-direction:column;align-items:center;text-align:center}
+.timer-remaining{color:var(--leise);font-variant-numeric:tabular-nums}
+.breath-stage{position:relative;display:grid;place-items:center;width:min(300px,84vw);aspect-ratio:1;margin:18px 0 22px}
+.progress-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:5}.progress-ring-track{stroke:#fffdfb}
+.progress-ring-fill{stroke:var(--gold);stroke-linecap:round;transition:stroke .6s}
+.progress-ring-fill:is(.exhale,.holdLow){stroke:#b35f6b}
+.breath-circle{position:absolute;width:54%;aspect-ratio:1;will-change:transform}
+.breath-circle::before,.breath-circle::after{content:"";position:absolute;inset:-4%;background:url(wash-gold.webp) 50%/100% 100%;transition:opacity .8s}
+.breath-circle::after{background-image:url(wash-rose.webp);opacity:0}
+.breath-circle:is(.exhale,.holdLow)::before{opacity:0}.breath-circle:is(.exhale,.holdLow)::after{opacity:1}
+.breath-text{position:relative;pointer-events:none}
+.breath-label{max-width:8em;font-size:25px;line-height:1.1;letter-spacing:-.03em}
+.phase-count{margin-top:4px;font-size:30px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.phase-overview{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;min-height:36px;margin-bottom:24px;font-size:16px;color:var(--leise)}
+.phase-pill{padding:5px 13px;border-radius:99px;transition:background .3s,color .3s}
+.phase-pill.active{background:var(--wein);color:#fff}
+.done{text-align:center}
+.impulse{max-width:30em;margin:22px auto;font-size:21px;line-height:1.4;text-wrap:balance}
+.streak-celebrate{color:var(--leise)}.tomorrow-hint{margin-top:10px;font-weight:600;color:var(--wein)}
+
+/* Ergebnis */
+.result-eyebrow,.done-eyebrow{font-size:18px;color:var(--leise)}
+.test :is(.result-title,.done-title){margin-top:8px;font-size:clamp(30px,8.4vw,42px)}
+#result-view{scroll-margin-top:80px}#result-title:focus{outline:none}
+.meter{height:12px;margin-top:22px}.meter-labels{margin-top:8px}
+.result-text,.result-intro{margin-top:18px}
+.recommend{margin-top:28px;padding-top:24px;border-top:1px solid #4b18271f}
+.recommend-label{font-size:22px;letter-spacing:-.025em}.recommend-text{margin-top:8px}
+.recommend a,.rec-link{display:inline-flex;align-items:center;min-height:50px;margin-top:16px;padding:8px 24px;border-radius:99px;background:var(--wein);color:#fff;font-size:18px;font-weight:600;line-height:1.15;text-decoration:none}
+.rec-list{display:grid;gap:30px;margin-top:30px}
+.rec-card{padding-top:24px;border-top:1px solid #4b18271f}
+.rec-rank{font-size:17px;color:var(--leise)}.rec-card.primary .rec-rank{font-weight:600;color:var(--wein)}
+.rec-title{margin-top:4px;font-size:25px;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+.rec-sub{margin-top:4px;color:var(--leise)}.rec-text{margin-top:10px}
+.rec-card:not(.primary) .rec-link{background:none;box-shadow:inset 0 0 0 1.5px var(--wein);color:var(--wein)}
+.chart-wrap{margin:18px 0 26px}#radar-chart{display:block;width:100%;max-width:440px;height:auto;margin:auto;overflow:visible}
+.chart-legend,.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:17px;color:var(--leise)}
+.chart-legend-item,.legend-item{display:flex;align-items:center;gap:8px}
+.chart-legend-swatch{width:24px;border-top:3px solid var(--kraft)}.chart-legend-swatch.reference{border-top:2px dashed var(--wein)}
+.legend{margin-top:18px}.legend-dot{display:none}.legend-value{font-weight:700;color:var(--tinte)}
+.disclaimer{margin-top:30px;font-size:17px;line-height:1.45;color:var(--leise)}
+.restart{margin-top:14px;text-align:center}
+.restart button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--wein);font-size:18px;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+
+/* Während der Übung am Handy zählt nur der Kreis */
+@media(max-width:899px){.test:has(#session-view:not(.hidden)) :is(.test-taste,.lede,.streak-bar){display:none}}
+@media(min-width:900px){
+  .test .bw-wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(50px,7vw,110px);align-items:start;padding-top:clamp(96px,13svh,150px)}
+  .test-kopf{position:sticky;top:40px;text-align:left}
+  .test-taste{width:clamp(150px,30svh,250px);margin:0 0 6px -18px}
+  .test h1{margin-inline:0;font-size:clamp(40px,min(4.4vw,8.6svh),62px)}
+  .lede{margin-inline:0;font-size:18px}
+  .card{padding:54px 50px 48px}
+  .card::before{inset:12px;border-radius:80px;background:var(--ton);filter:blur(20px);opacity:.62}
+  .question,.section-label{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){.test-taste{animation:none}}

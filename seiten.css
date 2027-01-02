@@ -1,0 +1,180 @@
+/* Unterseiten im Look der Startseite. Grundlage ist start.css, hier stehen nur die eigenen Bausteine.
+   Die Klassen bw-… sind geblieben, damit Texte, Selbsttests und das Shift+D-Overlay unverändert arbeiten. */
+.bw-thema,.bw-recht{--wash:url(wash-gold.webp);--punkt:#d9b27a;--ton:#f9ead4}
+.bw-thema-erwachsene{--wash:url(wash-rose.webp);--punkt:#d08f8f;--ton:#f6e1de}
+.bw-thema-kinder{--wash:url(wash-gold.webp);--punkt:#dcae66;--ton:#f9ead4}
+.bw-thema-walk{--wash:url(wash-salbei.webp);--punkt:#9cb58b;--ton:#e3ebdd}
+.bw-thema-gesundheit{--wash:url(wash-himmel.webp);--punkt:#93adcb;--ton:#e2e9f1}
+:root{--titel:clamp(34px,9.4vw,46px);--luft:clamp(76px,11vw,110px)}
+
+.kopf nav a[aria-current]:not(.knopf){color:var(--wein)}
+main>section{position:relative;padding-top:var(--luft)}
+.bw-wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,3.6vw,48px)}
+main h1{max-width:none;font-size:clamp(38px,10.6vw,52px);line-height:.98}
+main h1 span{display:block;color:var(--wein)}
+main h2{max-width:none;font-size:var(--titel);line-height:1.04}
+main h3{font-size:25px;font-weight:400;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+main p{text-wrap:pretty}
+.bw-beruf{font-size:18px;line-height:1.25;color:var(--leise)}
+.bw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:99px;background:var(--wein);color:#fff;font:600 18px/1.1 Urbanist,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .15s}
+.bw-btn:active{transform:scale(.97)}
+.bw-btn-outline{background:none;box-shadow:inset 0 0 0 1.5px var(--wein);color:var(--wein)}
+.bw-textlink,.bw-more{display:inline-flex;align-items:center;min-height:44px}
+p .bw-textlink{display:inline;min-height:0}
+.bw-nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Einstieg: Foto läuft in die Themenfarbe und ins Papier aus */
+main>.bw-subhero{padding-top:104px;text-align:center}
+.bw-subhero .bw-wrap{position:relative}
+.bw-subhero .bw-beruf{margin-bottom:12px}
+.bw-subhero p:not(.bw-preiszeile){max-width:36em;margin:20px auto 0}
+.bw-subhero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;margin-top:24px}
+.bw-preiszeile{margin-top:14px;font-size:17px;color:var(--leise)}
+.bw-subhero-media,.bw-foto{position:relative}
+.bw-subhero-media::before,.bw-foto::before{content:"";position:absolute;inset:-4% -12% -2%;background:radial-gradient(closest-side,var(--ton) 55%,#0000)}
+.bw-subhero-media img,.bw-foto img{position:relative;width:100%;aspect-ratio:5/6;object-fit:cover;--hoch:linear-gradient(#0000,#000 20%,#000 58%,#0000 98%);-webkit-mask-image:var(--hoch);mask-image:var(--hoch)}
+@media(max-width:899px){
+  main>.bw-subhero:has(.bw-subhero-media){padding-top:58px}
+  .bw-subhero-grid{display:flex;flex-direction:column-reverse}
+  .bw-subhero-grid>div:first-child{position:relative;margin-top:-20px}
+  .bw-subhero-media,.bw-foto{margin-inline:calc(-1*clamp(20px,3.6vw,48px))}
+  .bw-subhero-media img{aspect-ratio:1/1.02;object-position:50% 30%}
+}
+
+/* Zweispaltige Abschnitte */
+.bw-split{display:grid;gap:44px;align-items:center}
+.bw-split h2+p{margin-top:16px}
+.bw-themenliste{position:relative;display:grid;gap:9px;margin-top:28px;font-size:20px;line-height:1.25}
+.bw-list{display:grid;gap:12px;margin-top:18px;line-height:1.35}
+.bw-list li{position:relative;padding-left:24px}
+.bw-list li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:50% 46% 54% 48%;background:var(--punkt);opacity:.8}
+.bw-list+p{margin-top:22px;color:var(--leise)}
+/* weiches Farbfeld hinter Text statt Kasten, läuft ringsum aus wie die Fotos */
+:is(.bw-kasten,.bw-map,.bw-paket)::before{content:"";position:absolute;inset:14px;border-radius:80px;background:var(--ton);filter:blur(20px)}
+.bw-kasten{position:relative;padding:54px 30px;text-align:center}
+.bw-kasten>*{position:relative}
+.bw-kasten :is(h2,h3)+*{margin-top:14px}.bw-kasten p+p{margin-top:12px}
+.bw-kasten .bw-btn{margin-top:24px}
+.bw-kasten .bw-list{width:fit-content;margin-inline:auto;text-align:left}
+.bw-hinweis{padding-top:20px;border-top:1px solid var(--linie);font-size:18px}
+.bw-hinweis.bw-adresse{padding-top:6px;border:0}.bw-hinweis h3{font-size:22px}.bw-hinweis p{margin-top:8px;color:var(--leise)}.bw-hinweis .bw-btn{margin-top:18px}
+
+/* Methoden und Ablauf */
+.bw-mark-methods>.bw-wrap>h2,.bw-mark-process :not(.bw-split)>h2,.bw-kasten h2,.bw-mark-faq h2,.bw-mark-preise h2,.bw-mark-kosten h2{text-align:center}
+.bw-subhead{max-width:36em;margin:14px auto 0;text-align:center;color:var(--leise)}
+.bw-method-grid,.bw-steps{display:grid;gap:36px;margin-top:30px;text-align:center}
+.bw-method p,.bw-step p{max-width:21em;margin:8px auto 0;color:var(--leise)}
+.bw-method .bw-more{margin-top:2px}
+.bw-step strong{display:block;font-size:25px;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+.bw-zeichnung{position:relative;display:grid;place-items:center}
+.bw-zeichnung img{position:relative;width:auto;max-width:50%;height:auto;max-height:46%}
+:is(.bw-method,.bw-step) .bw-zeichnung{width:180px;aspect-ratio:1;margin:0 auto 8px;background:var(--wash) 50%/112% no-repeat}
+.bw-step:nth-child(1) .bw-zeichnung{background-image:url(wash-rose.webp)}.bw-step:nth-child(2) .bw-zeichnung{background-image:url(wash-himmel.webp)}.bw-step:nth-child(3) .bw-zeichnung{background-image:url(wash-salbei.webp)}
+.bw-kosten-zeile{display:grid;gap:56px;margin-top:72px}
+.bw-feature-list{display:grid;gap:26px;margin-top:28px}
+.bw-feature{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.bw-feature .bw-zeichnung{width:84px;height:84px}.bw-feature .bw-zeichnung img{max-width:78%;max-height:78%}
+.bw-feature b{font-size:22px;font-weight:500;line-height:1.15;letter-spacing:-.02em}.bw-feature p{margin-top:4px;line-height:1.4;color:var(--leise)}
+.bw-ziffer{display:grid;place-items:center;width:84px;height:84px;background:url(kachel-rose.webp) 50%/100% no-repeat;font-size:34px;font-weight:300;color:var(--wein)}
+.bw-fragen{display:grid;gap:32px;margin-top:34px}
+.bw-fragen p{margin-top:8px;color:var(--leise)}
+.bw-fragen+div{margin-top:52px}
+
+/* Preise */
+.bw-preise{width:100%;border-collapse:collapse;font-size:19px;line-height:1.3}
+.bw-preise thead{color:var(--leise);font-size:16px}
+.bw-preise th{padding:13px 16px 13px 0;text-align:left;font-weight:450}.bw-preise td,.bw-preise th[scope=col]:last-child{padding-right:0;text-align:right;white-space:nowrap}
+.bw-preise td{color:var(--wein);font-weight:550}.bw-preise tr{border-bottom:1px solid var(--linie)}
+.bw-einzelpreise{max-width:620px;margin:26px auto 0}
+main .bw-pakete-titel{margin-top:56px;text-align:center;font-size:32px;font-weight:300}
+.bw-pakete{display:grid;gap:44px;margin-top:36px;text-align:center}
+.bw-paket{position:relative;padding:46px 30px 44px}
+.bw-paket:not(.bw-paket-mitte)::before{opacity:.55}
+.bw-paket>*{position:relative}
+.bw-paket h4{margin:0 0 8px;font-size:27px;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.bw-paket p{max-width:17em;margin-inline:auto;line-height:1.35}
+.bw-paket .bw-paket-inhalt{margin-top:14px;font-weight:600}
+.bw-paket .bw-paket-preis{margin-top:10px;font-size:48px;font-weight:300;line-height:1.1;letter-spacing:-.04em;color:var(--wein)}
+.bw-paket-einzeln{font-size:17px;color:var(--leise)}
+.bw-pakete-hinweis{max-width:44em;margin:40px auto 0;text-align:center;color:var(--leise);font-size:18px}
+.bw-kosten-grid{display:grid;gap:44px;margin-top:28px}
+.bw-kosten-text p{margin:8px 0 26px;color:var(--leise)}
+.bw-tabellen-link{margin-top:12px}
+
+/* Über mich */
+.bw-prose p{margin-top:16px}
+.bw-vertraulich{margin-top:24px;color:var(--wein)}
+.bw-erlaubnis{max-width:38em;margin:24px auto 0;text-align:center}.bw-erlaubnis p{margin-top:8px;color:var(--leise)}
+.bw-zeitleiste{max-width:820px;margin:34px auto 0}
+.bw-zeitleiste li{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linie)}
+.bw-jahr{font-size:27px;font-weight:300;letter-spacing:-.03em;color:var(--wein)}
+.bw-zeitleiste b{font-weight:550;line-height:1.25}.bw-zeitleiste p{color:var(--leise);font-size:17px}
+.bw-zeitleiste-schluss{margin-top:22px;text-align:center}
+.bw-nachweise{display:flex;gap:14px;margin:34px calc(-1*clamp(20px,3.6vw,48px)) 0;padding:6px clamp(20px,3.6vw,48px) 16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px}
+.bw-nachweise a{flex:0 0 132px;scroll-snap-align:start}
+.bw-nachweise img{border-radius:10px;box-shadow:0 4px 18px #4b18271f}
+.bw-nachweis-gross{max-width:min(92vw,720px);max-height:94svh;padding:0;border:0;background:none;overflow:visible}
+.bw-nachweis-gross::backdrop{background:#2c0e17d9}
+.bw-nachweis-gross img{max-height:88svh;width:auto;margin:auto;border-radius:12px}
+.bw-nachweis-gross button{position:absolute;right:-6px;top:-6px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--wein);cursor:pointer}
+.bw-nachweis-gross svg{width:22px;height:22px}
+.bw-ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bw-praxisfoto{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 60%;--hoch:linear-gradient(#0000,#000 18%,#000 76%,#0000);-webkit-mask-image:var(--hoch);mask-image:var(--hoch)}
+
+/* Kontakt */
+.bw-contact-grid{display:grid;gap:52px}
+.bw-contact-row{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--linie)}
+.bw-contact-card h2+.bw-contact-row{margin-top:12px}.bw-contact-row:last-child{border:0}
+.bw-contact-row .bw-zeichnung{width:76px;height:70px}.bw-contact-row .bw-zeichnung img{max-width:86%;max-height:86%}
+.bw-contact-row b{display:block;font-weight:550}.bw-contact-row a{display:inline-flex;align-items:center;min-height:44px;font-size:24px;letter-spacing:-.025em}
+.bw-contact-row p{color:var(--leise);line-height:1.4}.bw-contact-row p+p{margin-top:10px}.bw-contact-row strong{color:var(--tinte);font-weight:600}
+.bw-kontakt-seite{display:grid;gap:34px;align-content:start}
+.bw-map{position:relative;display:grid;justify-items:center;gap:12px;padding:56px 24px;text-align:center;font-size:21px}
+.bw-map>*{position:relative}.bw-map svg{width:38px;height:38px;color:var(--wein)}
+
+/* Rechtliches und Fehlerseite */
+.bw-recht .bw-prose{max-width:800px;overflow-wrap:anywhere;hyphens:auto}
+main.bw-recht>section+section{padding-top:30px}
+.bw-recht .bw-prose h2{margin-top:52px;font-size:clamp(27px,6.6vw,34px);font-weight:400;line-height:1.1;letter-spacing:-.03em;text-wrap:pretty}
+.bw-recht .bw-prose h3{margin-top:30px;font-size:22px;font-weight:500}
+.bw-recht .bw-prose :is(ul,ol){margin:14px 0 0;padding-left:22px;list-style:disc}.bw-recht .bw-prose li+li{margin-top:6px}
+
+/* Schluss und Fußzeile */
+main .schluss{padding-top:calc(var(--k) + 30px)}
+.schluss .bw-trust-items{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin-top:44px;font-size:17px;color:#e6c9c6}
+.bw-trust-chip{display:inline-flex;align-items:center;gap:9px}.bw-trust-chip svg{flex:none;width:21px;height:21px;color:#e3bd84}
+.kante{margin-top:clamp(70px,8vw,130px);height:clamp(150px,17.5vw,420px);background:linear-gradient(transparent calc(100% - 40px),var(--tief) calc(100% - 2px)),url(kante-wein.webp) 50% 0/auto 100% repeat-x}
+.dunkel .leistungen{width:100%;font-size:18px;color:#fbeeea}
+.dunkel .fuss{row-gap:22px}
+@media(hover:hover){.bw-btn:hover{background:#9a3a50}.bw-btn-outline:hover{background:var(--wein);color:#fff}}
+
+@media(max-width:899px){.bw-kasten,.bw-paket,.bw-map{margin-inline:calc(-1*clamp(20px,3.6vw,48px))}.bw-hinweis{text-align:center}:is(.bw-kasten,.bw-map,.bw-paket)::before{inset:0;border-radius:0;filter:none;--h:linear-gradient(#0000,#000 44px,#000 calc(100% - 44px),#0000);-webkit-mask-image:var(--h);mask-image:var(--h)}.bw-fragen,.bw-contact-card h2,.bw-kosten-text{text-align:center}.bw-praxisfoto{width:100vw;max-width:none;margin-inline:calc(-1*clamp(20px,3.6vw,48px))}.bw-split>div:not(.bw-kasten):has(>h2),.bw-werte{text-align:center}.bw-split .bw-list,.bw-split .bw-feature-list{text-align:left}.bw-list{width:fit-content;margin-inline:auto}.bw-vertraulich{text-align:center}}
+@media(min-width:900px){
+  .bw-mark-process .bw-split>div:first-child h2{text-align:left}
+  :root{--titel:clamp(36px,min(3.7vw,7svh),56px);--luft:clamp(70px,min(7.4vw,14svh),130px)}
+  main h1{font-size:clamp(42px,min(4.7vw,9.4svh),78px)}
+  main h3,.bw-step strong{font-size:clamp(23px,min(2vw,4svh),30px)}
+  main>.bw-subhero{padding-top:84px;text-align:left}
+  .bw-subhero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:56px;align-items:center}
+  .bw-subhero-grid .bw-subhero-actions{justify-content:flex-start}
+  .bw-subhero p:not(.bw-preiszeile){margin-inline:0}
+  .bw-subhero:not(:has(.bw-subhero-media)){text-align:center}
+  .bw-subhero:not(:has(.bw-subhero-media)) p{margin-inline:auto}
+  main>.bw-subhero:not(:has(.bw-subhero-media)){padding-top:120px}
+  .bw-subhero-media,.bw-foto{width:min(100%,max(400px,76svh));margin-inline:auto}
+  .bw-subhero-media::before,.bw-foto::before{inset:-3% -14% -6%}
+  .bw-subhero-media img,.bw-foto img{--quer:linear-gradient(90deg,#0000,#000 20%,#000 80%,#0000);-webkit-mask-image:var(--hoch),var(--quer);-webkit-mask-composite:source-in;mask-image:var(--hoch),var(--quer);mask-composite:intersect}
+  .bw-split{grid-template-columns:1.08fr 1fr;gap:64px}
+  .bw-split>.bw-kasten{padding:64px 44px}
+  .bw-themenliste{grid-template-columns:1fr 1fr;gap:10px 28px;font-size:19px}
+  .bw-themenliste li{position:relative;padding-left:22px}
+  .bw-themenliste li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50% 46% 54% 48%;background:var(--punkt);opacity:.8}
+  .bw-method-grid,.bw-steps,.bw-pakete{grid-template-columns:repeat(3,1fr);gap:32px}
+  :is(.bw-method,.bw-step) .bw-zeichnung{width:clamp(180px,33svh,240px)}
+  .bw-kosten-zeile{grid-template-columns:1.2fr 1fr;gap:72px;align-items:center}
+  .bw-fragen{grid-template-columns:1fr 1fr;gap:36px 64px}
+  .bw-kosten-grid{grid-template-columns:1.3fr 1fr;gap:72px}
+  .bw-contact-grid{grid-template-columns:1.1fr 1fr;gap:72px}
+  .bw-nachweise{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;margin-inline:0;padding-inline:0}
+}
+.schluss-zeile .bw-trust-items{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;padding-block:10px 34px;font-size:17px;color:#e6c9c6}
